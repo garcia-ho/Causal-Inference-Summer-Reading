@@ -1,0 +1,429 @@
+---
+title: "Covariates Adjustment"
+author: "Jiashan He"
+format:
+  revealjs:
+    theme: dracula
+    slide-number: true
+    controls: true
+    progress: true
+    title-slide: false
+    transition: fade
+    math: mathjax
+    url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+    css: styles.css
+    footer: "Randomization Does Not Justify Logistic Regression"
+    center: false
+---
+## 
+
+::: {.big-title}
+Freedman (2008)
+:::
+
+Randomization Does Not Justify Logistic Regression. 
+
+Statistical Science 2008, Vol. 23, No. 2, 237-249
+
+## 
+::: {.big-title}
+1. Neyman's Setup
+:::
+
+## 1. Neyman's Setup:
+
+A study population has $n$ subjects. Each subject can be assigned to:
+
+- Treatment
+
+- Control
+
+Randomization chooses a fixed fraction for treatment:
+
+$$
+0 < \pi_T < 1
+$$
+
+The remaining subjects are assigned to control.
+
+$$
+\pi_C = 1 - \pi_T
+$$
+
+
+## 1. Neyman's Setup: Potential and Observed Outcomes
+
+Each subject $i$ has two potential responses:
+
+- $Y_i^T$ if assigned to treatment
+
+- $Y_i^C$ if assigned to control
+
+Both are binary. We only observe:
+
+$$
+Y_i\ =\ X_iY_i^T \ +\ (1-X_i)Y_i^C,
+$$
+
+where $X_i$ is the treatment assignment indicator.
+
+
+
+## 1. Neyman's Setup: Population quantities
+
+- If everyone were treated:
+$$
+\alpha^T = \frac{1}{n}\sum_{i=1}^n Y_i^T.
+$$
+
+$\alpha^T$ is the fraction of successes if all subjects are assigned to treatment.
+
+- If everyone were controlled:
+$$
+\alpha^C = \frac{1}{n}\sum_{i=1}^n Y_i^C.
+$$
+
+
+## 1. Neyman's Setup: Differential Log Odds
+
+Freedman defines the target:
+
+$$
+\Delta =
+\log\frac{\alpha^T}{1-\alpha^T}
+-
+\log\frac{\alpha^C}{1-\alpha^C}.
+$$
+
+This compares the population log odds under treatment versus control.
+
+- This parameter $\Delta$ may be what investigators think is estimated by logistic regressions on experimental data.
+
+## 1. Intention-to-Treat Principle
+
+Compare subjects by assigned treatment instead of treatment actually received preserving the benefit of randomization. (Hill, 1961)
+
+- Treatment group success rate estimates $\alpha^T$
+
+- Control group success rate estimates $\alpha^C$:
+
+
+------------
+
+## 
+::: {.big-title}
+2. Logit Model
+:::
+
+## 2. Logit Model: Variables
+
+The logit model often fitted to experimental data ($(Y_i, X_i, Z_i)$):
+
+- $Y_i$ is binary response.
+- $X_i$ is treatment indicator (binary).
+- $Z_i$ is a covariate.
+
+The logit model introduces an unobserved variable $U_i$:
+$$
+P(U_i < u)
+=\frac{\exp(u)}{1+\exp(u)}
+$$
+
+- This assumption is not created by randomization.
+
+## 2. Logit Model: Structural Form
+
+- The logit model says $Y_i = 1$ if:
+$$
+\beta_1+\beta_2X_i+\beta_3Z_i+U_i>0
+$$
+
+Otherwise $Y_i = 0$.
+
+- Given $X_i$ and $Z_i$, the probability of success is:
+
+$$
+p(y_i = 1 | x_i, z_i) 
+= \frac{\exp(\beta_1+\beta_2x_i+\beta_3z_i)}
+{1+\exp(\beta_1+\beta_2x_i+\beta_3z_i)}
+$$
+
+
+## 2. Logit Model: Log-Odds Form
+
+The log model can also be written as:
+$$
+\log\frac{p(\beta,x,z)}{1-p(\beta,x,z)}
+=\beta_1+\beta_2x+\beta_3z
+$$
+
+where $p(\beta,x,z) = p(y = 1 | x, z)$
+
+The model is linear in log odds, not in probabilities.
+
+## 2. Logit Model: Conditional Log-Odds
+
+- If $X_i=1$ (treated), then:
+
+$$
+\log\frac{p(\beta,1,Z_i)}
+{1-p(\beta,1,Z_i)}
+=
+\beta_1+\beta_2+\beta_3Z_i
+$$
+
+- If $X_i=0$ (control), then:
+
+$$
+\log\frac{p(\beta,0,Z_i)}
+{1-p(\beta,0,Z_i)}
+=
+\beta_1+\beta_3Z_i
+$$
+
+- In the logit model, treatment adds $\beta_2$ to the log odds of success while controlling for $Z_i$. 
+
+- If the model is correct, $\beta_2$ is a conditional causal effect.
+
+
+
+
+## 2. Logit Model: Assumptions
+
+The model assumes more than random assignment.
+
+It assumes:
+
+- Existence of logistic latent errors $U_i$
+
+- Independence across $U_i$
+
+- Independence between $U_i$ and $Z_i$
+
+- Linearity in the log odds
+
+Randomization does not guarantee these assumptions.
+
+## 2. Logit Model: What Randomization Justifies?
+
+Randomization guarantees the independence between $X_i$ and $U_i$. 
+
+-But it does NOT imply:
+
+$$
+\log\frac{p_i}{1-p_i}
+=
+\beta_1+\beta_2X_i+\beta_3Z_i
+$$
+
+So randomization does not automatically justify interpreting $\beta_2$ as the causal estimand.
+
+--------------
+
+## 
+::: {.big-title}
+3. From Neyman to Logits
+:::
+
+
+## 3. Logit Does Not Estimate Neyman’s $\Delta$
+
+Neyman’s target is:
+
+$$
+\Delta
+=
+\log\frac{\alpha^T}{1-\alpha^T}
+-
+\log\frac{\alpha^C}{1-\alpha^C}, \text{ where }
+$$
+
+$$
+\alpha^T = \frac{1}{n}\sum_{i=1}^n Y_i^T, \quad
+\alpha^C = \frac{1}{n}\sum_{i=1}^n Y_i^C.
+$$
+
+This is a population-level contrast.
+
+- It averages outcomes first, then takes log odds.
+
+
+## 3. Even if the Logit Model Is Right: 
+
+The individual conditional log-odds difference is:
+$$
+\begin{aligned}
+&\log\frac{p_i(1)}{1-p_i(1)}
+-
+\log\frac{p_i(0)}{1-p_i(0)}\\
+&= (\beta_1+\beta_2+\beta_3Z_i)-(\beta_1+\beta_3Z_i)\\
+&= \beta_2
+\end{aligned}
+$$
+
+
+Therefore, averaging these log-odds differences gives:
+
+$$
+\frac{1}{n}\sum_{i=1}^n
+\left[
+\log\frac{p_i(1)}{1-p_i(1)}
+-
+\log\frac{p_i(0)}{1-p_i(0)}
+\right]
+=
+\frac{1}{n}\sum_{i=1}^n \beta_2
+=
+\beta_2
+$$
+
+So $\beta_2$ is the average of conditional log-odds differences.
+
+$$
+\beta_2 \neq \Delta
+$$
+
+
+## 3. From Neyman to Logits
+
+Neyman’s setup begins with potential outcomes:
+$$
+Y_i^T,\quad Y_i^C
+$$
+
+- Randomization makes assignment independent of these potential outcomes, which justifies treatment-control comparisons.
+
+> However the logit model requires more assumptions 
+
+
+## 3. Why We Should Adjust for $Z_i$
+
+- If we believe the logit model, we are assuming treatment multiplies each subject's odds by the same amount:
+
+$$
+\frac{p_i/(1-p_i)}{q_i/(1-q_i)}
+=
+k
+$$
+
+where $p_i = P(Y_i=1 \mid X_i=1,Z_i)$ and $q_i = P(Y_i=1 \mid X_i=0,Z_i)$.
+
+- Freedman shows that after pooling:
+
+$$
+1
+<
+\frac{\bar p/(1-\bar p)}
+{\bar q/(1-\bar q)}
+<
+k
+$$
+
+Pooling moves the odds ratio toward 1.
+
+## 3. Why We Should Adjust for $Z_i$
+
+The conditional logit effect is:
+
+$$
+\beta_2=\log k = \log\frac{p_i/(1-p_i)}{q_i/(1-q_i)}
+$$
+
+But the pooled population effect:
+
+$$
+\log\frac{\bar p}{1-\bar p}
+-
+\log\frac{\bar q}{1-\bar q} \neq \beta_2
+$$
+
+
+- Freedman proves that if the logit model is wrong, the inequalities show that $\hat{\beta_2} > \hat{\Delta}$ if $\hat{\Delta} > 0$, while $\hat{\beta_2} < \hat{\Delta}$ if $\hat{\Delta} < 0$.
+
+
+---------------
+
+##
+::: {.big-title}
+4. Plug-in Estimator
+:::
+
+## 4. Plug-in Estimator: Average Predicted Probabilities
+
+To get an estimate of $\Delta$, we can average probabilities first, then take log odds. 
+
+1. First fit the logit model and get $\hat{\beta}$.:
+
+2. Then predict each subject's success probability under treatment:
+
+$$
+\tilde{\alpha}^T
+=
+\frac{1}{n}\sum_{i=1}^n p(\hat{\beta},1,Z_i)\\
+\tilde{\alpha}^C
+=
+\frac{1}{n}\sum_{i=1}^n p(\hat{\beta},0,Z_i)
+$$
+
+
+This makes use of each subject's actual $Z_i$.
+
+## 4. Plug-in Estimator: Average Predicted Probabilities
+
+3. Now plug the average predicted probabilities into the log-odds contrast:
+
+$$
+\tilde{\Delta}
+=
+\log\frac{\tilde{\alpha}^T}{1-\tilde{\alpha}^T}
+-
+\log\frac{\tilde{\alpha}^C}{1-\tilde{\alpha}^C}
+$$
+
+
+> $\tilde{\Delta}$ is consistent for $\Delta$ if the logit model is correct.
+
+-------
+
+##
+::: {.big-title}
+5. Simulation
+:::
+
+
+## 5. Simulation: Setup
+
+For each subject, generate:
+
+$$
+U_i, V_i \sim \text{Uniform}(0,1)
+$$
+
+- Set the covariate $Z_i = V_i$:
+
+- Control outcome: $Y_i^C = 1\{U_i > 1/2\}$:
+
+- Treatment outcome:  $Y_i^T = 1\{U_i+V_i > 3/4\}$
+
+> For each simulated experiment, fit a logit model and compute $\hat{\beta}_2$ and $\tilde{\Delta}$
+
+$$
+\text{True}\ \Delta
+=
+\log\frac{\alpha^T}{1-\alpha^T}
+-
+\log\frac{\alpha^C}{1-\alpha^C}
+$$
+
+
+## 5. Simulation: Main Result
+
+![](images/Freedman2008_Sim.png){width=105% fig-align="center"}
+
+The table shows:
+
+- As n gets large, the MLE $\hat{\beta}_2$ stabilizes,
+
+- The plug-in estimator stays close to the truth.
+
+- Increasing $n$ reduces variance but does not remove the bias in $\hat{\beta}_2$.

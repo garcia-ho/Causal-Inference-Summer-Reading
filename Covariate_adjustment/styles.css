@@ -1,0 +1,95 @@
+/* Turn off vertical centering behavior more aggressively */
+
+.reveal .slides section {
+
+  top: 0 !important;
+
+  padding-top: 10px !important;
+
+  padding-bottom: 10px !important;
+
+  padding-left: 20px !important;
+
+  padding-right: 20px !important;
+
+  box-sizing: border-box;
+
+}
+
+/* Slide title */
+
+.reveal h2 {
+  margin-top: 0 !important;
+  margin-bottom: 0.55em !important;
+  padding-top: 0 !important;
+  font-size: 1.15em;
+}
+
+/* Body text */
+
+.reveal {
+
+  font-size: 35px;
+
+}
+
+/* MathJax: avoid clipping, but do not shift alignment */
+.reveal mjx-container {
+  overflow: visible !important;
+}
+.reveal mjx-container[display="true"] {
+  margin: 0.35em 0 !important;
+}
+
+/* Give lines enough height so hats/tildes are not clipped */
+.reveal p,
+.reveal li {
+  line-height: 1.35;
+}
+
+/* Avoid clipping hats/tildes near line tops */
+
+.reveal p,
+.reveal li,
+.reveal h2 {
+  line-height: 1.35;
+}
+
+/* Footer */
+
+.reveal .footer {
+  font-size: 0.42em;
+  color: #999;
+  bottom: 18px;
+}
+
+/* Custom title slide */
+.reveal .title-slide-custom {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  height: 100%;
+  padding: 0 !important;
+}
+
+/* Hide empty h2 on title slide */
+.reveal .title-slide-custom h2 {
+  display: none;
+}
+
+/* Main title */
+.reveal .big-title {
+  font-size: 2.4em;
+  font-weight: 700;
+  line-height: 1.12;
+  max-width: 900px;
+}
+
+/* Optional subtitle */
+.reveal .subtitle {
+  font-size: 0.9em;
+  margin-top: 1.2em;
+  opacity: 0.75;
+}
