@@ -509,6 +509,91 @@ U_i, V_i \sim \text{Uniform}(0,1)
 <li><p>The plug-in estimator stays close to the truth.</p></li>
 <li><p>Increasing <span class="math inline">\(n\)</span> reduces variance but does not remove the bias in <span class="math inline">\(\hat{\beta}_2\)</span>.</p></li>
 </ul>
+</section>
+<section id="section-6" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<p>Freedman (2008)</p>
+</div>
+<p>On Regression Adjustment in Experiments with Several Treatments.</p>
+<p>The Annals of Applied Statistics 2008, Vol. 2, No.&nbsp;1, 176–196</p>
+</section>
+<section id="section-7" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol type="1">
+<li>Neyman’s Setup</li>
+</ol>
+</div>
+</section>
+<section id="setup-several-treatments" class="slide level2">
+<h2>1. Setup: Several Treatments</h2>
+<ul>
+<li><p>Freedman studies a randomized experiment with three treatments: <span class="math inline">\(A,\ B,\ \text{and}\ C\)</span></p></li>
+<li><p>Each subject <span class="math inline">\(i\)</span> has three fixed potential responses: <span class="math inline">\(a_i,\ b_i,\ \text{and}\ c_i\)</span></p>
+<p>If subject <span class="math inline">\(i\)</span> receives treatment <span class="math inline">\(A\)</span>, we observe <span class="math inline">\(a_i\)</span>.</p></li>
+</ul>
+<blockquote>
+<p>Parameters of Interest:</p>
+</blockquote>
+<p><span class="math display">\[
+a=\frac{1}{n}\sum_{i=1}^n a_i, \quad
+b=\frac{1}{n}\sum_{i=1}^n b_i, \quad
+c=\frac{1}{n}\sum_{i=1}^n c_i
+\]</span></p>
+<p>For example, <span class="math inline">\(a\)</span> is the average response if everyone received treatment <span class="math inline">\(A\)</span>.</p>
+</section>
+<section id="setup-observed-response" class="slide level2">
+<h2>1. Setup: Observed Response</h2>
+<ul>
+<li>Let <span class="math inline">\(U_i,V_i,W_i\)</span> be treatment indicators.</li>
+</ul>
+<p><span class="math display">\[
+U_i=1 \text{ if } i\in A, \quad
+V_i=1 \text{ if } i\in B, \quad
+W_i=1 \text{ if } i\in C
+\]</span></p>
+<blockquote>
+<p>The observed response is:</p>
+</blockquote>
+<p><span class="math display">\[
+Y_i=a_iU_i+b_iV_i+c_iW_i
+\]</span></p>
+</section>
+<section id="setup-regression-adjustment" class="slide level2">
+<h2>1. Setup: Regression Adjustment</h2>
+<p>Researchers often regress the observed outcome on treatment dummies and a covariate:</p>
+<p><span class="math display">\[
+Y_i
+\sim
+U_i+V_i+W_i+z_i
+\]</span></p>
+<p>We hope including <span class="math inline">\(z_i\)</span> adjust for random imbalance and improves precision.</p>
+<ul>
+<li>Research Question:</li>
+</ul>
+<blockquote>
+<p>What happens if we use MLR to estimate Neyman’s treatment means?</p>
+</blockquote>
+</section>
+<section id="setup-regression-adjustment-1" class="slide level2">
+<h2>1. Setup: Regression Adjustment</h2>
+<p>In Neyman’s setup, randomness comes only from treatment assignment <span class="math display">\[
+U_i,\ V_i,\ W_i
+\]</span></p>
+<p>But ordinary MLR treats the regression model as if:</p>
+<p><span class="math display">\[
+E(Y_i\mid U,V,W,z)
+=
+\beta_1U_i+\beta_2V_i+\beta_3W_i+\beta_4z_i
+\]</span></p>
+<p>with constant coefficients.</p>
+<ul>
+<li>The research question is equivelent to:</li>
+</ul>
+<blockquote>
+<p>Does randomization justify this regression adjustment?</p>
+</blockquote>
 
 
 </section>

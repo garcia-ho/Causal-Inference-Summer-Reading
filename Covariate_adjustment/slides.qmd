@@ -427,3 +427,301 @@ The table shows:
 - The plug-in estimator stays close to the truth.
 
 - Increasing $n$ reduces variance but does not remove the bias in $\hat{\beta}_2$.
+
+------------------
+## 
+
+::: {.big-title}
+Freedman (2008)
+:::
+
+On Regression Adjustment in Experiments with Several Treatments.
+
+The Annals of Applied Statistics 2008, Vol. 2, No. 1, 176–196
+
+
+## 
+::: {.big-title}
+1. Neyman's Setup
+:::
+
+## 1. Setup: Several Treatments
+
+- Freedman studies a randomized experiment with three treatments: $A,\ B,\ \text{and}\ C$
+
+- Each subject $i$ has three fixed potential responses:
+$a_i,\ b_i,\ \text{and}\ c_i$
+
+  If subject $i$ receives treatment $A$, we observe $a_i$.  
+
+> Parameters of Interest:
+
+$$
+a=\frac{1}{n}\sum_{i=1}^n a_i, \quad
+b=\frac{1}{n}\sum_{i=1}^n b_i, \quad
+c=\frac{1}{n}\sum_{i=1}^n c_i
+$$
+
+For example, $a$ is the average response if everyone received treatment $A$.
+
+## 1. Setup: Observed Response
+
+- Let $U_i,V_i,W_i$ be treatment indicators.
+
+$$
+U_i=1 \text{ if } i\in A, \quad
+V_i=1 \text{ if } i\in B, \quad
+W_i=1 \text{ if } i\in C
+$$
+
+> The observed response is:
+
+$$
+Y_i=a_iU_i+b_iV_i+c_iW_i
+$$
+
+## 1. Setup: Regression Adjustment
+
+Researchers often regress the observed outcome on treatment dummies and a covariate:
+
+$$
+Y_i
+\sim
+U_i+V_i+W_i+z_i
+$$
+
+We hope including $z_i$ adjust for random imbalance and improves precision.
+
+- Research Question:
+
+> What happens if we use MLR to estimate Neyman’s treatment means?
+
+## 1. Setup: Regression Adjustment
+
+In Neyman’s setup, randomness comes only from treatment assignment 
+$$
+U_i,\ V_i,\ W_i
+$$
+
+
+But ordinary MLR treats the regression model as if:
+
+$$
+E(Y_i\mid U,V,W,z)
+=
+\beta_1U_i+\beta_2V_i+\beta_3W_i+\beta_4z_i
+$$
+
+with constant coefficients.
+
+- The research question is equivelent to:
+
+> Does randomization justify this regression adjustment?
+
+
+## 
+::: {.big-title}
+2. Theorem 1: CLT for Random Group Averages
+:::
+
+## 2. Theorem 1: CLT for Random Group Averages
+
+For any variable $x\in\{a\,b\,c\,z\}$,
+$$
+x_A=\frac{1}{n_A}\sum_{i\in A}x_i,\quad
+x_B=\frac{1}{n_B}\sum_{i\in B}x_i,\quad
+x_C=\frac{1}{n_C}\sum_{i\in C}x_i
+$$
+
+Examples:
+
+$$
+a_B=\frac{1}{n_B}\sum_{i\in B}a_i
+$$
+
+This means: average potential outcome under treatment $begin:math:text$A$end:math:text$ among subjects assigned to group $begin:math:text$B$end:math:text$.
+
+## 2. Theorem 1: Observable vs Counterfactual
+
+Some group averages are observable:
+
+$$
+a_A,\quad b_B,\quad c_C
+$$
+
+because subjects in those groups receive the matching treatment.
+
+Others are counterfactual:
+
+$$
+a_B,\quad a_C,\quad b_A,\quad c_A
+$$
+
+They are not observed, but they are well-defined in Neyman's finite-population model.
+
+## 2. Theorem 1: The Vector
+
+Freedman studies the joint distribution of:
+
+$$
+\sqrt n
+(a_A,a_B,a_C,\ldots,z_A,z_B,z_C)
+$$
+
+More explicitly, this includes:
+
+$$
+\sqrt n
+(a_A,a_B,a_C,b_A,b_B,b_C,c_A,c_B,c_C,z_A,z_B,z_C)
+$$
+
+The randomness comes only from the random assignment into $begin:math:text$A\,B\,C$end:math:text$.
+
+## 2. Theorem 1: CLT Statement
+
+Under the regularity conditions, the 12-vector
+
+$$
+\sqrt n
+(a_A,a_B,a_C,\ldots,z_C)
+$$
+
+is asymptotically multivariate normal.
+
+The limiting means and covariances are:
+
+$$
+E(\sqrt n x_A)=0
+$$
+
+$$
+\operatorname{var}(\sqrt n x_A)
+\to
+\langle x^2\rangle\frac{1-p_A}{p_A}
+$$
+
+$$
+\operatorname{cov}(\sqrt n x_A,\sqrt n y_A)
+\to
+\langle x,y\rangle\frac{1-p_A}{p_A}
+$$
+
+$$
+\operatorname{cov}(\sqrt n x_A,\sqrt n y_B)
+\to
+-\langle x,y\rangle
+$$
+
+## 2. Theorem 1: Line 1 Meaning
+
+First line:
+
+$$
+E(\sqrt n x_A)=0
+$$
+
+This uses the normalization that the finite-population mean of $begin:math:text$x$end:math:text$ is zero.
+
+Intuition:
+
+$$
+x_A
+$$
+
+fluctuates around the full-population mean.
+
+After centering, its expected value is zero.
+
+## 2. Theorem 1: Line 2 Meaning
+
+Second line:
+
+$$
+\operatorname{var}(\sqrt n x_A)
+\to
+\langle x^2\rangle\frac{1-p_A}{p_A}
+$$
+
+This describes the randomization variance of a group average.
+
+If the population has more heterogeneity in $begin:math:text$x\_i$end:math:text$, then $begin:math:text$x\_A$end:math:text$ fluctuates more.
+
+The factor
+
+$$
+\frac{1-p_A}{p_A}
+$$
+
+depends on the treatment allocation share.
+
+## 2. Theorem 1: Line 3 Meaning
+
+Third line:
+
+$$
+\operatorname{cov}(\sqrt n x_A,\sqrt n y_A)
+\to
+\langle x,y\rangle\frac{1-p_A}{p_A}
+$$
+
+This is the covariance between two averages taken over the same random group.
+
+If $begin:math:text$x\_i$end:math:text$ and $begin:math:text$y\_i$end:math:text$ are positively associated in the population, then random group $begin:math:text$A$end:math:text$ having high $begin:math:text$x\_A$end:math:text$ tends to also have high $begin:math:text$y\_A$end:math:text$.
+
+## 2. Theorem 1: Line 4 Meaning
+
+Fourth line:
+
+$$
+\operatorname{cov}(\sqrt n x_A,\sqrt n y_B)
+\to
+-\langle x,y\rangle
+$$
+
+This is the covariance between averages from different groups.
+
+If group $begin:math:text$A$end:math:text$ gets many high-$begin:math:text$x$end:math:text$ subjects, fewer related high-$begin:math:text$y$end:math:text$ subjects are left for group $begin:math:text$B$end:math:text$.
+
+That is why the sign is negative.
+
+## 2. Theorem 1: Why It Matters
+
+Theorem 1 lets Freedman express the variance of treatment contrasts.
+
+For example, the ITT estimator for $begin:math:text$C$end:math:text$ versus $begin:math:text$A$end:math:text$ is:
+
+$$
+Y_C-Y_A=c_C-a_A
+$$
+
+Using Proposition 1 / Theorem 1:
+
+$$
+\operatorname{var}(c_C-a_A)
+=
+\operatorname{var}(c_C)
++
+\operatorname{var}(a_A)
+-
+2\operatorname{cov}(c_C,a_A)
+$$
+
+## 2. Theorem 1: ITT Variance Benchmark
+
+So the exact variance is:
+
+$$
+\frac{1}{n-1}
+\left[
+\frac{1-\tilde p_A}{\tilde p_A}\operatorname{var}(a)
++
+\frac{1-\tilde p_C}{\tilde p_C}\operatorname{var}(c)
++
+2\operatorname{cov}(a,c)
+\right]
+$$
+
+This gives the benchmark randomization variance before studying MLR adjustment.
+
+Theorem 2 then asks how regression adjustment changes this behavior.
+
