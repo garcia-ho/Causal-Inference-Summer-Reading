@@ -594,13 +594,361 @@ E(Y_i\mid U,V,W,z)
 <blockquote>
 <p>Does randomization justify this regression adjustment?</p>
 </blockquote>
+</section>
+<section id="section-8" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol start="2" type="1">
+<li>Theorem 1: CLT for Random Group Averages</li>
+</ol>
+</div>
+</section>
+<section id="theorem-1-clt-for-random-group-averages" class="slide level2">
+<h2>2. Theorem 1: CLT for Random Group Averages</h2>
+<p>For any variable <span class="math inline">\(x\in\{a,b,c,z\}\)</span>, the group averages are: <span class="math display">\[
+x_A=\frac{1}{n_A}\sum_{i\in A}x_i,\quad
+x_B=\frac{1}{n_B}\sum_{i\in B}x_i,\quad
+x_C=\frac{1}{n_C}\sum_{i\in C}x_i
+\]</span></p>
+<p>Examples:</p>
+<p><span class="math display">\[
+a_B=\frac{1}{n_B}\sum_{i\in B}a_i
+\]</span></p>
+<p>This means: average potential outcome under treatment <span class="math inline">\(A\)</span> among subjects actually assigned to group <span class="math inline">\(B\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(a_A, b_B, c_C\)</span> are observable.</p></li>
+<li><p>For example, <span class="math inline">\(a_B, a_C, b_A, c_A\)</span> are counterfactual.</p></li>
+</ul>
+</section>
+<section id="theorem-1-clt-for-random-group-averages-1" class="slide level2">
+<h2>2. Theorem 1: CLT for Random Group Averages</h2>
+<blockquote>
+<p>Theorem 1: Under the regularity conditions, the the joint distribution of:<span class="math display">\[
+\sqrt n
+(a_A,a_B,a_C, b_A, b_B, \ldots,z_C)
+\]</span> is asymptotically multivariate normal.</p>
+</blockquote>
+<p>The limiting means and covariances are:</p>
+<p><span class="math display">\[
+E(\sqrt n x_A)=0
+\]</span></p>
+<p><span class="math display">\[
+\operatorname{var}(\sqrt n x_A)
+\to
+\langle x^2\rangle\frac{1-p_A}{p_A}
+\]</span></p>
+<p><span class="math display">\[
+\operatorname{cov}(\sqrt n x_A,\sqrt n y_A)
+\to
+\langle x,y\rangle\frac{1-p_A}{p_A}
+\]</span></p>
+<p><span class="math display">\[
+\operatorname{cov}(\sqrt n x_A,\sqrt n y_B)
+\to
+-\langle x,y\rangle
+\]</span></p>
+</section>
+<section id="theorem-1-clt-for-random-group-averages-2" class="slide level2">
+<h2>2. Theorem 1: CLT for Random Group Averages</h2>
+<blockquote>
+<p>Expectation of group average: <span class="math display">\[
+E(\sqrt n x_A)=0
+\]</span></p>
+</blockquote>
+<ul>
+<li>Normalization or centering in the data is required so that the finite-population mean of <span class="math inline">\(x\)</span> is zero.</li>
+</ul>
+<blockquote>
+<p>Variance of group average: <span class="math display">\[
+\operatorname{var}(\sqrt n x_A)
+\to
+\langle x^2\rangle\frac{1-p_A}{p_A},\ \text{where}\  
+\langle x^2\rangle
+=
+\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^n x_i^2
+\]</span></p>
+</blockquote>
+<ul>
+<li><p><span class="math inline">\(p_A\)</span> is the fraction of subjects assigned to group <span class="math inline">\(A\)</span>.</p></li>
+<li><p>If the population has more heterogeneity in <span class="math inline">\(x_i\)</span>, then <span class="math inline">\(x_A\)</span> fluctuates more.</p></li>
+</ul>
+</section>
+<section id="theorem-1-clt-for-random-group-averages-3" class="slide level2">
+<h2>2. Theorem 1: CLT for Random Group Averages</h2>
+<blockquote>
+<p>Covariance between group averages from the same actual treatment group: <span class="math display">\[
+\operatorname{cov}(\sqrt n x_A,\sqrt n y_A)
+\to
+\langle x,y\rangle\frac{1-p_A}{p_A},\ \text{where}\
+\langle x,y\rangle
+=
+\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^n x_i y_i
+\]</span></p>
+</blockquote>
+<ul>
+<li><p>The term <span class="math inline">\(\langle x\,y\rangle\)</span> measures whether subjects with high <span class="math inline">\(x_i\)</span> also tend to have high <span class="math inline">\(y_i\)</span> in the whole population.</p>
+<p>If <span class="math inline">\(\langle x\,y\rangle &gt; 0\)</span>, then a group with unusually high <span class="math inline">\(x_A\)</span> also tends to have unusually high <span class="math inline">\(y_A\)</span>.</p></li>
+</ul>
+</section>
+<section id="theorem-1-clt-for-random-group-averages-4" class="slide level2">
+<h2>2. Theorem 1: CLT for Random Group Averages</h2>
+<blockquote>
+<p>Covariance between group averages from different actual treatment groups:</p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{cov}(\sqrt n x_A,\sqrt n y_B)
+\to
+-\langle x,y\rangle
+\]</span></p>
+<ul>
+<li><p>The negative sign comes from the fixed-size randomization: if group <span class="math inline">\(A\)</span> gets more subjects with high (reletive to the mean value) <span class="math inline">\(x\_i\)</span>, those subjects cannot also be in assigned to group <span class="math inline">\(B\)</span>.</p>
+<p>So different treatment groups have negatively related random imbalances.</p></li>
+</ul>
+</section>
+<section id="theorem-1-clt-for-random-group-averages-5" class="slide level2">
+<h2>2. Theorem 1: CLT for Random Group Averages</h2>
+<p>Theorem 1 allows us to express the exact variance of treatment contrasts.</p>
+<p>For example, the ITT estimator for <span class="math inline">\(C\)</span> versus <span class="math inline">\(A\)</span> is:</p>
+<p><span class="math display">\[
+Y_C-Y_A=c_C-a_A = \frac{1}{n_C}\sum_{i\in C}c_i - \frac{1}{n_A}\sum_{i\in A}a_i
+\]</span></p>
+<p>Using Theorem 1:</p>
+<p><span class="math display">\[
+\operatorname{var}(c_C-a_A)
+=
+\operatorname{var}(c_C)
++
+\operatorname{var}(a_A)
+-
+2\operatorname{cov}(c_C,a_A)
+\]</span></p>
+<p>So the exact variance is:</p>
+<p><span class="math display">\[
+\frac{1}{n-1}
+\left[
+\frac{1-\tilde p_A}{\tilde p_A}\operatorname{var}(a)
++
+\frac{1-\tilde p_C}{\tilde p_C}\operatorname{var}(c)
++
+2\operatorname{cov}(a,c)
+\right]
+\]</span></p>
+<ul>
+<li>This gives the benchmark randomization variance before MLR adjustment.</li>
+</ul>
+</section>
+<section id="section-9" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol start="3" type="1">
+<li>Theorem 2: Asymptotics for multiple regression estimators</li>
+</ol>
+</div>
+</section>
+<section id="theorem-2-asymptotics-for-multiple-regression-estimators" class="slide level2">
+<h2>3. Theorem 2: Asymptotics for multiple regression estimators</h2>
+<p>Applied researchers often fit the linear regression model:</p>
+<p><span class="math display">\[
+E(Y_i\mid U,V,W,z)
+=
+\beta_1U_i+\beta_2V_i+\beta_3W_i+\beta_4z_i
+\]</span></p>
+<p>Here: <span class="math inline">\(\beta_1,\beta_2,\beta_3\)</span> are interpreted as adjusted treatment means for <span class="math inline">\(A\,B\,C\)</span>.</p>
+<p>Running OLS gives:</p>
+<p><span class="math display">\[
+\hat{\beta}_{MR}
+=
+(\hat{\beta}_1,\hat{\beta}_2,\hat{\beta}_3)'
+\]</span></p>
+<ul>
+<li>Freedman studies whether this estimates Neyman’s target:</li>
+</ul>
+<p><span class="math display">\[
+(a,b,c)', \quad \text{where} \
+a=\frac{1}{n}\sum_i a_i,\quad
+b=\frac{1}{n}\sum_i b_i,\quad
+c=\frac{1}{n}\sum_i c_i
+\]</span></p>
+</section>
+<section id="theorem-2-asymptotics-for-multiple-regression-estimators-1" class="slide level2">
+<h2>3. Theorem 2: Asymptotics for multiple regression estimators</h2>
+<p>Freedman shows the adjusted treatment means can be written as:</p>
+<blockquote>
+<p><span class="math display">\[
+\hat{\beta}_{MLR}
+=
+(a_A-\hat Q z_A,\ b_B-\hat Q z_B,\ c_C-\hat Q z_C)'
+\]</span></p>
+</blockquote>
+<ul>
+<li>So regression adjustment equals:</li>
+</ul>
+<p><span class="math display">\[
+\text{raw group mean}
+-
+\text{estimated covariate correction}
+\]</span></p>
+<ul>
+<li>The population adjustment slope is:</li>
+</ul>
+<p><span class="math display">\[
+Q=
+p_A\langle az\rangle
++
+p_B\langle bz\rangle
++
+p_C\langle cz\rangle
+\]</span></p>
+<ul>
+<li><p>The term <span class="math inline">\(z_A=\frac{1}{n_A}\sum_{i\in A}z_i\)</span> is the average covariate value in group <span class="math inline">\(A\)</span>.</p>
+<p>If <span class="math inline">\(z_A &gt; 0\)</span>, group <span class="math inline">\(A\)</span> has above-average covariate values.</p></li>
+</ul>
+</section>
+<section id="theorem-2-asymptotics-for-multiple-regression-estimators-2" class="slide level2">
+<h2>3. Theorem 2: Asymptotics for multiple regression estimators</h2>
+<ul>
+<li>Finite-population target (Not observable):</li>
+</ul>
+<p><span class="math display">\[
+\tilde Q
+=
+\tilde{p}_A az+\tilde{p}_B bz+\tilde{p}_C cz
+\]</span></p>
+<ul>
+<li>Asymptotic target:</li>
+</ul>
+<p><span class="math display">\[
+Q
+=
+p_A\langle az\rangle+p_B\langle bz\rangle+p_C\langle cz\rangle
+\]</span></p>
+<p>It is the large-sample limit of <span class="math inline">\(\tilde{Q}\)</span>.</p>
+<ul>
+<li><p>Estimated slope from MLR <span class="math inline">\(\hat{Q}\)</span>: This is the OLS coefficient on <span class="math inline">\(z_i\)</span> in: <span class="math display">\[
+Y_i\sim U_i+V_i+W_i+z_i
+\]</span></p></li>
+<li><p>Main relationship:</p></li>
+</ul>
+<p><span class="math display">\[
+\hat Q \approx \tilde Q \to Q
+\]</span></p>
+</section>
+<section id="theorem-2-asymptotics-for-multiple-regression-estimators-3" class="slide level2">
+<h2>3. Theorem 2: Asymptotics for multiple regression estimators</h2>
+<blockquote>
+<p>Theorem 2: <span class="math display">\[
+\begin{aligned}
+\hat{\beta}_{MLR}-\beta
+&amp;= (a_A-\hat{Q}z_A-a,\ b_B-\hat{Q}z_B-b,\ c_C-\hat{Q}z_C-c)'\\
+&amp;=
+\frac{\zeta_n}{\sqrt n}
+-
+\frac{K}{n}
++
+\rho_n
+\end{aligned}
+\]</span></p>
+</blockquote>
+<p>where <span class="math display">\[
+\zeta_n \Rightarrow N(0,\Omega), \quad
+K=(K_A,K_B,K_C)', \quad
+\rho_n=O(n^{-3/2})
+\]</span></p>
+<ul>
+<li><p>After normalization, <span class="math inline">\(\beta = (a,b,c) = (0,0,0)\)</span></p></li>
+<li><p><span class="math inline">\(K_A = cov(az, z) − \tilde{p}_A cov(az, z) − \tilde{p}_B cov(bz, z) − \tilde{p}_C cov(cz, z),\)</span></p></li>
+</ul>
+</section>
+<section id="theorem-2-asymptotics-for-multiple-regression-estimators-4" class="slide level2">
+<h2>3. Theorem 2: Asymptotics for multiple regression estimators</h2>
+<blockquote>
+<p>Theorem 2: <span class="math display">\[
+\hat{\beta}_{MLR}-\beta
+=
+\frac{\zeta_n}{\sqrt n}
+-
+\frac{K}{n}
++
+\rho_n
+\]</span></p>
+</blockquote>
+<p>The first term is: <span class="math display">\[
+\frac{\zeta_n}{\sqrt n} = (a_A-\tilde{Q}z_A,\ b_B-\tilde{Q}z_B,\ c_C-\tilde{Q}z_C)'.
+\]</span></p>
+<p>This is the randomization error representing how much the MLR estimator changes across repeated random assignments.</p>
+<ul>
+<li><span class="math inline">\(\zeta_n \Rightarrow N(0,\Omega)\)</span> in large samples. It is order <span class="math inline">\(n^{-1/2}\)</span>.</li>
+</ul>
+<p>This term comes from random imbalance in group averages such as:</p>
+<p><span class="math display">\[
+a_A,\quad b_B,\quad c_C,\quad z_A,\quad z_B,\quad z_C
+\]</span></p>
+</section>
+<section id="theorem-2-asymptotics-for-multiple-regression-estimators-5" class="slide level2">
+<h2>3. Theorem 2: Asymptotics for multiple regression estimators</h2>
+<blockquote>
+<p>Theorem 2: <span class="math display">\[
+\hat{\beta}_{MLR}-\beta
+=
+\frac{\zeta_n}{\sqrt n}
+-
+\frac{K}{n}
++
+\rho_n
+\]</span></p>
+</blockquote>
+<p>The second term is:</p>
+<p><span class="math display">\[
+-\frac{K}{n}, \quad \text{where} \ K=(K_A,K_B,K_C)'
+\]</span></p>
+<ul>
+<li>This is the finite-sample bias term. It is order <span class="math inline">\(n^{-1}&lt; n^{-1/2}\)</span></li>
+</ul>
+<p><span class="math display">\[
+K_A = cov(az, z) − \tilde{p}_A cov(az, z) − \tilde{p}_B cov(bz, z) − \tilde{p}_C cov(cz, z),
+\]</span></p>
+<ul>
+<li><p>The bias of <span class="math inline">\(\hat{\beta}_A - \beta_A\)</span>comes from the randomness in the estimated adjustment slope <span class="math inline">\(\hat{Q}\)</span> and the randomness in the group covariate average <span class="math inline">\(z_A\)</span>.</p></li>
+<li><p>It shows that MLR is not exactly unbiased for finite samples.</p></li>
+</ul>
+</section>
+<section id="theorem-2-correct-asymptotic-variance" class="slide level2">
+<h2>3. Theorem 2: Correct Asymptotic Variance</h2>
+<blockquote>
+<p>Theorem 2: <span class="math display">\[
+\hat{\beta}_{MLR}-\beta
+=
+\frac{\zeta_n}{\sqrt n}
+-
+\frac{K}{n}
++
+\rho_n
+\]</span></p>
+</blockquote>
+<p>The first term <span class="math inline">\(\zeta_n \Rightarrow N(0,\Omega)\)</span> has variance matrix <span class="math inline">\(\Omega\)</span> with entries such as:</p>
+<p><span class="math display">\[
+\Omega_{11}
+=
+\frac{1-p_A}{p_A}
+\lim_{n\to\infty} \operatorname{var}(a-Qz)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\Omega_{12}
+=
+-\lim_{n\to\infty} \operatorname{cov}(a-Qz,\ b-Qz)
+\]</span></p>
+<ul>
+<li><p>The true asymptotic variance is based on adjusted potential outcomes: <span class="math inline">\(a-Qz,\ b-Qz,\ c-Qz\)</span>.</p></li>
+<li><p>MLR works like applying ITT to residualized potential outcomes.</p></li>
+</ul>
 
 
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Randomization Does Not Justify Logistic Regression</p>
+<p>Covariate Adjustments</p>
 </div>
 </div></div>
 

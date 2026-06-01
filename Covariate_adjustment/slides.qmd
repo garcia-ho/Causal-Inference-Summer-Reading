@@ -12,7 +12,7 @@ format:
     math: mathjax
     url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
     css: styles.css
-    footer: "Randomization Does Not Justify Logistic Regression"
+    footer: "Covariate Adjustments"
     center: false
 ---
 ## 
@@ -429,6 +429,7 @@ The table shows:
 - Increasing $n$ reduces variance but does not remove the bias in $\hat{\beta}_2$.
 
 ------------------
+
 ## 
 
 ::: {.big-title}
@@ -526,7 +527,7 @@ with constant coefficients.
 
 ## 2. Theorem 1: CLT for Random Group Averages
 
-For any variable $x\in\{a\,b\,c\,z\}$,
+For any variable $x\in\{a,b,c,z\}$, the group averages are:
 $$
 x_A=\frac{1}{n_A}\sum_{i\in A}x_i,\quad
 x_B=\frac{1}{n_B}\sum_{i\in B}x_i,\quad
@@ -539,53 +540,20 @@ $$
 a_B=\frac{1}{n_B}\sum_{i\in B}a_i
 $$
 
-This means: average potential outcome under treatment $begin:math:text$A$end:math:text$ among subjects assigned to group $begin:math:text$B$end:math:text$.
+This means: average potential outcome under treatment $A$ among subjects actually assigned to group $B$.
 
-## 2. Theorem 1: Observable vs Counterfactual
+- $a_A, b_B, c_C$ are observable.
 
-Some group averages are observable:
+- For example, $a_B, a_C, b_A, c_A$ are counterfactual.
 
-$$
-a_A,\quad b_B,\quad c_C
-$$
 
-because subjects in those groups receive the matching treatment.
 
-Others are counterfactual:
+## 2. Theorem 1: CLT for Random Group Averages
 
-$$
-a_B,\quad a_C,\quad b_A,\quad c_A
-$$
-
-They are not observed, but they are well-defined in Neyman's finite-population model.
-
-## 2. Theorem 1: The Vector
-
-Freedman studies the joint distribution of:
-
-$$
+> Theorem 1: Under the regularity conditions, the the joint distribution of:$$
 \sqrt n
-(a_A,a_B,a_C,\ldots,z_A,z_B,z_C)
+(a_A,a_B,a_C, b_A, b_B, \ldots,z_C)
 $$
-
-More explicitly, this includes:
-
-$$
-\sqrt n
-(a_A,a_B,a_C,b_A,b_B,b_C,c_A,c_B,c_C,z_A,z_B,z_C)
-$$
-
-The randomness comes only from the random assignment into $begin:math:text$A\,B\,C$end:math:text$.
-
-## 2. Theorem 1: CLT Statement
-
-Under the regularity conditions, the 12-vector
-
-$$
-\sqrt n
-(a_A,a_B,a_C,\ldots,z_C)
-$$
-
 is asymptotically multivariate normal.
 
 The limiting means and covariances are:
@@ -612,65 +580,53 @@ $$
 -\langle x,y\rangle
 $$
 
-## 2. Theorem 1: Line 1 Meaning
+## 2. Theorem 1: CLT for Random Group Averages
 
-First line:
-
+> Expectation of group average:
 $$
 E(\sqrt n x_A)=0
 $$
 
-This uses the normalization that the finite-population mean of $begin:math:text$x$end:math:text$ is zero.
+- Normalization or centering in the data is required so that the finite-population mean of $x$ is zero.
 
-Intuition:
 
-$$
-x_A
-$$
-
-fluctuates around the full-population mean.
-
-After centering, its expected value is zero.
-
-## 2. Theorem 1: Line 2 Meaning
-
-Second line:
-
+> Variance of group average:
 $$
 \operatorname{var}(\sqrt n x_A)
 \to
-\langle x^2\rangle\frac{1-p_A}{p_A}
+\langle x^2\rangle\frac{1-p_A}{p_A},\ \text{where}\  
+\langle x^2\rangle
+=
+\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^n x_i^2
 $$
 
-This describes the randomization variance of a group average.
+- $p_A$ is the fraction of subjects assigned to group $A$.
 
-If the population has more heterogeneity in $begin:math:text$x\_i$end:math:text$, then $begin:math:text$x\_A$end:math:text$ fluctuates more.
+- If the population has more heterogeneity in $x_i$, then $x_A$ fluctuates more.
 
-The factor
 
-$$
-\frac{1-p_A}{p_A}
-$$
 
-depends on the treatment allocation share.
+## 2.  Theorem 1: CLT for Random Group Averages
 
-## 2. Theorem 1: Line 3 Meaning
-
-Third line:
-
+> Covariance between group averages from the same actual  treatment group:
 $$
 \operatorname{cov}(\sqrt n x_A,\sqrt n y_A)
 \to
-\langle x,y\rangle\frac{1-p_A}{p_A}
+\langle x,y\rangle\frac{1-p_A}{p_A},\ \text{where}\ 
+\langle x,y\rangle
+=
+\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^n x_i y_i
 $$
 
-This is the covariance between two averages taken over the same random group.
 
-If $begin:math:text$x\_i$end:math:text$ and $begin:math:text$y\_i$end:math:text$ are positively associated in the population, then random group $begin:math:text$A$end:math:text$ having high $begin:math:text$x\_A$end:math:text$ tends to also have high $begin:math:text$y\_A$end:math:text$.
 
-## 2. Theorem 1: Line 4 Meaning
+- The term $\langle x\,y\rangle$ measures whether subjects with high $x_i$ also tend to have high $y_i$ in the whole population.
 
-Fourth line:
+  If $\langle x\,y\rangle > 0$, then a group with unusually high $x_A$ also tends to have unusually high $y_A$.
+
+## 2. Theorem 1: CLT for Random Group Averages
+
+> Covariance between group averages from different actual treatment groups:
 
 $$
 \operatorname{cov}(\sqrt n x_A,\sqrt n y_B)
@@ -678,23 +634,21 @@ $$
 -\langle x,y\rangle
 $$
 
-This is the covariance between averages from different groups.
+- The negative sign comes from the fixed-size randomization: if group $A$ gets more subjects with high (reletive to the mean value) $x\_i$, those subjects cannot also be in assigned to group $B$.
 
-If group $begin:math:text$A$end:math:text$ gets many high-$begin:math:text$x$end:math:text$ subjects, fewer related high-$begin:math:text$y$end:math:text$ subjects are left for group $begin:math:text$B$end:math:text$.
+  So different treatment groups have negatively related random imbalances.
 
-That is why the sign is negative.
+## 2. Theorem 1: CLT for Random Group Averages
 
-## 2. Theorem 1: Why It Matters
+Theorem 1 allows us to express the exact variance of treatment contrasts.
 
-Theorem 1 lets Freedman express the variance of treatment contrasts.
-
-For example, the ITT estimator for $begin:math:text$C$end:math:text$ versus $begin:math:text$A$end:math:text$ is:
+For example, the ITT estimator for $C$ versus $A$ is:
 
 $$
-Y_C-Y_A=c_C-a_A
+Y_C-Y_A=c_C-a_A = \frac{1}{n_C}\sum_{i\in C}c_i - \frac{1}{n_A}\sum_{i\in A}a_i
 $$
 
-Using Proposition 1 / Theorem 1:
+Using Theorem 1:
 
 $$
 \operatorname{var}(c_C-a_A)
@@ -705,8 +659,6 @@ $$
 -
 2\operatorname{cov}(c_C,a_A)
 $$
-
-## 2. Theorem 1: ITT Variance Benchmark
 
 So the exact variance is:
 
@@ -721,7 +673,238 @@ $$
 \right]
 $$
 
-This gives the benchmark randomization variance before studying MLR adjustment.
+- This gives the benchmark randomization variance before MLR adjustment.
 
-Theorem 2 then asks how regression adjustment changes this behavior.
 
+## 
+::: {.big-title}
+3. Theorem 2: Asymptotics for multiple regression estimators
+:::
+
+## 3. Theorem 2: Asymptotics for multiple regression estimators
+
+Applied researchers often fit the linear regression model:
+
+$$
+E(Y_i\mid U,V,W,z)
+=
+\beta_1U_i+\beta_2V_i+\beta_3W_i+\beta_4z_i
+$$
+
+Here: $\beta_1,\beta_2,\beta_3$ are interpreted as adjusted treatment means for $A\,B\,C$.
+
+Running OLS gives:
+
+$$
+\hat{\beta}_{MR}
+=
+(\hat{\beta}_1,\hat{\beta}_2,\hat{\beta}_3)'
+$$
+
+- Freedman studies whether this estimates Neyman’s target:
+
+$$
+(a,b,c)', \quad \text{where} \
+a=\frac{1}{n}\sum_i a_i,\quad
+b=\frac{1}{n}\sum_i b_i,\quad
+c=\frac{1}{n}\sum_i c_i
+$$
+
+
+
+
+## 3. Theorem 2: Asymptotics for multiple regression estimators
+
+Freedman shows the adjusted treatment means can be written as:
+
+> $$
+\hat{\beta}_{MLR}
+=
+(a_A-\hat Q z_A,\ b_B-\hat Q z_B,\ c_C-\hat Q z_C)'
+$$
+
+- So regression adjustment equals:
+
+$$
+\text{raw group mean}
+-
+\text{estimated covariate correction}
+$$
+
+
+- The population adjustment slope is:
+
+$$
+Q=
+p_A\langle az\rangle
++
+p_B\langle bz\rangle
++
+p_C\langle cz\rangle
+$$
+
+- The term $z_A=\frac{1}{n_A}\sum_{i\in A}z_i$ is the average covariate value in group $A$. 
+  
+  If $z_A > 0$, group $A$ has above-average covariate values.
+
+
+
+
+## 3. Theorem 2: Asymptotics for multiple regression estimators
+
+- Finite-population target (Not observable):
+
+$$
+\tilde Q
+=
+\tilde{p}_A az+\tilde{p}_B bz+\tilde{p}_C cz
+$$
+
+
+
+- Asymptotic target:
+
+$$
+Q
+=
+p_A\langle az\rangle+p_B\langle bz\rangle+p_C\langle cz\rangle
+$$
+
+It is the large-sample limit of $\tilde{Q}$.
+
+- Estimated slope from MLR $\hat{Q}$:
+  This is the OLS coefficient on $z_i$ in: 
+  $$
+  Y_i\sim U_i+V_i+W_i+z_i
+  $$
+
+
+- Main relationship:
+
+$$
+\hat Q \approx \tilde Q \to Q
+$$
+
+
+
+## 3. Theorem 2: Asymptotics for multiple regression estimators
+
+> Theorem 2:
+$$
+\begin{aligned}
+\hat{\beta}_{MLR}-\beta
+&= (a_A-\hat{Q}z_A-a,\ b_B-\hat{Q}z_B-b,\ c_C-\hat{Q}z_C-c)'\\
+&=
+\frac{\zeta_n}{\sqrt n}
+-
+\frac{K}{n}
++
+\rho_n
+\end{aligned}
+$$
+
+where
+$$
+\zeta_n \Rightarrow N(0,\Omega), \quad
+K=(K_A,K_B,K_C)', \quad
+\rho_n=O(n^{-3/2})
+$$
+
+- After normalization, $\beta = (a,b,c) = (0,0,0)$
+
+- $K_A = cov(az, z) − \tilde{p}_A cov(az, z) − \tilde{p}_B cov(bz, z) − \tilde{p}_C cov(cz, z),$
+
+
+
+## 3. Theorem 2: Asymptotics for multiple regression estimators
+> Theorem 2:
+$$
+\hat{\beta}_{MLR}-\beta
+=
+\frac{\zeta_n}{\sqrt n}
+-
+\frac{K}{n}
++
+\rho_n
+$$
+
+The first term is:
+$$
+\frac{\zeta_n}{\sqrt n} = (a_A-\tilde{Q}z_A,\ b_B-\tilde{Q}z_B,\ c_C-\tilde{Q}z_C)'.
+$$
+
+This is the randomization error representing how much the MLR estimator changes across repeated random assignments.
+
+- $\zeta_n \Rightarrow N(0,\Omega)$ in large samples. It is order $n^{-1/2}$.
+
+
+This term comes from random imbalance in group averages such as:
+
+$$
+a_A,\quad b_B,\quad c_C,\quad z_A,\quad z_B,\quad z_C
+$$
+
+## 3. Theorem 2: Asymptotics for multiple regression estimators
+> Theorem 2:
+$$
+\hat{\beta}_{MLR}-\beta
+=
+\frac{\zeta_n}{\sqrt n}
+-
+\frac{K}{n}
++
+\rho_n
+$$
+
+The second term is:
+
+$$
+-\frac{K}{n}, \quad \text{where} \ K=(K_A,K_B,K_C)'
+$$
+
+- This is the finite-sample bias term. It is order $n^{-1}< n^{-1/2}$ 
+
+$$
+K_A = cov(az, z) − \tilde{p}_A cov(az, z) − \tilde{p}_B cov(bz, z) − \tilde{p}_C cov(cz, z),
+$$
+
+- The bias of $\hat{\beta}_A - \beta_A$comes from the randomness in the estimated adjustment slope $\hat{Q}$ and the randomness in the group covariate average $z_A$.
+
+
+- It shows that MLR is not exactly unbiased for finite samples.
+
+
+
+## 3. Theorem 2: Correct Asymptotic Variance
+
+> Theorem 2:
+$$
+\hat{\beta}_{MLR}-\beta
+=
+\frac{\zeta_n}{\sqrt n}
+-
+\frac{K}{n}
++
+\rho_n
+$$
+
+The first term $\zeta_n \Rightarrow N(0,\Omega)$ has variance matrix $\Omega$ with entries such as:
+
+$$
+\Omega_{11}
+=
+\frac{1-p_A}{p_A}
+\lim_{n\to\infty} \operatorname{var}(a-Qz)
+$$
+
+and
+
+$$
+\Omega_{12}
+=
+-\lim_{n\to\infty} \operatorname{cov}(a-Qz,\ b-Qz)
+$$
+
+- The true asymptotic variance is based on adjusted potential outcomes: $a-Qz,\ b-Qz,\ c-Qz$.
+
+- MLR works like applying ITT to residualized potential outcomes.
