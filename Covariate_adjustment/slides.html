@@ -599,7 +599,7 @@ E(Y_i\mid U,V,W,z)
 <h2></h2>
 <div class="big-title">
 <ol start="2" type="1">
-<li>Theorem 1: CLT for Random Group Averages</li>
+<li>CLT for Random Group Averages</li>
 </ol>
 </div>
 </section>
@@ -620,10 +620,10 @@ a_B=\frac{1}{n_B}\sum_{i\in B}a_i
 <li><p>For example, <span class="math inline">\(a_B, a_C, b_A, c_A\)</span> are counterfactual.</p></li>
 </ul>
 </section>
-<section id="theorem-1-clt-for-random-group-averages-1" class="slide level2">
-<h2>2. Theorem 1: CLT for Random Group Averages</h2>
+<section id="clt-for-random-group-averages" class="slide level2">
+<h2>2. CLT for Random Group Averages</h2>
 <blockquote>
-<p>Theorem 1: Under the regularity conditions, the the joint distribution of:<span class="math display">\[
+<p><strong>Theorem 1</strong>: Under the regularity conditions, the the joint distribution of:<span class="math display">\[
 \sqrt n
 (a_A,a_B,a_C, b_A, b_B, \ldots,z_C)
 \]</span> is asymptotically multivariate normal.</p>
@@ -648,7 +648,7 @@ E(\sqrt n x_A)=0
 -\langle x,y\rangle
 \]</span></p>
 </section>
-<section id="theorem-1-clt-for-random-group-averages-2" class="slide level2">
+<section id="theorem-1-clt-for-random-group-averages-1" class="slide level2">
 <h2>2. Theorem 1: CLT for Random Group Averages</h2>
 <blockquote>
 <p>Expectation of group average: <span class="math display">\[
@@ -673,7 +673,7 @@ E(\sqrt n x_A)=0
 <li><p>If the population has more heterogeneity in <span class="math inline">\(x_i\)</span>, then <span class="math inline">\(x_A\)</span> fluctuates more.</p></li>
 </ul>
 </section>
-<section id="theorem-1-clt-for-random-group-averages-3" class="slide level2">
+<section id="theorem-1-clt-for-random-group-averages-2" class="slide level2">
 <h2>2. Theorem 1: CLT for Random Group Averages</h2>
 <blockquote>
 <p>Covariance between group averages from the same actual treatment group: <span class="math display">\[
@@ -690,7 +690,7 @@ E(\sqrt n x_A)=0
 <p>If <span class="math inline">\(\langle x\,y\rangle &gt; 0\)</span>, then a group with unusually high <span class="math inline">\(x_A\)</span> also tends to have unusually high <span class="math inline">\(y_A\)</span>.</p></li>
 </ul>
 </section>
-<section id="theorem-1-clt-for-random-group-averages-4" class="slide level2">
+<section id="theorem-1-clt-for-random-group-averages-3" class="slide level2">
 <h2>2. Theorem 1: CLT for Random Group Averages</h2>
 <blockquote>
 <p>Covariance between group averages from different actual treatment groups:</p>
@@ -701,11 +701,11 @@ E(\sqrt n x_A)=0
 -\langle x,y\rangle
 \]</span></p>
 <ul>
-<li><p>The negative sign comes from the fixed-size randomization: if group <span class="math inline">\(A\)</span> gets more subjects with high (reletive to the mean value) <span class="math inline">\(x\_i\)</span>, those subjects cannot also be in assigned to group <span class="math inline">\(B\)</span>.</p>
+<li><p>The negative sign comes from the fixed-size randomization: if group <span class="math inline">\(A\)</span> gets more subjects with high (reletive to the mean value) <span class="math inline">\(x_i\)</span>, those subjects cannot also be in assigned to group <span class="math inline">\(B\)</span>.</p>
 <p>So different treatment groups have negatively related random imbalances.</p></li>
 </ul>
 </section>
-<section id="theorem-1-clt-for-random-group-averages-5" class="slide level2">
+<section id="theorem-1-clt-for-random-group-averages-4" class="slide level2">
 <h2>2. Theorem 1: CLT for Random Group Averages</h2>
 <p>Theorem 1 allows us to express the exact variance of treatment contrasts.</p>
 <p>For example, the ITT estimator for <span class="math inline">\(C\)</span> versus <span class="math inline">\(A\)</span> is:</p>
@@ -741,7 +741,7 @@ Y_C-Y_A=c_C-a_A = \frac{1}{n_C}\sum_{i\in C}c_i - \frac{1}{n_A}\sum_{i\in A}a_i
 <h2></h2>
 <div class="big-title">
 <ol start="3" type="1">
-<li>Theorem 2: Asymptotics for multiple regression estimators</li>
+<li>Asymptotics for multiple regression estimators</li>
 </ol>
 </div>
 </section>
@@ -836,7 +836,7 @@ Y_i\sim U_i+V_i+W_i+z_i
 <section id="theorem-2-asymptotics-for-multiple-regression-estimators-3" class="slide level2">
 <h2>3. Theorem 2: Asymptotics for multiple regression estimators</h2>
 <blockquote>
-<p>Theorem 2: <span class="math display">\[
+<p><strong>Theorem 2</strong>: <span class="math display">\[
 \begin{aligned}
 \hat{\beta}_{MLR}-\beta
 &amp;= (a_A-\hat{Q}z_A-a,\ b_B-\hat{Q}z_B-b,\ c_C-\hat{Q}z_C-c)'\\
@@ -862,7 +862,7 @@ K=(K_A,K_B,K_C)', \quad
 <section id="theorem-2-asymptotics-for-multiple-regression-estimators-4" class="slide level2">
 <h2>3. Theorem 2: Asymptotics for multiple regression estimators</h2>
 <blockquote>
-<p>Theorem 2: <span class="math display">\[
+<p><strong>Theorem 2</strong>: <span class="math display">\[
 \hat{\beta}_{MLR}-\beta
 =
 \frac{\zeta_n}{\sqrt n}
@@ -887,7 +887,7 @@ a_A,\quad b_B,\quad c_C,\quad z_A,\quad z_B,\quad z_C
 <section id="theorem-2-asymptotics-for-multiple-regression-estimators-5" class="slide level2">
 <h2>3. Theorem 2: Asymptotics for multiple regression estimators</h2>
 <blockquote>
-<p>Theorem 2: <span class="math display">\[
+<p><strong>Theorem 2</strong>: <span class="math display">\[
 \hat{\beta}_{MLR}-\beta
 =
 \frac{\zeta_n}{\sqrt n}
@@ -915,7 +915,7 @@ K_A = cov(az, z) − \tilde{p}_A cov(az, z) − \tilde{p}_B cov(bz, z) − \tild
 <section id="theorem-2-correct-asymptotic-variance" class="slide level2">
 <h2>3. Theorem 2: Correct Asymptotic Variance</h2>
 <blockquote>
-<p>Theorem 2: <span class="math display">\[
+<p><strong>Theorem 2</strong>: <span class="math display">\[
 \hat{\beta}_{MLR}-\beta
 =
 \frac{\zeta_n}{\sqrt n}
@@ -942,6 +942,299 @@ K_A = cov(az, z) − \tilde{p}_A cov(az, z) − \tilde{p}_B cov(bz, z) − \tild
 <li><p>The true asymptotic variance is based on adjusted potential outcomes: <span class="math inline">\(a-Qz,\ b-Qz,\ c-Qz\)</span>.</p></li>
 <li><p>MLR works like applying ITT to residualized potential outcomes.</p></li>
 </ul>
+</section>
+<section id="section-10" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol start="4" type="1">
+<li>Asymptotic nominal variances.</li>
+</ol>
+</div>
+</section>
+<section id="theorem-3-asymptotic-nominal-variances" class="slide level2">
+<h2>4. Theorem 3: Asymptotic nominal variances</h2>
+<ul>
+<li><p>Theorem 2 gives the asymptotic distribution of the adjusted MLR estimator.</p></li>
+<li><p>But applied researchers usually report standard errors of the OLS estimators.</p></li>
+</ul>
+<blockquote>
+<p>Theorem 3 try to answer the question:</p>
+</blockquote>
+<p>Do the MLR standard error formulas estimate the correct randomization variance?</p>
+</section>
+<section id="theorem-3-asymptotic-nominal-variances-1" class="slide level2">
+<h2>4. Theorem 3: Asymptotic nominal variances</h2>
+<p>The usual (nominal) regression covariance formula is:</p>
+<p><span class="math display">\[
+\hat{\Omega}_{nom}
+=
+\hat{\sigma}^2(X'X)^{-1}
+\]</span></p>
+<blockquote>
+<p><strong>Theorem 3</strong>: <span class="math display">\[
+\frac{X'X}{n}\to D\\
+\hat{\sigma}^2\to \sigma^2\\
+n\hat{\Omega}_{nom}
+\to
+\sigma^2D^{-1}
+\]</span></p>
+</blockquote>
+<p>The usual regression variance formula has a large-sample limit.</p>
+<ul>
+<li>But this limit is generally not the correct variance from Theorem 2.</li>
+</ul>
+</section>
+<section id="theorem-3-asymptotic-nominal-variances-2" class="slide level2">
+<h2>4. Theorem 3: Asymptotic nominal variances</h2>
+<blockquote>
+<p><span class="math display">\[
+\frac{X'X}{n}\to D
+\]</span></p>
+</blockquote>
+<p>The design matrix is:</p>
+<p><span class="math display">\[
+X=(U,V,W,z)
+\]</span></p>
+<p>Since treatment proportions stabilize,</p>
+<p><span class="math display">\[
+\tilde p_A\to p_A,\quad
+\tilde p_B\to p_B,\quad
+\tilde p_C\to p_C
+\]</span></p>
+<p>the normalized cross-product matrix converges to:</p>
+<p><span class="math display">\[
+D=
+\begin{pmatrix}
+p_A&amp;0&amp;0&amp;0\\
+0&amp;p_B&amp;0&amp;0\\
+0&amp;0&amp;p_C&amp;0\\
+0&amp;0&amp;0&amp;1
+\end{pmatrix}
+\]</span></p>
+</section>
+<section id="theorem-3asymptotic-nominal-variances" class="slide level2">
+<h2>4. Theorem 3:Asymptotic nominal variances</h2>
+<blockquote>
+<p><span class="math display">\[
+\frac{X'X}{n}\to D
+\]</span></p>
+</blockquote>
+<p>The treatment dummies are mutually exclusive:</p>
+<p><span class="math display">\[
+U_iV_i=U_iW_i=V_iW_i=0
+\]</span></p>
+<p>and <span class="math inline">\(z_i\)</span> is normalized:</p>
+<p><span class="math display">\[
+\frac{1}{n}\sum_i z_i=0,
+\qquad
+\frac{1}{n}\sum_i z_i^2=1.
+\]</span></p>
+<p>So asymptotically, the columns of <span class="math inline">\(X\)</span> have cross-products summarized by <span class="math inline">\(D\)</span>.</p>
+</section>
+<section id="theorem-3-asymptotic-nominal-variances-3" class="slide level2">
+<h2>4. Theorem 3: Asymptotic nominal variances</h2>
+<blockquote>
+<p>Second line: <span class="math display">\[
+\hat{\sigma}^2\to \sigma^2
+\]</span></p>
+</blockquote>
+<p>Here <span class="math inline">\(\hat{\sigma}^2\)</span> is the nominal residual variance from OLS.</p>
+<p>Its limit is:</p>
+<p><span class="math display">\[
+\sigma^2
+=
+\lim_{n\to\infty}
+\left[
+\tilde p_A\operatorname{var}(a)
++
+\tilde p_B\operatorname{var}(b)
++
+\tilde p_C\operatorname{var}(c)
+\right]
+-
+Q^2
+\]</span></p>
+<p>This is a pooled residual-variation quantity.</p>
+</section>
+<section id="theorem-3-asymptotic-nominal-variances-4" class="slide level2">
+<h2>4. Theorem 3: Asymptotic nominal variances</h2>
+<p>The <span class="math inline">\(\hat{\sigma}^2\)</span> treats remaining variation as if it came from random errors.</p>
+<p>But in Neyman’s model: <span class="math display">\[
+Y_i=a_iU_i+b_iV_i+c_iW_i,
+\]</span></p>
+<p>potential outcomes <span class="math inline">\((a_i,b_i,c_i)\)</span> are fixed.</p>
+<ul>
+<li>The only randomness is assignment <span class="math inline">\(U_i, V_i, W_i\)</span>:</li>
+</ul>
+<p>So <span class="math inline">\(\hat{\sigma}^2\)</span> is not measuring the same source of uncertainty as the randomization variance.</p>
+</section>
+<section id="theorem-3-asymptotic-nominal-variances-5" class="slide level2">
+<h2>4. Theorem 3: Asymptotic nominal variances</h2>
+<blockquote>
+<p>Third line: <span class="math display">\[
+n\hat{\Omega}_{nom}
+\to
+\sigma^2D^{-1}
+\]</span></p>
+</blockquote>
+<p>Since</p>
+<p><span class="math display">\[
+\hat{\Omega}_{nom}
+=
+\hat{\sigma}^2(X'X)^{-1}, \quad
+\frac{X'X}{n}\to D
+\]</span></p>
+<p>we get:</p>
+<p><span class="math display">\[
+(X'X)^{-1}
+\approx
+\frac{1}{n}D^{-1}.
+\]</span></p>
+<p>Therefore the usual variance formula is approximately:</p>
+<p><span class="math display">\[
+\hat{\Omega}_{nom}
+\approx
+\frac{1}{n}\sigma^2D^{-1}.
+\]</span></p>
+</section>
+<section id="theorem-3-asymptotic-nominal-variances-6" class="slide level2">
+<h2>4. Theorem 3: Asymptotic nominal variances</h2>
+<p>The correct asymptotic variance from Theorem 2 is:</p>
+<p><span class="math display">\[
+\frac{1}{n}\Omega
+\]</span></p>
+<p>where <span class="math inline">\(\Omega\)</span> is based on adjusted potential outcomes:</p>
+<p><span class="math display">\[
+a-Qz,\quad b-Qz,\quad c-Qz.
+\]</span></p>
+<p>But the usual MLR formula gives:</p>
+<p><span class="math display">\[
+\frac{1}{n}\sigma^2D^{-1}.
+\]</span></p>
+<p>In general:</p>
+<p><span class="math display">\[
+\Omega \neq \sigma^2D^{-1}.
+\]</span></p>
+</section>
+<section id="section-11" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol start="5" type="1">
+<li>The Gain from Covariate Adjustment</li>
+</ol>
+</div>
+</section>
+<section id="the-gain-from-covariate-adjustment." class="slide level2">
+<h2>5. The Gain from Covariate Adjustment.</h2>
+<ul>
+<li><p>Theorem 2 says MLR may introduce finite-sample bias.</p></li>
+<li><p>Theorem 3 says usual regression standard errors can be wrong even in large samples.</p></li>
+</ul>
+<blockquote>
+<p>Theorem 4 answers: does MLR have smaller asymptotic variance than ITT?</p>
+</blockquote>
+</section>
+<section id="the-gain-from-covariate-adjustment.-1" class="slide level2">
+<h2>5. The Gain from Covariate Adjustment.</h2>
+<p>For example, the target is the effect of treatment <span class="math inline">\(C\)</span> relative to <span class="math inline">\(A\)</span>: <span class="math inline">\(c-a\)</span></p>
+<ul>
+<li>The ITT estimator is:</li>
+</ul>
+<p><span class="math display">\[
+\hat\tau_{ITT}
+=
+Y_C-Y_A
+=
+c_C-a_A
+\]</span></p>
+<p>The MLR estimator is:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat\tau_{MLR}
+&amp;=\hat\beta_C-\hat\beta_A\\
+&amp;= a_A-\hat Qz_A - (c_C-\hat Qz_C)\\
+&amp;= (c_C-a_A)-\hat Q(z_C-z_A)
+\end{aligned}
+\]</span></p>
+<ul>
+<li>MLR equals ITT minus a covariate imbalance correction.</li>
+</ul>
+</section>
+<section id="the-gain-from-covariate-adjustment.-2" class="slide level2">
+<h2>5. The Gain from Covariate Adjustment.</h2>
+<blockquote>
+<p><strong>Theorem 4</strong>: the asymptotic variance gain from adjustment equals: <span class="math display">\[
+\operatorname{avar}(\hat\tau_{ITT})
+-
+\operatorname{avar}(\hat\tau_{MR}) =
+\frac{\Gamma}{np_Ap_C}，
+\]</span></p>
+</blockquote>
+<p>where:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\Gamma
+&amp;
+=
+2Q\left[p_C\langle az\rangle+p_A\langle cz\rangle\right]
+-
+Q^2(p_A+p_C),\\
+Q
+&amp;=
+p_A\langle az\rangle
++
+p_B\langle bz\rangle
++
+p_C\langle cz\rangle.
+\end{aligned}
+\]</span></p>
+<ul>
+<li><p>If <span class="math inline">\(Q\)</span>, the population slope of <span class="math inline">\(y \sim z\)</span>, is useful for removing random imbalance in <span class="math inline">\(z\)</span>, adjustment may reduce variance. <span class="math inline">\(\Gamma &gt; 0\)</span></p></li>
+<li><p>But if the same slope <span class="math inline">\(Q\)</span> does not fit arms <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> well, adjustment can hurt. <span class="math inline">\(\Gamma &lt;0\)</span>. The adjustment term overcorrects or adds noise.</p></li>
+</ul>
+</section>
+<section id="the-gain-from-covariate-adjustment.-3" class="slide level2">
+<h2>5. The Gain from Covariate Adjustment.</h2>
+<ul>
+<li>When is MLR exactly unbiased for finite samples?</li>
+</ul>
+<blockquote>
+<p><strong>Theorem 5</strong>: MLR is unbiased if:</p>
+<ol type="1">
+<li><p>The design is balanced: <span class="math inline">\(n_A=n_B=n_C=\frac{n}{3}\)</span></p></li>
+<li><p>Treatment effects are additive. For all subjects <span class="math inline">\(i\)</span>:</p></li>
+</ol>
+<p><span class="math display">\[
+b_i-a_i=\text{constant},
+\quad
+c_i-a_i=\text{constant}
+\]</span> Treatment effects are the same across subjects in each arm.</p>
+</blockquote>
+</section>
+<section id="the-gain-from-covariate-adjustment.-4" class="slide level2">
+<h2>5. The Gain from Covariate Adjustment.</h2>
+<blockquote>
+<p><strong>Theorem 6</strong>: MLR is unbiased if:</p>
+<p>For all values of <span class="math inline">\(z\)</span>, the average potential outcome is constant: <span class="math display">\[
+E_n(a_i\mid z_i=v)=a\\
+E_n(b_i\mid z_i=v)=b\\
+E_n(c_i\mid z_i=v)=c
+\]</span></p>
+</blockquote>
+<ul>
+<li>Within each covariate stratum, the treatment means are already equal to the population treatment means. Adjusting for <span class="math inline">\(z\)</span> does not introduce systematic bias.</li>
+</ul>
+</section>
+<section id="the-gain-from-covariate-adjustment.-5" class="slide level2">
+<h2>5. The Gain from Covariate Adjustment.</h2>
+<p>In conclusion:</p>
+<ul>
+<li>ITT is unbiased and directly justified by randomization.</li>
+<li>MLR can have finite-sample bias.</li>
+<li>MLR standard errors can be wrong.</li>
+<li>MLR may or may not improve precision.</li>
+</ul>
+<p>So randomization alone does not guarantee that regression adjustment is better.</p>
 
 
 </section>

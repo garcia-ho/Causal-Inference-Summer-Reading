@@ -522,7 +522,7 @@ with constant coefficients.
 
 ## 
 ::: {.big-title}
-2. Theorem 1: CLT for Random Group Averages
+2. CLT for Random Group Averages
 :::
 
 ## 2. Theorem 1: CLT for Random Group Averages
@@ -548,9 +548,9 @@ This means: average potential outcome under treatment $A$ among subjects actuall
 
 
 
-## 2. Theorem 1: CLT for Random Group Averages
+## 2. CLT for Random Group Averages
 
-> Theorem 1: Under the regularity conditions, the the joint distribution of:$$
+> **Theorem 1**: Under the regularity conditions, the the joint distribution of:$$
 \sqrt n
 (a_A,a_B,a_C, b_A, b_B, \ldots,z_C)
 $$
@@ -634,7 +634,7 @@ $$
 -\langle x,y\rangle
 $$
 
-- The negative sign comes from the fixed-size randomization: if group $A$ gets more subjects with high (reletive to the mean value) $x\_i$, those subjects cannot also be in assigned to group $B$.
+- The negative sign comes from the fixed-size randomization: if group $A$ gets more subjects with high (reletive to the mean value) $x_i$, those subjects cannot also be in assigned to group $B$.
 
   So different treatment groups have negatively related random imbalances.
 
@@ -678,7 +678,7 @@ $$
 
 ## 
 ::: {.big-title}
-3. Theorem 2: Asymptotics for multiple regression estimators
+3. Asymptotics for multiple regression estimators
 :::
 
 ## 3. Theorem 2: Asymptotics for multiple regression estimators
@@ -789,7 +789,7 @@ $$
 
 ## 3. Theorem 2: Asymptotics for multiple regression estimators
 
-> Theorem 2:
+> **Theorem 2**:
 $$
 \begin{aligned}
 \hat{\beta}_{MLR}-\beta
@@ -817,7 +817,7 @@ $$
 
 
 ## 3. Theorem 2: Asymptotics for multiple regression estimators
-> Theorem 2:
+> **Theorem 2**:
 $$
 \hat{\beta}_{MLR}-\beta
 =
@@ -845,7 +845,7 @@ a_A,\quad b_B,\quad c_C,\quad z_A,\quad z_B,\quad z_C
 $$
 
 ## 3. Theorem 2: Asymptotics for multiple regression estimators
-> Theorem 2:
+> **Theorem 2**:
 $$
 \hat{\beta}_{MLR}-\beta
 =
@@ -877,7 +877,7 @@ $$
 
 ## 3. Theorem 2: Correct Asymptotic Variance
 
-> Theorem 2:
+> **Theorem 2**:
 $$
 \hat{\beta}_{MLR}-\beta
 =
@@ -908,3 +908,324 @@ $$
 - The true asymptotic variance is based on adjusted potential outcomes: $a-Qz,\ b-Qz,\ c-Qz$.
 
 - MLR works like applying ITT to residualized potential outcomes.
+
+
+## 
+::: {.big-title}
+4. Asymptotic nominal variances.
+:::
+
+## 4. Theorem 3: Asymptotic nominal variances
+
+- Theorem 2 gives the  asymptotic distribution  of the adjusted MLR estimator.
+
+- But applied researchers usually report standard errors of the OLS estimators.
+
+> Theorem 3 try to answer the question:
+
+  Do the MLR standard error formulas estimate the correct randomization variance?
+
+
+
+## 4. Theorem 3: Asymptotic nominal variances
+
+The usual (nominal) regression covariance formula  is:
+
+$$
+\hat{\Omega}_{nom}
+=
+\hat{\sigma}^2(X'X)^{-1}
+$$
+
+> **Theorem 3**:
+$$
+\frac{X'X}{n}\to D\\
+\hat{\sigma}^2\to \sigma^2\\
+n\hat{\Omega}_{nom}
+\to
+\sigma^2D^{-1}
+$$
+
+The usual regression variance formula has a large-sample limit.
+
+- But this limit is generally not the correct variance from Theorem 2.
+
+## 4. Theorem 3: Asymptotic nominal variances
+
+> $$
+\frac{X'X}{n}\to D
+$$
+
+The design matrix is:
+
+$$
+X=(U,V,W,z)
+$$
+
+Since treatment proportions stabilize,
+
+$$
+\tilde p_A\to p_A,\quad
+\tilde p_B\to p_B,\quad
+\tilde p_C\to p_C
+$$
+
+the normalized cross-product matrix converges to:
+
+$$
+D=
+\begin{pmatrix}
+p_A&0&0&0\\
+0&p_B&0&0\\
+0&0&p_C&0\\
+0&0&0&1
+\end{pmatrix}
+$$
+
+## 4. Theorem 3:Asymptotic nominal variances
+> 
+$$
+\frac{X'X}{n}\to D
+$$
+
+The treatment dummies are mutually exclusive:
+
+$$
+U_iV_i=U_iW_i=V_iW_i=0
+$$
+
+and $z_i$ is normalized:
+
+$$
+\frac{1}{n}\sum_i z_i=0,
+\qquad
+\frac{1}{n}\sum_i z_i^2=1.
+$$
+
+So asymptotically, the columns of $X$ have cross-products summarized by $D$.
+
+## 4. Theorem 3: Asymptotic nominal variances
+
+> Second line:
+$$
+\hat{\sigma}^2\to \sigma^2
+$$
+
+Here $\hat{\sigma}^2$ is the nominal residual variance from OLS.
+
+Its limit is:
+
+$$
+\sigma^2
+=
+\lim_{n\to\infty}
+\left[
+\tilde p_A\operatorname{var}(a)
++
+\tilde p_B\operatorname{var}(b)
++
+\tilde p_C\operatorname{var}(c)
+\right]
+-
+Q^2
+$$
+
+This is a pooled residual-variation quantity.
+
+## 4. Theorem 3:  Asymptotic nominal variances
+
+The $\hat{\sigma}^2$ treats remaining variation as if it came from random errors.
+
+But in Neyman’s model:
+$$
+Y_i=a_iU_i+b_iV_i+c_iW_i,
+$$
+
+potential outcomes $(a_i,b_i,c_i)$ are fixed.
+
+- The only randomness is assignment $U_i, V_i, W_i$:
+
+
+So $\hat{\sigma}^2$ is not measuring the same source of uncertainty as the randomization variance.
+
+## 4. Theorem 3: Asymptotic nominal variances
+
+> Third line:
+$$
+n\hat{\Omega}_{nom}
+\to
+\sigma^2D^{-1}
+$$
+
+Since
+
+$$
+\hat{\Omega}_{nom}
+=
+\hat{\sigma}^2(X'X)^{-1}, \quad
+\frac{X'X}{n}\to D
+$$
+
+we get:
+
+$$
+(X'X)^{-1}
+\approx
+\frac{1}{n}D^{-1}.
+$$
+
+Therefore the usual variance formula is approximately:
+
+$$
+\hat{\Omega}_{nom}
+\approx
+\frac{1}{n}\sigma^2D^{-1}.
+$$
+
+## 4. Theorem 3: Asymptotic nominal variances
+
+The correct asymptotic variance from Theorem 2 is:
+
+$$
+\frac{1}{n}\Omega
+$$
+
+where $\Omega$ is based on adjusted potential outcomes:
+
+$$
+a-Qz,\quad b-Qz,\quad c-Qz.
+$$
+
+But the usual MLR formula gives:
+
+$$
+\frac{1}{n}\sigma^2D^{-1}.
+$$
+
+In general:
+
+$$
+\Omega \neq \sigma^2D^{-1}.
+$$
+
+
+## 
+::: {.big-title}
+5. The Gain from Covariate Adjustment
+:::
+
+## 5. The Gain from Covariate Adjustment.
+
+- Theorem 2 says MLR may introduce finite-sample bias.
+
+- Theorem 3 says usual regression standard errors can be wrong even in large samples.
+
+> Theorem 4 answers:
+does MLR have smaller asymptotic variance than ITT?
+
+
+## 5. The Gain from Covariate Adjustment.
+
+For example, the target is the effect of treatment $C$ relative to $A$: $c-a$
+
+- The ITT estimator is:
+
+$$
+\hat\tau_{ITT}
+=
+Y_C-Y_A
+=
+c_C-a_A
+$$
+
+The MLR estimator is:
+
+$$
+\begin{aligned}
+\hat\tau_{MLR}
+&=\hat\beta_C-\hat\beta_A\\ 
+&= a_A-\hat Qz_A - (c_C-\hat Qz_C)\\
+&= (c_C-a_A)-\hat Q(z_C-z_A)
+\end{aligned}
+$$
+
+- MLR equals ITT minus a covariate imbalance correction.
+
+
+
+## 5. The Gain from Covariate Adjustment.
+
+> **Theorem 4**: the asymptotic variance gain from adjustment equals:
+$$
+\operatorname{avar}(\hat\tau_{ITT})
+-
+\operatorname{avar}(\hat\tau_{MR}) = 
+\frac{\Gamma}{np_Ap_C}，
+$$
+
+where:
+
+$$
+\begin{aligned}
+\Gamma
+&
+=
+2Q\left[p_C\langle az\rangle+p_A\langle cz\rangle\right]
+-
+Q^2(p_A+p_C),\\
+Q
+&=
+p_A\langle az\rangle
++
+p_B\langle bz\rangle
++
+p_C\langle cz\rangle.
+\end{aligned}
+$$
+
+- If $Q$, the population slope of $y \sim z$, is useful for removing random imbalance in $z$, adjustment may reduce variance. $\Gamma > 0$
+
+- But if the same slope $Q$ does not fit arms $A$ and $C$ well, adjustment can hurt. $\Gamma <0$. The adjustment term overcorrects or adds noise.
+
+## 5. The Gain from Covariate Adjustment.
+
+- When is MLR exactly unbiased for finite samples?
+
+> **Theorem 5**: MLR is unbiased if:
+>
+> 1. The design is balanced: $n_A=n_B=n_C=\frac{n}{3}$
+>
+> 2. Treatment effects are additive. For all subjects $i$:
+>
+> $$
+> b_i-a_i=\text{constant},
+> \quad
+> c_i-a_i=\text{constant}
+> $$
+>   Treatment effects are the same across subjects in each arm.
+
+
+## 5. The Gain from Covariate Adjustment.
+
+> **Theorem 6**: MLR is unbiased if:
+>
+>For all values of $z$, the average potential outcome is constant:
+>$$
+>E_n(a_i\mid z_i=v)=a\\
+>E_n(b_i\mid z_i=v)=b\\
+>E_n(c_i\mid z_i=v)=c
+>$$
+
+- Within each covariate stratum, the treatment means are already equal to the population treatment means. Adjusting for $z$ does not introduce systematic bias.
+
+
+## 5. The Gain from Covariate Adjustment.
+
+In conclusion: 
+
+- ITT is unbiased and directly justified by randomization.
+- MLR can have finite-sample bias.
+- MLR standard errors can be wrong.
+- MLR may or may not improve precision.
+
+So randomization alone does not guarantee that regression adjustment is better.
