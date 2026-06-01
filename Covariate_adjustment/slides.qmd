@@ -634,13 +634,15 @@ $$
 -\langle x,y\rangle
 $$
 
-- The negative sign comes from the fixed-size randomization: if group $A$ gets more subjects with high (reletive to the mean value) $x_i$, those subjects cannot also be in assigned to group $B$.
+- The negative sign comes from the fixed-size randomization: 
+
+  if group $A$ gets more subjects with high (reletive to the mean value) $x_i$, those subjects cannot also be in assigned to group $B$.
 
   So different treatment groups have negatively related random imbalances.
 
 ## 2. Theorem 1: CLT for Random Group Averages
 
-Theorem 1 allows us to express the exact variance of treatment contrasts.
+- Theorem 1 allows us to express the exact variance of treatment contrasts.
 
 For example, the ITT estimator for $C$ versus $A$ is:
 
@@ -762,15 +764,13 @@ $$
 
 
 
-- Asymptotic target:
+- The large-sample limit of $\tilde{Q}$:
 
 $$
 Q
 =
 p_A\langle az\rangle+p_B\langle bz\rangle+p_C\langle cz\rangle
 $$
-
-It is the large-sample limit of $\tilde{Q}$.
 
 - Estimated slope from MLR $\hat{Q}$:
   This is the OLS coefficient on $z_i$ in: 
