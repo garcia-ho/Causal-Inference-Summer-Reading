@@ -1391,8 +1391,8 @@ ATE
 </blockquote>
 <p>where <span class="math inline">\(p_A = \lim \frac{n_A}{n}\)</span> is the limiting proportion of subjects assigned to treatment <span class="math inline">\(A\)</span>.</p>
 <ul>
-<li><p><span class="math inline">\(\sigma_{a^*}^2,\quad \sigma_{b^*}^2,\quad \sigma_{a^*,b^*}\)</span> are finite-population variance and covariance terms for the residualized potential outcomes <span class="math inline">\(a_i^*\)</span> and <span class="math inline">\(b_i^*\)</span>.</p></li>
-<li><p><span class="math inline">\(\widehat{ATE}_{interact}\)</span> is asymptotically normal and centered around the true finite-population average treatment effect. It does NOT require the regression model to be true.</p></li>
+<li><p><span class="math inline">\(\sigma_{a^*}^2,\quad \sigma_{b^*}^2,\quad \sigma_{a^*,b^*}\)</span> are finite-population variance and covariance terms for the residualized potential outcomes <span class="math inline">\(a_i^*\)</span> and <span class="math inline">\(b_i^*\)</span>. (e.g.&nbsp;<span class="math inline">\(\sigma_{a^*}^2 = \lim \frac{1}{n}\sum_{i=1}^n (a_i^*)^2\)</span>)</p></li>
+<li><p><span class="math inline">\(\widehat{ATE}_{interact}\)</span> is asymptotically normal and centered around the true finite-population average treatment effect. <em>It does NOT require the regression model to be true.</em></p></li>
 </ul>
 </section>
 <section id="asymptotic-precision-variance-formula" class="slide level2">
@@ -1409,159 +1409,270 @@ ATE
 <ul>
 <li><p><span class="math inline">\(\frac{1-p_A}{p_A}\lim \sigma_{a^*}^2\)</span>comes from estimating <span class="math inline">\(\bar a\)</span> using treatment group <span class="math inline">\(A\)</span>.</p></li>
 <li><p><span class="math inline">\(\frac{p_A}{1-p_A}\lim \sigma_{b^*}^2\)</span> comes from estimating <span class="math inline">\(\bar b\)</span> using treatment group <span class="math inline">\(B\)</span>.</p></li>
-<li><p><span class="math inline">\(2\lim \sigma_{a^*,b^*}\)</span> comes from the fact that if one subject is assigned to <span class="math inline">\(A\)</span>, that subject is not assigned to <span class="math inline">\(B\)</span>.</p></li>
+<li><p><span class="math inline">\(2\lim \sigma_{a^*,b^*}\)</span> comes from the fact that if one subject is assigned to <span class="math inline">\(A\)</span>, that subject is not assigned to <span class="math inline">\(B\)</span>. The random imbalances in <span class="math inline">\(a_i^*\)</span> and <span class="math inline">\(b_i^*\)</span> are <em>negatively related</em>.</p></li>
+<li><p>If covariates explain some variation in <span class="math inline">\(a_i\)</span> and <span class="math inline">\(b_i\)</span>, then the residuals are less variable than the original potential outcomes.</p></li>
 </ul>
-<p>So the two sample means are not independent under complete randomization.</p>
 </section>
-<section id="why-residuals-appear-instead-of-raw-outcomes" class="slide level2">
-<h2>Why residuals appear instead of raw outcomes</h2>
-<p>Without adjustment, the variance depends on variation in:</p>
-<p>$$</p>
-<p>a_i</p>
-<p> </p>
-<p>b_i</p>
-<p>$$</p>
-<p>With adjustment, the variance depends on variation in:</p>
-<p>$$</p>
-<p>a_i^*</p>
-<p> </p>
-<p>b_i^*</p>
-<p>$$</p>
-<p>That is:</p>
-<p>$$</p>
-<p>$$</p>
-<p>This is the formal expression of precision improvement.</p>
-<p>If covariates explain some variation in <span class="math inline">\(a_i\)</span> and <span class="math inline">\(b_i\)</span>, then the residuals are less variable than the original potential outcomes.</p>
-<p>So the adjusted estimator can be more precise.</p>
+<section id="asymptotic-precision-unadjusted-vs.-interacted" class="slide level2">
+<h2>2. Asymptotic Precision: unadjusted vs.&nbsp;interacted</h2>
+<p><span class="math display">\[
+V_{interact}
+=
+\frac{1-p_A}{p_A}\sigma_{a^*}^2
++
+\frac{p_A}{1-p_A}\sigma_{b^*}^2
++
+2\sigma_{a^*,b^*}.
+\]</span></p>
+<p>The unadjusted estimator with no covariate adjustment <span class="math inline">\(Q_a = Q_b = 0\)</span>.</p>
+<p>So its asymptotic variance is:</p>
+<p><span class="math display">\[
+V_{unadj}
+=
+\frac{1-p_A}{p_A}\sigma_a^2
++
+\frac{p_A}{1-p_A}\sigma_b^2
++
+2\sigma_{a,b}.
+\]</span></p>
+<p>Direct comparison is:</p>
+<p><span class="math display">\[
+V_{unadj}-V_{interact}
+=
+\frac{1}{p_A(1-p_A)}\sigma_E^2,
+\]</span></p>
+<p>where <span class="math inline">\(\sigma_E^2\)</span> is the finite-population variance of <span class="math inline">\(E_i\)</span>:</p>
+<p><span class="math display">\[
+E_i=(z_i-\bar z)[(1-p_A)Q_a+p_AQ_b].
+\]</span></p>
+<p>So</p>
+<p><span class="math display">\[
+\sigma_E^2 \geq 0,\quad \rightarrow
+\quad V_{unadj}\geq V_{interact}.
+\]</span></p>
 </section>
-<section id="what-theorem-1-is-doing" class="slide level2">
-<h2>What Theorem 1 is doing</h2>
-<p>Theorem 1 gives a randomization-based justification for interacted regression adjustment.</p>
-<p>It shows that:</p>
-<p>$$</p>
-<p>_{interact}</p>
-<p>$$</p>
-<p>has a well-behaved large-sample distribution.</p>
-<p>More importantly, it identifies the source of its precision:</p>
-<p>$$</p>
-<p>$$</p>
-<p>This supports Lin’s central argument:</p>
+<section id="asymptotic-precision-the-weighted-average-slope" class="slide level2">
+<h2>2. Asymptotic Precision: the weighted-average slope</h2>
+<ol type="1">
+<li>The precision gain relative to the unadjusted estimator depends on a weighted combination of the two slopes:</li>
+</ol>
+<p><span class="math display">\[
+E_i = (z_i-\bar z)Q_e, \quad \text{where} \quad
+Q_e = (1-p_A)Q_a + p_A Q_b
+\]</span></p>
+<ul>
+<li>The smaller treatment group tends to have more variable covariate imbalance. Therefore, adjustment has a larger impact on the smaller group’s mean.</li>
+</ul>
+<ol start="2" type="1">
+<li>If the <span class="math inline">\(z_i\)</span> predicts <span class="math inline">\(a_i\)</span> and <span class="math inline">\(b_i\)</span> in opposite directions.</li>
+</ol>
+<p>For example, <span class="math inline">\((1-p_A)Q_a = -p_A Q_b\)</span>. The two adjustments can cancel in the treatment-effect contrast.</p>
 <blockquote>
-<p>Interacted OLS adjustment can be justified without assuming the linear regression model is correct.</p>
+<p>Precision gain depends on how covariate imbalance affects the treatment comparison.</p>
 </blockquote>
 </section>
-<section id="remark-comparison-with-the-unadjusted-estimator" class="slide level2">
-<h2>Remark: comparison with the unadjusted estimator</h2>
-<p>After Theorem 1, Lin explains that the interacted estimator is asymptotically at least as efficient as the unadjusted estimator.</p>
-<p>The intuition is simple.</p>
-<p>The unadjusted estimator is what we get when we do no covariate correction:</p>
-<p>$$</p>
-<p>q_a = 0,</p>
-<p>q_b = 0</p>
-<p>$$</p>
-<p>The interacted estimator chooses adjustment slopes based on the covariate-outcome relationships.</p>
-<p>Since zero adjustment is available as a special case, choosing optimal linear adjustment cannot do worse asymptotically.</p>
-<p>So:</p>
-<p>$$</p>
-<p>_{interact}</p>
-<p>$$</p>
-<p>is at least as precise as</p>
-<p>$$</p>
-<p>_{unadj}</p>
-<p>$$</p>
-<p>in large samples. <a href="sediment://file_000000003a00720c97083a5448924ffe">oai_citation:3‡Lin - 2013 - Agnostic notes on regression adjustments to experi.pdf</a></p>
-</section>
-<section id="remark-when-does-adjustment-help" class="slide level2">
-<h2>Remark: when does adjustment help?</h2>
-<p>Adjustment helps when covariates are predictive of the relevant potential outcomes.</p>
-<p>If <span class="math inline">\(z_i\)</span> helps predict <span class="math inline">\(a_i\)</span> or <span class="math inline">\(b_i\)</span>, then residualizing removes variation.</p>
-<p>Then:</p>
-<p>$$</p>
-<p>_{a<sup>*}</sup>2</p>
-<p> </p>
-<p>_{b<sup>*}</sup>2</p>
-<p>$$</p>
-<p>will be smaller than the raw variances.</p>
-<p>But if covariates are unrelated to the relevant potential outcomes, then adjustment is neutral.</p>
-<p>In that case, the best adjustment slopes are essentially zero, and the interacted estimator behaves like the unadjusted estimator.</p>
-</section>
-<section id="remark-the-weighted-average-slope-intuition" class="slide level2">
-<h2>Remark: the weighted-average slope intuition</h2>
-<p>Lin notes that the precision gain relative to the unadjusted estimator depends on a weighted combination of the two slopes:</p>
-<p>$$</p>
-<p>Q_e = (1-p_A)Q_a + p_A Q_b</p>
-<p>$$</p>
-<p>This weighting can feel surprising at first.</p>
-<p>But the sampling analogy explains it.</p>
-<p>The smaller treatment group tends to have more variable covariate imbalance.</p>
-<p>Therefore, adjustment has a larger impact on the smaller group’s mean.</p>
-<p>So the weights reflect how imbalance from each treatment group contributes to the final treatment-effect estimator.</p>
-</section>
-<section id="why-the-weights-can-look-counterintuitive" class="slide level2">
-<h2>Why the weights can look counterintuitive</h2>
-<p>Suppose treatment group <span class="math inline">\(A\)</span> is large and group <span class="math inline">\(B\)</span> is small.</p>
-<p>Then the mean covariate value in group <span class="math inline">\(B\)</span>,</p>
-<p>$$</p>
-<p>z_B</p>
-<p>$$</p>
-<p>is more unstable than the mean covariate value in group <span class="math inline">\(A\)</span>,</p>
-<p>$$</p>
-<p>z_A</p>
-<p>$$</p>
-<p>So adjustment to <span class="math inline">\(\bar b_B\)</span> can have a larger effect on the estimated ATE.</p>
-<p>That is why the weighting is not simply:</p>
-<p>$$</p>
-<p>p_A Q_a + (1-p_A)Q_b</p>
-<p>$$</p>
-<p>Instead, Lin’s expression reflects the role of treatment-group imbalance in the estimator.</p>
-</section>
-<section id="remark-adjustment-can-cancel-out" class="slide level2">
-<h2>Remark: adjustment can cancel out</h2>
-<p>Lin points out that it is possible for interacted adjustment to have no asymptotic precision gain.</p>
-<p>This can happen if the covariate predicts <span class="math inline">\(a_i\)</span> and <span class="math inline">\(b_i\)</span> in opposite directions.</p>
-<p>For example, if:</p>
-<p>$$</p>
-<p>(1-p_A)Q_a = -p_A Q_b</p>
-<p>$$</p>
-<p>then the two adjustments can cancel in the treatment-effect contrast.</p>
-<p>In that case, adjustment may not improve precision, even though the covariate predicts each potential outcome separately.</p>
-<p>The point is:</p>
+<section id="asymptotic-precision-usual-adjusted-vs.-interacted" class="slide level2">
+<h2>2. Asymptotic Precision: usual adjusted vs.&nbsp;interacted</h2>
+<p>The usual OLS-adjusted estimator is the <strong>coefficient on <span class="math inline">\(T_i\)</span></strong> from the regression: <span class="math inline">\(Y_i \sim T_i + z_i\)</span></p>
+<p><span class="math display">\[
+V_{adj}-V_{interact}
+=
+\frac{(2p_A-1)^2}{p_A(1-p_A)}\sigma_D^2 \geq 0
+\]</span></p>
+<p>where <span class="math inline">\(\sigma_D^2\)</span> is the finite-population variance of <span class="math inline">\(D_i\)</span>: <span class="math display">\[
+\sigma_D^2
+=
+\frac{1}{n}\sum_{i=1}^n(D_i-\bar D)^2.\\
+D_i=(z_i-\bar z)(Q_a-Q_b).
+\]</span></p>
+<ul>
+<li>Equality occurs when either <span class="math inline">\(p_A=\frac{1}{2}\ \text{or} \ Q_a=Q_b.\)</span></li>
+</ul>
 <blockquote>
-<p>Precision gain depends on how covariate imbalance affects the treatment contrast, not only on how covariates predict each outcome separately.</p>
+<p>Interacted OLS is asymptotically at least as precise as usual OLS adjustment.</p>
+<p>Usual OLS loses precision when the design is unbalanced and the covariate slopes differ across treatment arms. (Freedman, 2008)</p>
 </blockquote>
 </section>
-<section id="remark-more-than-two-treatment-groups" class="slide level2">
-<h2>Remark: more than two treatment groups</h2>
-<p>Lin also notes that the same idea extends beyond two treatment groups.</p>
+<section id="asymptotic-precision-more-than-two-treatment-groups" class="slide level2">
+<h2>2. Asymptotic Precision: more than two treatment groups</h2>
 <p>With more than two arms, the analogous estimator comes from:</p>
 <ol type="1">
 <li><p>running a separate regression in each treatment group, or</p></li>
 <li><p>running one pooled regression with treatment dummies, covariates, and all treatment-by-covariate interactions.</p></li>
 </ol>
-<p>For a contrast such as:</p>
-<p>$$</p>
-<p>a - b</p>
-<p>$$</p>
-<p>the interacted estimator is at least as efficient as the unadjusted contrast.</p>
-<p>This connects directly to the later ANHECOVA idea: allow each treatment arm to have its own covariate slope. <a href="sediment://file_000000003a00720c97083a5448924ffe">oai_citation:4‡Lin - 2013 - Agnostic notes on regression adjustments to experi.pdf</a></p>
+<ul>
+<li><p>For a contrast such as <span class="math inline">\(\bar a - \bar b\)</span>:</p>
+<p>the interacted estimator is at least as efficient as the unadjusted contrast.</p></li>
+</ul>
+<p>This connects directly to ANHECOVA idea (Ye, 2023): allow each treatment arm to have its own covariate slope.</p>
 </section>
-<section id="what-to-emphasize-to-your-professor" class="slide level2">
-<h2>What to emphasize to your professor</h2>
-<p>The main message of Section 4.2 is:</p>
-<p>$$</p>
-<p>$$</p>
-<p>is not justified by assuming the regression model is correct.</p>
-<p>It is justified by analogy with regression estimators in sampling.</p>
-<p>Treatment group <span class="math inline">\(A\)</span> is used to estimate <span class="math inline">\(\bar a\)</span>, so it gets its own adjustment slope.</p>
-<p>Treatment group <span class="math inline">\(B\)</span> is used to estimate <span class="math inline">\(\bar b\)</span>, so it gets its own adjustment slope.</p>
-<p>Theorem 1 then formalizes this intuition:</p>
-<p>$$</p>
-<p>_{interact}</p>
-<p>$$</p>
-<p>is asymptotically normal, and its variance is governed by residualized potential outcomes.</p>
+<section id="section-15" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol start="3" type="1">
+<li>Variance Estimation</li>
+</ol>
+</div>
 </section>
-<section class="slide level2">
-
+<section id="variance-estimation-huber-white-sandwich-covariance-estimator" class="slide level2">
+<h2>3. Variance Estimation: Huber-White sandwich covariance estimator</h2>
+<ul>
+<li>OLS software usually reports conventional standard errors. Those standard errors rely on a correctly specified regression model.</li>
+</ul>
+<blockquote>
+<p>The Huber-White sandwich covariance estimator has the form: <span class="math display">\[
+(X'X)^{-1}X'
+\operatorname{diag}(\hat e_1^2,\ldots,\hat e_n^2)
+X(X'X)^{-1}
+\]</span></p>
+</blockquote>
+<p>where:</p>
+<ul>
+<li><p><span class="math inline">\(X\)</span> is the regression design matrix,</p></li>
+<li><p><span class="math inline">\(\hat{e}_i\)</span> is the OLS residual for unit <span class="math inline">\(i\)</span>.</p></li>
+<li><p>This estimator does not require the classical regression assumptions such as linearity and homoskedasticity.</p></li>
+</ul>
+</section>
+<section id="variance-estimation-huber-white-sandwich-covariance-estimator-1" class="slide level2">
+<h2>3. Variance Estimation: Huber-White sandwich covariance estimator</h2>
+<p>For the usual adjusted estimator <span class="math inline">\(\widehat{ATE}_{adj}\)</span>,define a pooled adjustment slope: <span class="math display">\[
+Q = p_A Q_a + ,(1-p_A)Q_b
+\]</span></p>
+<p>Then define residualized potential outcomes using this common slope: <span class="math display">\[
+a_i^{**} = a_i - \bar{a} - (z_i - \bar{z})Q, \quad
+b_i^{**} = b_i - \bar{b} - (z_i - \bar{z})Q.
+\]</span></p>
+<blockquote>
+<p><strong>Theorem 2</strong>: The sandwich variance estimator for usual adjusted OLS converges to: <span class="math display">\[
+\frac{1}{p_A}\sigma_{a^{**}}^2 + \frac{1}{1-p_A}\sigma_{b^{**}}^2,
+\]</span></p>
+</blockquote>
+<p>where <span class="math inline">\(\sigma_{a^{**}}^2\)</span> and <span class="math inline">\(\sigma_{b^{**}}^2\)</span> are the finite-population variances of <span class="math inline">\(a_i^{**}\)</span> and <span class="math inline">\(b_i^{**}\)</span>.</p>
+<ul>
+<li>This is greater than or equal to the true asymptotic variance of the usual adjusted estimator.</li>
+</ul>
+</section>
+<section id="variance-estimation-for-interacted-ols" class="slide level2">
+<h2>3. Variance Estimation: For interacted OLS</h2>
+<p>For the interacted estimator <span class="math inline">\(\widehat{ATE}_{interact}\)</span>,</p>
+<p>the separate-slope residuals are: <span class="math display">\[
+a_i^*(a_i-\bar a)-(z_i-\bar z)Q_a,
+\quad
+b_i^*(b_i-\bar b)-(z_i-\bar z)Q_b,
+\]</span></p>
+<p>The sandwich variance estimator converges to:</p>
+<p><span class="math display">\[
+\frac{1}{p_A}\sigma_{a^*}^2 + \frac{1}{1-p_A}\sigma_{b^*}^2,
+\]</span></p>
+<p>This is greater than or equal to the true asymptotic variance from Theorem 1.</p>
+</section>
+<section id="so-for-interacted-ols-sandwich-standard-errors-are-also-valid-or-conservative." class="slide level2">
+<h2>So for interacted OLS, sandwich standard errors are also valid or conservative.</h2>
+</section>
+<section id="why-sandwich-variance-is-conservative" class="slide level2">
+<h2>Why sandwich variance is conservative</h2>
+<p>Recall that Theorem 1’s true asymptotic variance for interacted OLS is:</p>
+<p>$$</p>
+<p>V_{interact}</p>
+<p>=</p>
+<p>_{a<sup>*}</sup>2</p>
+<p><em>{b<sup>*}</sup>22</em>{a<sup>*,b</sup>*., $$</p>
+<p>The sandwich estimator converges to:</p>
+<p>$$</p>
+<p>V_{sandwich}</p>
+<p><em>{a<sup>*}</sup>2</em>{b<sup>*}</sup>., $$</p>
+<p>The difference is:</p>
+<p>$ V_{sandwich}-V_{interact}<em>{a<sup>*}</sup>2+</em>{b<sup>},</sup>2-2_{a<sup>*,b</sup>*}. $$</p>
+<p>That equals <span class="math inline">\(\sigma_{a^*-b^*}^2\)</span>,</p>
+<p>Since this is a variance <span class="math inline">\(\sigma_{a^*-b^*}^2 \geq 0\)</span>,</p>
+<p>Therefore <span class="math inline">\(V_{sandwich}\geq V_{interact}\)</span>,</p>
+<p>This is why the sandwich estimator is conservative.</p>
+</section>
+<section id="intuition-why-the-extra-term-appears" class="slide level2">
+<h2>Intuition: why the extra term appears</h2>
+<p>The extra conservative term is <span class="math inline">\(\sigma_{a^*-b^*}^2\)</span>,</p>
+<p>This is the finite-population variance of the residualized treatment effect <span class="math inline">\(a_i^*-b_i^*\)</span>,</p>
+<p>If residualized treatment effects are constant across units, then <span class="math inline">\(\sigma_{a^*-b^*}^2=0\)</span>,</p>
+<p>In that case, the sandwich variance estimator is asymptotically exact.</p>
+<p>If residualized treatment effects vary across units, then <span class="math inline">\(\sigma_{a^*-b^*}^2&gt;0\)</span>,</p>
+<p>Then the sandwich estimator is conservative.</p>
+<p>This connects variance estimation to treatment-effect heterogeneity.</p>
+</section>
+<section id="important-remark-theorem-2-generalizes" class="slide level2">
+<h2>Important remark: Theorem 2 generalizes</h2>
+<p>Lin notes that Theorem 2 generalizes to experiments with more than two treatment groups.</p>
+<p>This matters because many experiments have multiple arms.</p>
+<p>The same idea applies:</p>
+<ul>
+<li><p>include treatment indicators,</p></li>
+<li><p>include covariates,</p></li>
+<li><p>include treatment-by-covariate interactions,</p></li>
+<li><p>use sandwich standard errors.</p></li>
+</ul>
+<p>So the recommendation is not limited to a two-arm experiment.</p>
+<p>The two-arm case is used for clarity.</p>
+</section>
+<section id="important-remark-balanced-two-arm-designs" class="slide level2">
+<h2>Important remark: balanced two-arm designs</h2>
+<p>Lin also notes a special case.</p>
+<p>With two treatment groups of equal size <span class="math inline">\(p_A=\frac{1}{2}\)</span>,</p>
+<p>the conventional OLS variance estimator for the usual adjusted estimator is also consistent or asymptotically conservative.</p>
+<p>This helps explain why usual ANCOVA often behaves well in balanced two-arm randomized experiments.</p>
+<p>But this is a special case.</p>
+<p>In general, especially with imbalance or multiple treatment arms, sandwich standard errors are safer. <a href="sediment://file_000000003a00720c97083a5448924ffe">oai_citation:5‡Lin - 2013 - Agnostic notes on regression adjustments to experi.pdf</a></p>
+</section>
+<section id="important-remark-separate-two-questions" class="slide level2">
+<h2>Important remark: separate two questions</h2>
+<p>Lin emphasizes that two questions should be separated:</p>
+<ol type="1">
+<li><p>Should we adjust for covariates?</p></li>
+<li><p>Should we assume homoskedasticity?</p></li>
+</ol>
+<p>Freedman often associated difference-in-means with robust variance estimation, and regression with conventional variance estimation.</p>
+<p>Lin argues these should not be linked.</p>
+<p>You can use regression adjustment and still use robust variance estimation.</p>
+<p>So the better practice is:</p>
+<p>$ . $$</p>
+</section>
+<section id="important-remark-small-samples" class="slide level2">
+<h2>Important remark: small samples</h2>
+<p>Lin warns that the sandwich estimator can perform poorly in small samples or with high-leverage points.</p>
+<p>In small samples, the sandwich estimator can have:</p>
+<ul>
+<li><p>downward bias,</p></li>
+<li><p>high variability,</p></li>
+<li><p>poor confidence interval performance.</p></li>
+</ul>
+<p>So Theorem 2 is an asymptotic result.</p>
+<p>It says what happens in large samples, not that sandwich standard errors are perfect in every finite sample.</p>
+<p>Lin mentions bias-corrected variants and bootstrap methods as possible improvements for small-sample settings. <a href="sediment://file_000000003a00720c97083a5448924ffe">oai_citation:6‡Lin - 2013 - Agnostic notes on regression adjustments to experi.pdf</a></p>
+</section>
+<section id="what-section-5-contributes" class="slide level2">
+<h2>What Section 5 contributes</h2>
+<p>Section 4 showed that interacted OLS can solve Freedman’s asymptotic precision concern.</p>
+<p>Section 5 addresses Freedman’s standard-error concern.</p>
+<p>Together, they say <span class="math inline">\(\widehat{ATE}_{interact\)</span>,</p>
+<p>with sandwich standard errors gives a regression-adjusted estimator that is:</p>
+<ul>
+<li><p>model-agnostic,</p></li>
+<li><p>asymptotically normal,</p></li>
+<li><p>asymptotically at least as precise as unadjusted,</p></li>
+<li><p>and equipped with valid or conservative standard errors.</p></li>
+</ul>
+<p>So Lin is not defending classical OLS assumptions.</p>
+<p>He is showing how to use OLS adjustment without relying on them.</p>
+</section>
+<section id="main-takeaway-from-section-5" class="slide level2">
+<h2>Main takeaway from Section 5</h2>
+<p>Theorem 2 tells us what standard error to use.</p>
+<p>Do not rely on conventional OLS standard errors.</p>
+<p>Use Huber-White sandwich standard errors.</p>
+<p>For both usual adjusted OLS and interacted OLS, sandwich standard errors are consistent or asymptotically conservative under Neyman’s randomization framework.</p>
+<p>This completes Lin’s response to two major parts of Freedman’s critique:</p>
+<p>$$</p>
+<p>,</p>
+<p>$$</p>
+<p>,</p>
 
 
 </section>
