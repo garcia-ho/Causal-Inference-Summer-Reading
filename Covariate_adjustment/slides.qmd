@@ -759,10 +759,10 @@ $$
 $$
 \tilde Q
 =
-\tilde{p}_A az+\tilde{p}_B bz+\tilde{p}_C cz
+\tilde{p}_A \overline{az}+\tilde{p}_B \overline{bz}+\tilde{p}_C \overline{cz},
 $$
 
-
+where $\overline{az} = \sum_{i=1}^n a_i z_i / n$
 
 - The large-sample limit of $\tilde{Q}$:
 
@@ -1229,3 +1229,493 @@ In conclusion:
 - MLR may or may not improve precision.
 
 So randomization alone does not guarantee that regression adjustment is better.
+
+
+
+
+------------------
+
+## 
+
+::: {.big-title}
+Lin (2013)
+:::
+
+Agnostic Notes on Regression Adjustments to Experimental Data: Reexaming Freedman's Critique.
+
+The Annals of Applied Statistics 2013, Vol. 7, No. 1,295-318
+
+
+## 
+::: {.big-title}
+1. Neyman's Setup
+:::
+
+
+## 1. Neyman's Model
+
+Freedman argued that covariates adjustment can cause problems:
+
+1. Worse asymptotic precision.
+
+2. Conventional OLS standard errors can be invalid.
+
+3. Regression-adjusted estimators can have small-sample bias.
+
+Lin’s response:
+
+> If we use regression adjustment with treatment-by-covariate interactions and robust standard errors, the major asymptotic problems can be fixed.
+
+
+## 1. Neyman's Model
+
+Lin considers a completely randomized experiment with two treatment groups $A$ and $B$.:
+
+- A fixed number $n_A$ are assigned to treatment $A$, and the remaining are assigned to treatment $B$. Each subject has a covariate vector: $z_i = (z_{i1}, \ldots, z_{iK})$
+
+
+
+- Potential outcomes: $a_i = \text{outcome if assigned to treatment A}$ and $b_i$.
+
+Then the observed outcome is:
+$$
+Y_i = T_i a_i + (1-T_i)b_i
+$$
+
+The potential outcomes $a_i$, $b_i$, and covariates $z_i$ are fixed.
+
+> Target estimand for finite population:
+$$
+ATE = \bar a - \bar b,
+$$
+
+where
+$$
+\bar a = \frac{1}{n}\sum_{i=1}^n a_i, \quad
+\bar b = \frac{1}{n}\sum_{i=1}^n b_i
+$$
+
+---
+
+## 1. Neyman's Model: Three Estimators for ATE
+
+1. the unadjusted estimator:
+
+$$
+\widehat{ATE}_{unadj}
+=
+\bar Y_A - \bar Y_B = \bar a_A - \bar b_B
+$$
+
+
+2. The usual OLS-adjusted estimator is the **coefficient on $T_i$** from the regression:
+
+$$
+Y_i \sim T_i + z_i
+$$
+
+This uses the same covariate slope in both treatment groups. Denoted as $\widehat{ATE}_{adj}$
+
+
+
+3. Adjusted estimator with treatment-by-covariate interactions. 
+
+**Coefficient on $T_i$** in the regression:
+
+$$
+Y_i \sim T_i + z_i + T_i(z_i-\bar z)
+$$
+
+This regression allows different slopes in groups $A$ and $B$. Denoted as $\widehat{ATE}_{interact}$
+
+---
+
+## 1. Neyman's Model: Connection to Sampling
+
+- View each treatment group as a sample from the finite population.
+
+If group $A$ has a covariate mean different from the  population mean, we can adjust it by:
+
+$$
+\bar a_{reg}
+=
+\bar a_A + (\bar z-\bar z_A)q_a
+$$
+
+$q_a$ is the adjustment slope for predicting the potential outcome $a_i$ from $z_i$.
+
+Similarly $\bar b_{reg}=\bar b_B + (\bar z-\bar z_B)q_b$
+
+- So the adjusted treatment effect estimator is:
+
+$$
+\widehat{ATE}_{reg}
+=
+\bar a_{reg} - \bar b_{reg}
+$$
+
+
+- The usual OLS adjustment uses one common slope: $q_a = q_b = q$
+
+## 
+::: {.big-title}
+2. Asymptotic precision.
+:::
+
+
+## 2. Asymptotic Precision: Unadjusted Estimator
+
+
+1. Define two population least-squares slope limits.
+
+- Let $Q_a$ be the limiting population least-squares slope from regressing $a_i$ on $z_i$. 
+
+- $Q_b$ similarly defined for regressing $b_i$ on $z_i$.
+
+
+
+2. Define residualized potential outcomes:
+
+$$
+a_i^*
+=
+(a_i-\bar a) - (z_i-\bar z)Q_a \\
+b_i^*=
+(b_i-\bar b) - (z_i-\bar z)Q_b
+$$
+
+
+The adjusted estimator’s variance depends on these residualized potential outcomes.
+
+
+
+## 2. Asymptotic Precision: asymptotic distribution
+
+> **Theorem 1**: Under regularity conditions,
+$$
+\sqrt{n}
+\left(
+\widehat{ATE}_{interact}
+-
+ATE
+\right)
+$$
+converges in distribution to a normal random variable with mean zero and variance:
+$$
+\frac{1-p_A}{p_A}
+\lim \sigma_{a^*}^2
++
+\frac{p_A}{1-p_A}
+\lim \sigma_{b^*}^2
++
+2\lim \sigma_{a^*,b^*}
+$$
+
+
+where $p_A = \lim \frac{n_A}{n}$ is the limiting proportion of subjects assigned to treatment $A$.
+
+- $\sigma_{a^*}^2,\quad \sigma_{b^*}^2,\quad \sigma_{a^*,b^*}$ are finite-population variance and covariance terms for the residualized potential outcomes $a_i^*$ and $b_i^*$.
+
+- $\widehat{ATE}_{interact}$ is asymptotically normal and centered around the true finite-population average treatment effect. It does NOT require the regression model to be true.
+
+---
+
+## 2. Asymptotic Precision:  variance formula
+
+The variance formula :
+$$
+\frac{1-p_A}{p_A}
+\lim \sigma_{a^*}^2
++
+\frac{p_A}{1-p_A}
+\lim \sigma_{b^*}^2
++
+2\lim \sigma_{a^*,b^*}
+$$
+
+- $\frac{1-p_A}{p_A}\lim \sigma_{a^*}^2$comes from estimating $\bar a$ using treatment group $A$.
+
+- $\frac{p_A}{1-p_A}\lim \sigma_{b^*}^2$ comes from estimating $\bar b$ using treatment group $B$.
+
+- $2\lim \sigma_{a^*,b^*}$ comes from the fact that if one subject is assigned to $A$, that subject is not assigned to $B$.
+
+So the two sample means are not independent under complete randomization.
+
+---
+
+## Why residuals appear instead of raw outcomes
+
+Without adjustment, the variance depends on variation in:
+
+$$
+
+a_i
+
+\quad \text{and} \quad
+
+b_i
+
+$$
+
+With adjustment, the variance depends on variation in:
+
+$$
+
+a_i^*
+
+\quad \text{and} \quad
+
+b_i^*
+
+$$
+
+That is:
+
+$$
+
+\text{raw potential outcomes}
+
+\quad \longrightarrow \quad
+
+\text{residualized potential outcomes}
+
+$$
+
+This is the formal expression of precision improvement.
+
+If covariates explain some variation in $a_i$ and $b_i$, then the residuals are less variable than the original potential outcomes.
+
+So the adjusted estimator can be more precise.
+
+---
+
+## What Theorem 1 is doing
+
+Theorem 1 gives a randomization-based justification for interacted regression adjustment.
+
+It shows that:
+
+$$
+
+\widehat{ATE}_{interact}
+
+$$
+
+has a well-behaved large-sample distribution.
+
+More importantly, it identifies the source of its precision:
+
+$$
+
+\text{precision depends on residual variation after separate adjustment in A and B.}
+
+$$
+
+This supports Lin’s central argument:
+
+> Interacted OLS adjustment can be justified without assuming the linear regression model is correct.
+
+---
+
+## Remark: comparison with the unadjusted estimator
+
+After Theorem 1, Lin explains that the interacted estimator is asymptotically at least as efficient as the unadjusted estimator.
+
+The intuition is simple.
+
+The unadjusted estimator is what we get when we do no covariate correction:
+
+$$
+
+q_a = 0,
+
+\qquad
+
+q_b = 0
+
+$$
+
+The interacted estimator chooses adjustment slopes based on the covariate-outcome relationships.
+
+Since zero adjustment is available as a special case, choosing optimal linear adjustment cannot do worse asymptotically.
+
+So:
+
+$$
+
+\widehat{ATE}_{interact}
+
+$$
+
+is at least as precise as
+
+$$
+
+\widehat{ATE}_{unadj}
+
+$$
+
+in large samples.  [oai_citation:3‡Lin - 2013 - Agnostic notes on regression adjustments to experi.pdf](sediment://file_000000003a00720c97083a5448924ffe)
+
+---
+
+## Remark: when does adjustment help?
+
+Adjustment helps when covariates are predictive of the relevant potential outcomes.
+
+If $z_i$ helps predict $a_i$ or $b_i$, then residualizing removes variation.
+
+Then:
+
+$$
+
+\sigma_{a^*}^2
+
+\quad \text{and/or} \quad
+
+\sigma_{b^*}^2
+
+$$
+
+will be smaller than the raw variances.
+
+But if covariates are unrelated to the relevant potential outcomes, then adjustment is neutral.
+
+In that case, the best adjustment slopes are essentially zero, and the interacted estimator behaves like the unadjusted estimator.
+
+---
+
+## Remark: the weighted-average slope intuition
+
+Lin notes that the precision gain relative to the unadjusted estimator depends on a weighted combination of the two slopes:
+
+$$
+
+Q_e = (1-p_A)Q_a + p_A Q_b
+
+$$
+
+This weighting can feel surprising at first.
+
+But the sampling analogy explains it.
+
+The smaller treatment group tends to have more variable covariate imbalance.
+
+Therefore, adjustment has a larger impact on the smaller group’s mean.
+
+So the weights reflect how imbalance from each treatment group contributes to the final treatment-effect estimator.
+
+---
+
+## Why the weights can look counterintuitive
+
+Suppose treatment group $A$ is large and group $B$ is small.
+
+Then the mean covariate value in group $B$,
+
+$$
+
+\bar z_B
+
+$$
+
+is more unstable than the mean covariate value in group $A$,
+
+$$
+
+\bar z_A
+
+$$
+
+So adjustment to $\bar b_B$ can have a larger effect on the estimated ATE.
+
+That is why the weighting is not simply:
+
+$$
+
+p_A Q_a + (1-p_A)Q_b
+
+$$
+
+Instead, Lin’s expression reflects the role of treatment-group imbalance in the estimator.
+
+---
+
+## Remark: adjustment can cancel out
+
+Lin points out that it is possible for interacted adjustment to have no asymptotic precision gain.
+
+This can happen if the covariate predicts $a_i$ and $b_i$ in opposite directions.
+
+For example, if:
+
+$$
+
+(1-p_A)Q_a = -p_A Q_b
+
+$$
+
+then the two adjustments can cancel in the treatment-effect contrast.
+
+In that case, adjustment may not improve precision, even though the covariate predicts each potential outcome separately.
+
+The point is:
+
+> Precision gain depends on how covariate imbalance affects the treatment contrast, not only on how covariates predict each outcome separately.
+
+---
+
+## Remark: more than two treatment groups
+
+Lin also notes that the same idea extends beyond two treatment groups.
+
+With more than two arms, the analogous estimator comes from:
+
+1. running a separate regression in each treatment group, or
+
+2. running one pooled regression with treatment dummies, covariates, and all treatment-by-covariate interactions.
+
+For a contrast such as:
+
+$$
+
+\bar a - \bar b
+
+$$
+
+the interacted estimator is at least as efficient as the unadjusted contrast.
+
+This connects directly to the later ANHECOVA idea: allow each treatment arm to have its own covariate slope.  [oai_citation:4‡Lin - 2013 - Agnostic notes on regression adjustments to experi.pdf](sediment://file_000000003a00720c97083a5448924ffe)
+
+---
+
+## What to emphasize to your professor
+
+The main message of Section 4.2 is:
+
+$$
+
+\text{OLS with interactions}
+
+$$
+
+is not justified by assuming the regression model is correct.
+
+It is justified by analogy with regression estimators in sampling.
+
+Treatment group $A$ is used to estimate $\bar a$, so it gets its own adjustment slope.
+
+Treatment group $B$ is used to estimate $\bar b$, so it gets its own adjustment slope.
+
+Theorem 1 then formalizes this intuition:
+
+$$
+
+\widehat{ATE}_{interact}
+
+$$
+
+is asymptotically normal, and its variance is governed by residualized potential outcomes.
+
+---
+
