@@ -515,7 +515,7 @@ $$
 
 with constant coefficients.
 
-- The research question is equivelent to:
+- The research question is equivalent to:
 
 > Does randomization justify this regression adjustment?
 
@@ -1609,7 +1609,11 @@ $$
 
 where $\sigma_{a^{**}}^2$ and $\sigma_{b^{**}}^2$ are the finite-population variances of $a_i^{**}$ and $b_i^{**}$.
 
-- This is greater than or equal to the true asymptotic variance of the usual adjusted estimator.  
+- This is greater than or equal to the true asymptotic variance of $\sqrt{n}\left(\widehat{ATE}_{adj}-ATE\right)$. The difference is:
+$$
+\lim_{n\to\infty} \frac{1}{n}\sum_{i=1}^n
+\left[(a_i - b_i) - ATE\right]^2 \geq 0.
+$$
 
 
 ## 3. Variance Estimation: For interacted OLS
@@ -1623,197 +1627,59 @@ a_i^*(a_i-\bar a)-(z_i-\bar z)Q_a,
 b_i^*(b_i-\bar b)-(z_i-\bar z)Q_b,
 $$
 
-The sandwich variance estimator converges to:
-
+>The sandwich variance estimator converges to:
 $$
 \frac{1}{p_A}\sigma_{a^*}^2 + \frac{1}{1-p_A}\sigma_{b^*}^2,
 $$
 
-This is greater than or equal to the true asymptotic variance from **Theorem 1**.
-
-So for interacted OLS, sandwich standard errors are also valid or conservative.  
----
-
-## Why sandwich variance is conservative
-
-Recall that Theorem 1’s true asymptotic variance for interacted OLS is:
-
+This is greater than or equal to the true asymptotic variance of $\sqrt{n}\left(\widehat{ATE}_{interact}-ATE\right)$ from **Theorem 1**. The difference is:
+$$
+\lim_{n\to\infty} \frac{1}{n}\sum_{i=1}^n
+\left[(a_i - b_i) - ATE - (Q_a-Q_b)(z_i-\bar z)\right]^2 \geq 0.
 $$
 
-V_{interact}
-
-=
-
-\frac{1-p_A}{p_A}\sigma_{a^*}^2
-
- \frac{p_A}{1-p_A}\sigma_{b^*}^22\sigma_{a^*,b^*.,
-$$
-
-The sandwich estimator converges to:
-
-$$
-
-V_{sandwich}
-
- \frac{1}{p_A}\sigma_{a^*}^2\frac{1}{1-p_A}\sigma_{b^*}^.,
-$$
-
-The difference is:
-
-$ V_{sandwich}-V_{interact}\sigma_{a^*}^2+\sigma_{b^},^2-2\sigma_{a^*,b^*}.
-$$
-
-That equals $\sigma_{a^*-b^*}^2$,
-
-Since this is a variance $\sigma_{a^*-b^*}^2 \geq 0$,
-
-Therefore $V_{sandwich}\geq V_{interact}$,
-
-This is why the sandwich estimator is conservative.
+So for interacted OLS, sandwich variance estimators are also valid or conservative.  
 
 ---
 
-## Intuition: why the extra term appears
+## 3. Variance Estimation: Important Remarks
 
-The extra conservative term is $\sigma_{a^*-b^*}^2$,
+- **Theorem 2** generalizes to experiments with more than two treatment groups.
 
-This is the finite-population variance of the residualized treatment effect $a_i^*-b_i^*$,
 
-If residualized treatment effects are constant across units, then $\sigma_{a^*-b^*}^2=0$,
+- With two treatment groups of equal size $p_A = \frac{1}{2}$
 
-In that case, the sandwich variance estimator is asymptotically exact.
+  The conventional OLS variance estimator for the usual adjusted estimator is also consistent or asymptotically conservative. 
 
-If residualized treatment effects vary across units, then $\sigma_{a^*-b^*}^2>0$,
 
-Then the sandwich estimator is conservative.
+- Sandwich estimator is recommended for imbalance or multiple treatment arms.
 
-This connects variance estimation to treatment-effect heterogeneity.
+- Sandwich estimator *can perform poorly* in small samples or with high-leverage points.
 
----
+  Lin mentions bias-corrected variants and bootstrap methods as possible improvements for small-sample settings.  
 
-## Important remark: Theorem 2 generalizes
 
-Lin notes that Theorem 2 generalizes to experiments with more than two treatment groups.
-
-This matters because many experiments have multiple arms.
-
-The same idea applies:
-
-- include treatment indicators,
-
-- include covariates,
-
-- include treatment-by-covariate interactions,
-
-- use sandwich standard errors.
-
-So the recommendation is not limited to a two-arm experiment.
-
-The two-arm case is used for clarity.
-
----
-
-## Important remark: balanced two-arm designs
-
-Lin also notes a special case.
-
-With two treatment groups of equal size $p_A=\frac{1}{2}$,
-
-the conventional OLS variance estimator for the usual adjusted estimator is also consistent or asymptotically conservative.
-
-This helps explain why usual ANCOVA often behaves well in balanced two-arm randomized experiments.
-
-But this is a special case.
-
-In general, especially with imbalance or multiple treatment arms, sandwich standard errors are safer.  [oai_citation:5‡Lin - 2013 - Agnostic notes on regression adjustments to experi.pdf](sediment://file_000000003a00720c97083a5448924ffe)
-
----
-
-## Important remark: separate two questions
+## 3. Variance Estimation: Important Remarks: separate two questions
 
 Lin emphasizes that two questions should be separated:
 
 1. Should we adjust for covariates?
 
-2. Should we assume homoskedasticity?
+2. Should we assume homoskedasticity (Making use of the convential OLS variance)?
 
-Freedman often associated difference-in-means with robust variance estimation, and regression with conventional variance estimation.
+Freedman often associated difference-in-means ($\bar{Y}_A - \bar{Y}_B$) with robust variance estimation, and regression with conventional variance estimation because $Y_i = \alpha + \tau T_i + \gamma z_i + e_i$ relies on homoskedasticity.
 
-Lin argues these should not be linked.
 
-You can use regression adjustment and still use robust variance estimation.
+> Lin argues that we can use regression adjustment and still use robust variance estimation.
 
-So the better practice is:
 
-$ \text{regression adjustment}\text{sandwich standar ,errors}.
-$$
 
----
 
-## Important remark: small samples
+## 
+::: {.big-title}
+4. Bias of OLS Adjustment
+:::
 
-Lin warns that the sandwich estimator can perform poorly in small samples or with high-leverage points.
 
-In small samples, the sandwich estimator can have:
+## 4. Bias of OLS Adjustment: 
 
-- downward bias,
-
-- high variability,
-
-- poor confidence interval performance.
-
-So Theorem 2 is an asymptotic result.
-
-It says what happens in large samples, not that sandwich standard errors are perfect in every finite sample.
-
-Lin mentions bias-corrected variants and bootstrap methods as possible improvements for small-sample settings.  [oai_citation:6‡Lin - 2013 - Agnostic notes on regression adjustments to experi.pdf](sediment://file_000000003a00720c97083a5448924ffe)
-
----
-
-## What Section 5 contributes
-
-Section 4 showed that interacted OLS can solve Freedman’s asymptotic precision concern.
-
-Section 5 addresses Freedman’s standard-error concern.
-
-Together, they say $\widehat{ATE}_{interact$,
-
-with sandwich standard errors gives a regression-adjusted estimator that is:
-
-- model-agnostic,
-
-- asymptotically normal,
-
-- asymptotically at least as precise as unadjusted,
-
-- and equipped with valid or conservative standard errors.
-
-So Lin is not defending classical OLS assumptions.
-
-He is showing how to use OLS adjustment without relying on them.
-
----
-
-## Main takeaway from Section 5
-
-Theorem 2 tells us what standard error to use.
-
-Do not rely on conventional OLS standard errors.
-
-Use Huber-White sandwich standard errors.
-
-For both usual adjusted OLS and interacted OLS, sandwich standard errors are consistent or asymptotically conservative under Neyman’s randomization framework.
-
-This completes Lin’s response to two major parts of Freedman’s critique:
-
-$$
-
-\text{precision problem}
-
-\quad \rightarrow \q \text{use interactios},
-
-$$
-
-\text{standard error problem}
-
-\quad \rightarrow \q \text{use sandwich sandard errors},
