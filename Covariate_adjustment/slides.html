@@ -1607,6 +1607,101 @@ b_i^*(b_i-\bar b)-(z_i-\bar z)Q_b,
 </section>
 <section id="bias-of-ols-adjustment" class="slide level2">
 <h2>4. Bias of OLS Adjustment:</h2>
+<p>The regression-adjusted estimator is biased in finite samples.</p>
+<p><span class="math display">\[
+\text{bias of regression adjustment} = O(n^{-1})
+\]</span></p>
+<p>while</p>
+<p><span class="math display">\[
+\text{standard error} = O(n^{-1/2}).
+\]</span></p>
+<p>So <span class="math display">\[
+\frac{Bias}{SE}
+=
+\frac{O(n^{-1})}{O(n^{-1/2})}
+=
+O(n^{-1/2})
+\to 0.
+\]</span></p>
+<ul>
+<li>As sample size grows, the bias shrinks faster than the standard error.</li>
+</ul>
+</section>
+<section id="bias-of-ols-adjustment-why-bias-arises" class="slide level2">
+<h2>4. Bias of OLS Adjustment: Why bias arises</h2>
+<p>The bias appears because the adjustment slopes are estimated from the same randomized data.</p>
+<p><span class="math display">\[
+\bar y_{reg}
+=
+\bar y_s + q(\bar z-\bar z_s).
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\hat{q}\)</span> is random. The bias comes from the covariance between <span class="math inline">\(\hat{q}\)</span> and <span class="math inline">\(\bar{z}_s\)</span>.</li>
+</ul>
+<p>In Lin’s words, if <span class="math inline">\(q\)</span> varies with the sample, the regression estimator has bias related to:</p>
+<p><span class="math display">\[
+-\operatorname{cov}(\hat {q},\bar{z}_s).
+\]</span></p>
+<blockquote>
+<p>It is caused by using the same data to estimate both the covariate imbalance and the adjustment slope.</p>
+</blockquote>
+<p>Thus, if <span class="math inline">\(q_a\)</span> and <span class="math inline">\(q_b\)</span> are chosen before the treatment assignment, the bias would be zero:</p>
+<p><span class="math display">\[
+\widehat{ATE}_{reg}
+=
+\left\{\bar a_A + (\bar z-\bar z_A)q_a\right\}
+-
+\left\{\bar b_B + (\bar z-\bar z_B)q_b\right\}
+\]</span></p>
+</section>
+<section id="bias-of-ols-adjustment-conditional-bias" class="slide level2">
+<h2>4. Bias of OLS Adjustment: Conditional bias</h2>
+<p>The unadjusted estimator is unbiased over all possible random assignments:</p>
+<p><span class="math display">\[
+E_R(\widehat{ATE}_{unadj})=ATE.
+\]</span></p>
+<ul>
+<li>But after the experiment is actually randomized, we may observe covariate imbalance. <em><span class="math inline">\(\widehat{ATE}_{unadj}\)</span> is conditionally biased</em> given the realized imbalance.</li>
+</ul>
+</section>
+<section id="bias-of-ols-adjustment-poststratification" class="slide level2">
+<h2>4. Bias of OLS Adjustment: Poststratification</h2>
+<ul>
+<li><p>Poststratification is a special case of the interacted estimator.</p>
+<p>If <span class="math inline">\(z_i\)</span> is a categorical covariate, then interacting treatment with <span class="math inline">\(z_i\)</span> is equivalent to comparing treatment and control within strata and then averaging using population stratum weights.</p></li>
+</ul>
+<blockquote>
+<p>This estimator can be conditionally unbiased given the numbers assigned to each subgroup.</p>
+</blockquote>
+</section>
+<section id="bias-of-ols-adjustment-leading-term-of-bias" class="slide level2">
+<h2>4. Bias of OLS Adjustment: Leading term of bias</h2>
+<ul>
+<li>Since the bias is theoretically smaller order, we can try to estimate its leading term and see whether it is negligible for finite samples.</li>
+</ul>
+<p>With a single covariate <span class="math inline">\(z_i\)</span>, the leading term in the <span class="math inline">\(Bias(\widehat{ATE}_{interact})\)</span> is approximately:</p>
+<p><span class="math display">\[
+\frac{1}{\sigma_z^2}
+\left[
+\left(\frac{1}{n_A}-\frac{1}{n}\right)
+\frac{1}{n}\sum_{i=1}^n a_i^*(z_i-\bar z)^2
+-
+\left(\frac{1}{n_B}-\frac{1}{n}\right)
+\frac{1}{n}\sum_{i=1}^n b_i^*(z_i-\bar z)^2
+\right],
+\]</span></p>
+<p>Then we compare:</p>
+<p><span class="math display">\[
+|\widehat{Bias}|
+\quad \text{versus} \quad
+\widehat{SE}.
+\]</span></p>
+<blockquote>
+<p>With a single covariate, the leading bias term depends on the importance of omitted quadratic terms in the regressions of potential outcomes on the covariate.</p>
+</blockquote>
+<blockquote>
+<p>With multiple covariates, it can also depend on omitted interactions among covariates.</p>
+</blockquote>
 
 
 </section>

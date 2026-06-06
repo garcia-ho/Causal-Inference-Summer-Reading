@@ -1683,3 +1683,119 @@ Freedman often associated difference-in-means ($\bar{Y}_A - \bar{Y}_B$) with rob
 
 ## 4. Bias of OLS Adjustment: 
 
+The regression-adjusted estimator is biased in finite samples.
+
+$$
+\text{bias of regression adjustment} = O(n^{-1})
+$$
+
+while
+
+$$
+\text{standard error} = O(n^{-1/2}).
+$$
+
+So 
+$$
+\frac{Bias}{SE}
+=
+\frac{O(n^{-1})}{O(n^{-1/2})}
+=
+O(n^{-1/2})
+\to 0.
+$$
+
+
+- As sample size grows, the bias shrinks faster than the standard error.
+
+
+
+
+## 4. Bias of OLS Adjustment: Why bias arises
+
+The bias appears because the adjustment slopes are estimated from the same randomized data.
+
+$$
+\bar y_{reg}
+=
+\bar y_s + q(\bar z-\bar z_s).
+$$
+
+- $\hat{q}$ is random. The bias comes from the covariance between $\hat{q}$ and $\bar{z}_s$.
+
+In Lin’s words, if $q$ varies with the sample, the regression estimator has bias related to:
+
+$$
+-\operatorname{cov}(\hat {q},\bar{z}_s).
+$$
+
+
+> It is caused by using the same data to estimate both the covariate imbalance and the adjustment slope.  
+
+Thus, if $q_a$ and $q_b$ are chosen before the treatment assignment, the bias would be zero:
+
+$$
+\widehat{ATE}_{reg}
+=
+\left\{\bar a_A + (\bar z-\bar z_A)q_a\right\}
+-
+\left\{\bar b_B + (\bar z-\bar z_B)q_b\right\}
+$$
+
+
+---
+
+
+## 4. Bias of OLS Adjustment: Conditional bias
+
+The unadjusted estimator is unbiased over all possible random assignments:
+
+$$
+E_R(\widehat{ATE}_{unadj})=ATE.
+$$
+
+- But after the experiment is actually randomized, we may observe covariate imbalance. *$\widehat{ATE}_{unadj}$ is conditionally biased* given the realized imbalance.
+
+
+---
+
+## 4. Bias of OLS Adjustment: Poststratification 
+
+- Poststratification is a special case of the interacted estimator.
+
+  If $z_i$ is a categorical covariate, then interacting treatment with $z_i$ is equivalent to comparing treatment and control within strata and then averaging using population stratum weights.
+
+> This estimator can be conditionally unbiased given the numbers assigned to each subgroup.
+
+---
+
+## 4. Bias of OLS Adjustment: Leading term of bias
+
+
+- Since the bias is theoretically smaller order, we can try to estimate its leading term and see whether it is negligible for finite samples.
+
+With a single covariate $z_i$, the leading term in the $Bias(\widehat{ATE}_{interact})$ is approximately:
+
+$$
+\frac{1}{\sigma_z^2}
+\left[
+\left(\frac{1}{n_A}-\frac{1}{n}\right)
+\frac{1}{n}\sum_{i=1}^n a_i^*(z_i-\bar z)^2
+-
+\left(\frac{1}{n_B}-\frac{1}{n}\right)
+\frac{1}{n}\sum_{i=1}^n b_i^*(z_i-\bar z)^2
+\right],
+$$
+
+Then we compare:
+
+$$
+|\widehat{Bias}|
+\quad \text{versus} \quad
+\widehat{SE}.
+$$
+
+
+>  With a single covariate, the leading bias term depends on the importance of omitted quadratic terms in the regressions of potential outcomes on the covariate.
+
+> With multiple covariates, it can also depend on omitted interactions among covariates.
