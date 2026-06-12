@@ -1799,3 +1799,222 @@ $$
 >  With a single covariate, the leading bias term depends on the importance of omitted quadratic terms in the regressions of potential outcomes on the covariate.
 
 > With multiple covariates, it can also depend on omitted interactions among covariates.
+
+
+
+------------------
+
+::: {.big-title}
+Ye et al. (2023)
+:::
+
+Toward Better Practice of Covariate Adjustment in Analyzing Randomized Clinical Trials
+
+JOURNAL OF THE AMERICAN STATISTICAL ASSOCIATION 2023, VOL. 118, NO. 544, 2370–2382: Theory and Methods
+
+
+
+## 
+::: {.big-title}
+1. Setup
+:::
+
+## 1. Setup: Treatment Effects 
+
+Let $Y^{t}$ be the potential response under treatment arm $t$, for $t=1,\ldots,k.$
+
+
+The target mean under treatment $t$ is
+
+$$
+\theta_t = E\{Y^{(t)}\}.
+$$
+
+The paper studies inference for *functions* of
+
+$$
+\theta = (\theta_1,\ldots,\theta_k)^T.
+$$
+
+including $\theta_t-\theta_s$, $\theta_t / \theta_s$, odds ratio etc. 
+
+
+---
+
+## 1. Setup: Three Working Models
+
+The paper compares three estimators for the response mean vector $\theta=(\theta_1,\ldots,\theta_k)^T$
+
+**ANOVA: no covariate adjustment**
+
+$$
+E(Y_i\mid A_i)=\vartheta^T A_i,
+\qquad
+\hat\theta_{AN,t}=\bar Y_t.
+$$
+
+**ANCOVA: one common covariate slope**
+
+$$
+E(Y_i\mid A_i,X_i)
+=
+\vartheta^T A_i+\beta^T(X_i-\mu_X),
+$$
+
+$$
+\hat\theta_{ANC,t}
+=
+\bar Y_t-\hat\beta^T(\bar X_t-\bar X).
+$$
+
+**ANHECOVA: treatment-specific covariate slopes**
+
+$$
+E(Y_i\mid A_i,X_i)
+=
+\vartheta^T A_i+
+\sum_{t=1}^k
+\beta_t^T(X_i-\mu_X)I(A_i=a_t),
+$$
+
+$$
+\hat\theta_{ANHC,t}
+=
+\bar Y_t-\hat\beta_t^T(\bar X_t-\bar X).
+$$
+
+This is the multi-arm version of Lin’s interacted regression idea.  
+
+---
+
+## 1. Setup: Centering Coveriates $X$ 
+
+- Both ANCOVA and ANHECOVA use centered covariates for patient $i$:
+
+$$
+X_i-\mu_X.
+$$
+
+In practice, $\mu_X$ is replaced by the sample mean $\bar X$, so the actual covariate term is:
+$$
+\bar X_t-\bar X,
+$$
+measuring the observed covariate imbalance in treatment arm $t$.
+
+- Centering is crucial because the target is the **marginal treatment mean**
+
+$$
+\theta_t=E\{Y^{(t)}\},
+$$
+
+not the expected response at $X=0$.
+
+
+$$
+E(X_i-\mu_X)=0,
+$$
+
+Without centering, $\vartheta_t$ would represent the mean response at $X=0$, which is usually not the clinical estimand.
+
+**Important consequence:** replacing $\mu_X$ by $\bar X$ introduces extra variation. Ye et al. later build a variance estimator that accounts for this centering.  
+
+
+
+## 1. Setup: Three Criteria Proposed by the Paper
+
+The authors propose three considerations for better practice.
+
+1. *Guaranteed efficiency gain*
+
+  The adjusted estimator should often improve precision and should not asymptotically hurt efficiency compared with the unadjusted estimator.
+
+2. *Wide applicability*
+
+  The inference procedure should work under common randomization schemes, including covariate-adaptive randomization.
+
+3. *Robust standard errors*
+
+  Variance estimation should be robust to model misspecification and heteroscedasticity.  
+
+---
+
+## 1. Setup: Guaranteed Efficiency Gain
+
+The benchmark estimator is ANOVA:
+
+$$
+\hat\theta_{AN}
+=
+(\bar Y_1,\ldots,\bar Y_k)^T.
+$$
+
+It does not adjust for covariates.
+
+- A good covariate-adjusted estimator should satisfy:
+
+$$
+\text{asymptotic variance after adjustment}
+\leq
+\text{asymptotic variance without adjustment.}
+$$
+
+- ANCOVA does not always satisfy this.
+
+In particular, if treatment effects are heterogeneous, a homogeneous ANCOVA model can be less efficient than ANOVA. （Lin, 2013）
+
+> Ye et al. recommend a heterogeneous working model:
+$$
+E(Y_i\mid A_i,X_i)
+=
+\vartheta^T A_i
++
+\sum_{t=1}^k
+\beta_t^T(X_i-\mu_X)I(A_i=a_t).
+$$
+
+
+---
+
+## 1. Setup: Wide Applicability
+
+- Unlike simple randomization, covariate-adaptive randomization creates dependent treatment assignments.
+
+  1. For example, in stratified permuted block randomization, assignments are balanced within strata.
+
+  2. In Pocock--Simon minimization, assignment probabilities depend on current imbalance.
+
+- Ye et al. aim for more than validity under one design.
+
+They want **universality**: same estimator and same variance formula work across common randomization schemes.
+
+
+> Key result:
+> ANHECOVA achieves this when the analysis covariates $X$ include all joint levels of the randomization covariates $Z$.
+
+
+---
+
+## 1. Setup: Robust Standard Error
+
+Even if the point estimator is valid, we still need a correct standard error.
+
+- The authors emphasize that model-assisted inference should use variance estimators robust to *outcome model misspecification and heteroscedasticity*
+
+
+- However, Ye et al. note an additional issue: standard robust formulas do not directly account for the centering of covariates in their model-assisted estimator.
+
+  So they develop a robust variance estimator tailored to ANHECOVA. 
+
+
+
+
+---
+
+## 
+::: {.big-title}
+2. Contributions of Ye et al. (2023)
+:::
+
+
+
+

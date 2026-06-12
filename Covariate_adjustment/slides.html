@@ -1702,6 +1702,174 @@ E_R(\widehat{ATE}_{unadj})=ATE.
 <blockquote>
 <p>With multiple covariates, it can also depend on omitted interactions among covariates.</p>
 </blockquote>
+</section>
+<section class="slide level2">
+
+<div class="big-title">
+<p>Ye et al.&nbsp;(2023)</p>
+</div>
+<p>Toward Better Practice of Covariate Adjustment in Analyzing Randomized Clinical Trials</p>
+<p>JOURNAL OF THE AMERICAN STATISTICAL ASSOCIATION 2023, VOL. 118, NO. 544, 2370–2382: Theory and Methods</p>
+</section>
+<section id="section-17" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol type="1">
+<li>Setup</li>
+</ol>
+</div>
+</section>
+<section id="setup-treatment-effects" class="slide level2">
+<h2>1. Setup: Treatment Effects</h2>
+<p>Let <span class="math inline">\(Y^{t}\)</span> be the potential response under treatment arm <span class="math inline">\(t\)</span>, for <span class="math inline">\(t=1,\ldots,k.\)</span></p>
+<p>The target mean under treatment <span class="math inline">\(t\)</span> is</p>
+<p><span class="math display">\[
+\theta_t = E\{Y^{(t)}\}.
+\]</span></p>
+<p>The paper studies inference for <em>functions</em> of</p>
+<p><span class="math display">\[
+\theta = (\theta_1,\ldots,\theta_k)^T.
+\]</span></p>
+<p>including <span class="math inline">\(\theta_t-\theta_s\)</span>, <span class="math inline">\(\theta_t / \theta_s\)</span>, odds ratio etc.</p>
+</section>
+<section id="setup-three-working-models" class="slide level2">
+<h2>1. Setup: Three Working Models</h2>
+<p>The paper compares three estimators for the response mean vector <span class="math inline">\(\theta=(\theta_1,\ldots,\theta_k)^T\)</span></p>
+<p><strong>ANOVA: no covariate adjustment</strong></p>
+<p><span class="math display">\[
+E(Y_i\mid A_i)=\vartheta^T A_i,
+\qquad
+\hat\theta_{AN,t}=\bar Y_t.
+\]</span></p>
+<p><strong>ANCOVA: one common covariate slope</strong></p>
+<p><span class="math display">\[
+E(Y_i\mid A_i,X_i)
+=
+\vartheta^T A_i+\beta^T(X_i-\mu_X),
+\]</span></p>
+<p><span class="math display">\[
+\hat\theta_{ANC,t}
+=
+\bar Y_t-\hat\beta^T(\bar X_t-\bar X).
+\]</span></p>
+<p><strong>ANHECOVA: treatment-specific covariate slopes</strong></p>
+<p><span class="math display">\[
+E(Y_i\mid A_i,X_i)
+=
+\vartheta^T A_i+
+\sum_{t=1}^k
+\beta_t^T(X_i-\mu_X)I(A_i=a_t),
+\]</span></p>
+<p><span class="math display">\[
+\hat\theta_{ANHC,t}
+=
+\bar Y_t-\hat\beta_t^T(\bar X_t-\bar X).
+\]</span></p>
+<p>This is the multi-arm version of Lin’s interacted regression idea.</p>
+</section>
+<section id="setup-centering-coveriates-x" class="slide level2">
+<h2>1. Setup: Centering Coveriates <span class="math inline">\(X\)</span></h2>
+<ul>
+<li>Both ANCOVA and ANHECOVA use centered covariates for patient <span class="math inline">\(i\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+X_i-\mu_X.
+\]</span></p>
+<p>In practice, <span class="math inline">\(\mu_X\)</span> is replaced by the sample mean <span class="math inline">\(\bar X\)</span>, so the actual covariate term is: <span class="math display">\[
+\bar X_t-\bar X,
+\]</span> measuring the observed covariate imbalance in treatment arm <span class="math inline">\(t\)</span>.</p>
+<ul>
+<li>Centering is crucial because the target is the <strong>marginal treatment mean</strong></li>
+</ul>
+<p><span class="math display">\[
+\theta_t=E\{Y^{(t)}\},
+\]</span></p>
+<p>not the expected response at <span class="math inline">\(X=0\)</span>.</p>
+<p><span class="math display">\[
+E(X_i-\mu_X)=0,
+\]</span></p>
+<p>Without centering, <span class="math inline">\(\vartheta_t\)</span> would represent the mean response at <span class="math inline">\(X=0\)</span>, which is usually not the clinical estimand.</p>
+<p><strong>Important consequence:</strong> replacing <span class="math inline">\(\mu_X\)</span> by <span class="math inline">\(\bar X\)</span> introduces extra variation. Ye et al.&nbsp;later build a variance estimator that accounts for this centering.</p>
+</section>
+<section id="setup-three-criteria-proposed-by-the-paper" class="slide level2">
+<h2>1. Setup: Three Criteria Proposed by the Paper</h2>
+<p>The authors propose three considerations for better practice.</p>
+<ol type="1">
+<li><em>Guaranteed efficiency gain</em></li>
+</ol>
+<p>The adjusted estimator should often improve precision and should not asymptotically hurt efficiency compared with the unadjusted estimator.</p>
+<ol start="2" type="1">
+<li><em>Wide applicability</em></li>
+</ol>
+<p>The inference procedure should work under common randomization schemes, including covariate-adaptive randomization.</p>
+<ol start="3" type="1">
+<li><em>Robust standard errors</em></li>
+</ol>
+<p>Variance estimation should be robust to model misspecification and heteroscedasticity.</p>
+</section>
+<section id="setup-guaranteed-efficiency-gain" class="slide level2">
+<h2>1. Setup: Guaranteed Efficiency Gain</h2>
+<p>The benchmark estimator is ANOVA:</p>
+<p><span class="math display">\[
+\hat\theta_{AN}
+=
+(\bar Y_1,\ldots,\bar Y_k)^T.
+\]</span></p>
+<p>It does not adjust for covariates.</p>
+<ul>
+<li>A good covariate-adjusted estimator should satisfy:</li>
+</ul>
+<p><span class="math display">\[
+\text{asymptotic variance after adjustment}
+\leq
+\text{asymptotic variance without adjustment.}
+\]</span></p>
+<ul>
+<li>ANCOVA does not always satisfy this.</li>
+</ul>
+<p>In particular, if treatment effects are heterogeneous, a homogeneous ANCOVA model can be less efficient than ANOVA. （Lin, 2013）</p>
+<blockquote>
+<p>Ye et al.&nbsp;recommend a heterogeneous working model: <span class="math display">\[
+E(Y_i\mid A_i,X_i)
+=
+\vartheta^T A_i
++
+\sum_{t=1}^k
+\beta_t^T(X_i-\mu_X)I(A_i=a_t).
+\]</span></p>
+</blockquote>
+</section>
+<section id="setup-wide-applicability" class="slide level2">
+<h2>1. Setup: Wide Applicability</h2>
+<ul>
+<li><p>Unlike simple randomization, covariate-adaptive randomization creates dependent treatment assignments.</p>
+<ol type="1">
+<li><p>For example, in stratified permuted block randomization, assignments are balanced within strata.</p></li>
+<li><p>In Pocock–Simon minimization, assignment probabilities depend on current imbalance.</p></li>
+</ol></li>
+<li><p>Ye et al.&nbsp;aim for more than validity under one design.</p></li>
+</ul>
+<p>They want <strong>universality</strong>: same estimator and same variance formula work across common randomization schemes.</p>
+<blockquote>
+<p>Key result: ANHECOVA achieves this when the analysis covariates <span class="math inline">\(X\)</span> include all joint levels of the randomization covariates <span class="math inline">\(Z\)</span>.</p>
+</blockquote>
+</section>
+<section id="setup-robust-standard-error" class="slide level2">
+<h2>1. Setup: Robust Standard Error</h2>
+<p>Even if the point estimator is valid, we still need a correct standard error.</p>
+<ul>
+<li><p>The authors emphasize that model-assisted inference should use variance estimators robust to <em>outcome model misspecification and heteroscedasticity</em></p></li>
+<li><p>However, Ye et al.&nbsp;note an additional issue: standard robust formulas do not directly account for the centering of covariates in their model-assisted estimator.</p>
+<p>So they develop a robust variance estimator tailored to ANHECOVA.</p></li>
+</ul>
+</section>
+<section id="section-18" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol start="2" type="1">
+<li>Contributions of Ye et al.&nbsp;(2023)</li>
+</ol>
+</div>
 
 
 </section>
