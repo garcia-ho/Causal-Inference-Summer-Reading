@@ -2056,7 +2056,7 @@ $$
 $$
 \sqrt n\{\hat\theta(\hat b_1,\ldots,\hat b_k)-\theta\}
 \Rightarrow
-N\{0,V_{SR}(B)\}. B=(b_1,\ldots,b_k).
+N\{0,V_{SR}(B)\}.
 $$
 >
 >The asymptotic variance is
@@ -2085,7 +2085,7 @@ B^*=(\beta_1,\ldots,\beta_k),
 \beta_t=\Sigma_X^{-1}\operatorname{cov}(X,Y^{(t)}).
 $$
 
-- Here $B$ is the slope matrix used by the estimator, while $B^*$ is the optimal population slope matrix.  
+- Here $B=(b_1,\ldots,b_k)$ is the slope matrix used by the estimator, while $B^*$ is the optimal population slope matrix.  
 
 ---
 
@@ -2139,9 +2139,7 @@ $$
 
 ## 3. Covariate-adaptive randomization
 
-Let $Z_i$ be the discrete covariates used in randomization.
-
-> Condition **C2**:  given the randomization covariates $Z_i$, treatment assignment is conditionally independent of potential outcomes and analysis covariates:
+> **Condition C2**:  given the discrete randomization covariates $Z_i$, treatment assignment $A_i$ is conditionally independent of potential outcomes $Y_i$ and analysis covariates $X_i$:
 $$
 A_i \perp \{Y_i^{(1)},\ldots,Y_i^{(k)},X_i\}\mid Z_i.
 $$
@@ -2151,7 +2149,6 @@ $$
 \frac{n_t(z)}{n(z)}\to \pi_t.
 $$
 
-Here:
 
 - $n(z)$ is the number of patients with $Z_i=z$,
 - $n_t(z)$ is the number of those patients assigned to treatment $t$,
@@ -2222,7 +2219,7 @@ $$
 
 - C3 describes the asymptotic distribution of within-stratum treatment imbalance.
 
-It is satisfied by simple randomization, stratified permuted block randomization, and stratified biased coin randomization. But *Not* Pocock--Simon minimization.
+It is satisfied by simple randomization, stratified permuted block randomization, and stratified biased coin randomization. But *not* Pocock--Simon minimization.
 
 ---
 
@@ -2265,7 +2262,7 @@ $$
 
 > **Theorem 3 (i)**: assumes C1, C2, and C3 and all joint levels of $Z$ are included in $X$.
 >
->Suppose $\hat b_t\to b_t$ in probability for each treatment arm $t=1,\ldots,k$. B=(b_1,\ldots,b_k).
+>Suppose $\hat b_t\to b_t$ in probability for each treatment arm $t=1,\ldots,k$.
 >Then
 >
 $$
@@ -2294,14 +2291,9 @@ Here
 $$
 \Omega_{SR}
 =
-\operatorname{diag}(\pi_t)-\pi\pi^T,
+\operatorname{diag}(\pi_t)-\pi\pi^T,\quad \pi=(\pi_1,\ldots,\pi_k)^T, \quad  B=(b_1,\ldots,b_k).
 $$
 
-where
-
-$$
-\pi=(\pi_1,\ldots,\pi_k)^T.
-$$
 
 - So $V(B)$ equals the simple-randomization variance minus a term that captures the efficiency gain from covariate-adaptive randomization.  
 
@@ -2342,205 +2334,139 @@ and $X$ contains all joint levels of $Z$.
 
 ---
 
-## Theorem 3, part (ii): optimality
+## 3. Asymptotic Theory Under Covariate-Adaptive  Randomization: Optimality
 
-Theorem 3 also proves an optimality result.
+- **Theorem 3** proves that ANHECOVA is asymptotically optimal within this class of linearly adjusted estimators.
 
-The asymptotic variance matrix
-
-$$
-V(B)
-$$
-
-is minimized at
+  The asymptotic variance matrix $V(B)$ is minimized at $B=B^*=(\beta_1,\ldots,\beta_k)$, which is the same optimal slope matrix as under simple randomization.
 
 $$
-B=B^*,
+B^*=(\beta_1,\ldots,\beta_k), \quad \beta_t
+=
+\Sigma_X^{-1}\operatorname{cov}(X_i,Y_i^{(t)}).
+$$
+
+**Special Results**: 
+
+- For ANHECOVA including all joint levels of $Z$, $B=B^*$ and $R(B^*)=0$. So the second term in the variance formula disappears. $V(B^*)=V_{SR}(B^*)$.
+
+> ANHECOVA has the same asymptotic variance under covariate-adaptive randomization as under simple randomization.
+
+- For estimators such as ANOVA or usual ANCOVA, $R(B)\neq 0$ in general. So their asymptotic variance can depend on the particular randomization scheme.
+
+-------
+
+## 3. Asymptotic Theory Under Covariate-Adaptive  Randomization
+
+- The price for not using the heterogeneous model or not including all levels of $Z$ is:
+
+  1. Extra conditions are needed for the variance formula, such as C3
+  2. The estimator may be less efficient
+  3. The asymptotic variance depends on the randomization scheme
+
+<div style="height: 1em;"></div>
+
+- Efficiency comes from two sources.
+
+  1. Analysis can improve efficiency by using covariates adjustment to reduce residual variance
+
+  2. Covariate-adaptive randomization can improve efficiency by balancing treatment groups across prognostic factors:
+
+
+*The asymptotic variance $V(B)$ reflects these two roles.*
+
+> So covariate-adaptive randomization is not only for credibility or balance. It can also improve statistical efficiency.
+
+
+
+---
+
+## 
+::: {.big-title}
+4. Robust Standard Error
+:::
+
+## 4. Robust Standard Error
+
+> How should we estimate the standard error of the ANHECOVA estimator?
+
+1. Model-assisted inference should remain valid even whenthe working outcome model is wrong and the errors are heteroscedastic.
+
+  So the paper does **not** recommend conventional homoskedastic OLS standard errors.
+
+2. The ANHECOVA model uses centered covariates:
+
+$$
+X_i-\bar X.
+$$
+
+The sample mean $\bar X$ is random so this centering introduces extra variation into the estimator.
+
+So the paper does **not** recommend the  Huber--White sandwich standard error formulas.
+
+---
+
+## 4. Robust Standard Error
+
+For ANHECOVA, the estimator is
+
+$$
+\hat{\theta}_{ANHC,t}
+=
+\bar{Y}_{t}-\hat{\beta}_t^T(\bar{X}_t-\bar{X}).
+$$
+
+- Let $\hat{\Sigma}_X$ be the sample covariance matrix of $X_i$ using all patients.
+
+- Let $S_t^2(\hat{\beta}_t)$ be the sample variance of $Y_i-\hat{\beta}_t^T X_i$ among patients assigned to treatment arm $t$.
+
+>Then the variance is estimatedby
+$$
+\hat V
+=
+\operatorname{diag}
+\left\{
+\pi_t^{-1}S_t^2(\hat{\beta}_t)
+\right\}
++
+\hat B^T\hat{\Sigma}_X\hat B,
 $$
 
 where
 
 $$
-B^*=(\beta_1,\ldots,\beta_k),
+\hat B=(\hat{\beta}_1,\ldots,\hat{\beta}_k).
 $$
 
-and
+**This estimator is robust to model misspecification and heteroscedasticity. It is also valid regardless of which randomization scheme is used**
+
+---
+
+## 4. Robust Standard Error
 
 $$
-\beta_t
+\hat V
 =
-\Sigma_X^{-1}\operatorname{cov}(X_i,Y_i^{(t)}).
-$$
-
-More formally,
-
-$$
-V(B)-V(B^*)
-$$
-
-is positive semidefinite for every possible slope matrix $B$.
-
-Therefore, ANHECOVA is asymptotically optimal within this class of linearly adjusted estimators under covariate-adaptive randomization.  [oai_citation:5‡Ye et al. - 2023 - Toward Better Practice of Covariate Adjustment in .pdf](sediment://file_000000006d50722fa4994058c2bf1579)
-
----
-
-## Special consequence for ANHECOVA
-
-For ANHECOVA,
-
-$$
-\hat b_t=\hat\beta_t
-$$
-
-and
-
-$$
-\hat\beta_t\to \beta_t.
-$$
-
-So asymptotically,
-
-$$
-B=B^*.
-$$
-
-Theorem 3 then gives
-
-$$
-V(B^*)=V_{SR}(B^*),
-$$
-
-because
-
-$$
-R(B^*)=0.
-$$
-
-This means ANHECOVA has the same asymptotic variance under covariate-adaptive randomization as under simple randomization.
-
-That is the universality property.  [oai_citation:6‡Ye et al. - 2023 - Toward Better Practice of Covariate Adjustment in .pdf](sediment://file_000000006d50722fa4994058c2bf1579)
-
----
-
-## How to interpret Theorem 3
-
-Theorem 3 says that under covariate-adaptive randomization, the asymptotic variance depends on two things.
-
-First, it depends on the adjustment slopes:
-
-$$
-B=(b_1,\ldots,b_k).
-$$
-
-Second, it depends on the randomization design through
-
-$$
-\Omega(Z_i).
-$$
-
-For estimators such as ANOVA or usual ANCOVA,
-
-$$
-R(B)\neq 0
-$$
-
-in general.
-
-So their asymptotic variance can depend on the particular randomization scheme.
-
-But for ANHECOVA with all joint levels of $Z$ included,
-
-$$
-R(B^*)=0.
-$$
-
-So the randomization-scheme-specific term disappears.
-
-**Takeaway:** Theorem 3 explains why ANHECOVA is both optimal and universal, while ANOVA and ANCOVA may require design-specific inference. 
-
-
-## Important discussion point 1: ANHECOVA is universal, others are not
-
-After Theorem 3, the authors emphasize that ANHECOVA has a special property.
-
-When ANHECOVA includes all joint levels of $Z$,
-
-$$
-R(B^*)=0.
-$$
-
-Therefore,
-
-$$
-V(B^*)=V_{SR}(B^*).
-$$
-
-So its asymptotic variance does not depend on the randomization scheme.
-
-But for ANOVA, ANCOVA, or ANHECOVA that does not include all levels of $Z$,
-
-$$
-R(B)\neq 0
-$$
-
-in general.
-
-Then $V(B)$ depends on the particular randomization scheme.
-
-**Takeaway:** ANHECOVA with all randomization covariates gives universal inference; other methods may need design-specific variance formulas.  [oai_citation:6‡Ye et al. - 2023 - Toward Better Practice of Covariate Adjustment in .pdf](sediment://file_000000006d50722fa4994058c2bf1579)
-
----
-
-## Important discussion point 2: ignoring \(Z\) has a price
-
-The authors say there is a price for not using the heterogeneous model or not including all levels of $Z$.
-
-That price is:
-
-1. extra conditions are needed, such as C3;
-2. the estimator may be less efficient;
-3. the asymptotic variance depends on the randomization scheme;
-4. variance estimation becomes more complicated.
-
-This is especially important for Pocock--Simon minimization.
-
-Theorem 2 applies to minimization through C2.
-
-But Theorem 3 does not directly apply because minimization does not satisfy C3.
-
-So ANHECOVA is attractive because it avoids this extra difficulty.  [oai_citation:7‡Ye et al. - 2023 - Toward Better Practice of Covariate Adjustment in .pdf](sediment://file_000000006d50722fa4994058c2bf1579)
-
----
-
-## Important discussion point 3: design and analysis both affect efficiency
-
-The paper also explains that efficiency comes from two sources.
-
-First, analysis can improve efficiency by using covariates:
-
-$$
-\text{covariate adjustment}.
-$$
-
-Second, design can improve efficiency by balancing treatment groups across prognostic factors:
-
-$$
-\text{covariate-adaptive randomization}.
-$$
-
-The asymptotic variance decomposes these two roles.
-
-So covariate-adaptive randomization is not only for credibility or balance.
-
-It can also improve statistical efficiency.
-
-But the cleanest and most universal procedure is to combine:
-
-$$
-\text{covariate-adaptive randomization}
+\operatorname{diag}
+\left\{
+\pi_t^{-1}S_t^2(\hat\beta_t)
+\right\}
 +
-\text{ANHECOVA including all } Z.
+\hat B^T\hat\Sigma_X\hat B.
 $$
 
- [oai_citation:8‡Ye et al. - 2023 - Toward Better Practice of Covariate Adjustment in .pdf](sediment://file_000000006d50722fa4994058c2bf1579)
+- The first term is the residual variation within each treatment arm measureing how much unexplained outcome variation remains after treatment-specific adjustment:
 
+$$
+\operatorname{diag}
+\left\{
+\pi_t^{-1}var\{Y_i-\hat\beta_t^T X_i: A_i=a_t\}
+\right\}.
+$$
+
+
+- The second term measures the extra variation from centering the covariates towards the overall mean $\bar X$:
+
+$$
+\hat B^T\hat\Sigma_X\hat B.
+$$

@@ -1906,7 +1906,7 @@ E(Y_i\mid A_i,X_i)
 <p>If <span class="math inline">\(\hat b_t\to b_t\)</span> in probability, then <span class="math display">\[
 \sqrt n\{\hat\theta(\hat b_1,\ldots,\hat b_k)-\theta\}
 \Rightarrow
-N\{0,V_{SR}(B)\}. B=(b_1,\ldots,b_k).
+N\{0,V_{SR}(B)\}.
 \]</span></p>
 <p>The asymptotic variance is</p>
 <p><span class="math display">\[
@@ -1932,7 +1932,7 @@ B^*=(\beta_1,\ldots,\beta_k),
 \]</span></p>
 </blockquote>
 <ul>
-<li>Here <span class="math inline">\(B\)</span> is the slope matrix used by the estimator, while <span class="math inline">\(B^*\)</span> is the optimal population slope matrix.</li>
+<li>Here <span class="math inline">\(B=(b_1,\ldots,b_k)\)</span> is the slope matrix used by the estimator, while <span class="math inline">\(B^*\)</span> is the optimal population slope matrix.</li>
 </ul>
 </section>
 <section id="asymptotic-theory-under-simple-randomization-theorem-1" class="slide level2">
@@ -1977,16 +1977,14 @@ V_{SR}(B)\ \text{is minimized when}\ B=B^*=(\beta_1,\ldots,\beta_k).
 </section>
 <section id="covariate-adaptive-randomization" class="slide level2">
 <h2>3. Covariate-adaptive randomization</h2>
-<p>Let <span class="math inline">\(Z_i\)</span> be the discrete covariates used in randomization.</p>
 <blockquote>
-<p>Condition <strong>C2</strong>: given the randomization covariates <span class="math inline">\(Z_i\)</span>, treatment assignment is conditionally independent of potential outcomes and analysis covariates: <span class="math display">\[
+<p><strong>Condition C2</strong>: given the discrete randomization covariates <span class="math inline">\(Z_i\)</span>, treatment assignment <span class="math inline">\(A_i\)</span> is conditionally independent of potential outcomes <span class="math inline">\(Y_i\)</span> and analysis covariates <span class="math inline">\(X_i\)</span>: <span class="math display">\[
 A_i \perp \{Y_i^{(1)},\ldots,Y_i^{(k)},X_i\}\mid Z_i.
 \]</span></p>
 <p>And within each level <span class="math inline">\(z\)</span> of <span class="math inline">\(Z\)</span>, the treatment proportions converge to the target proportions: <span class="math display">\[
 \frac{n_t(z)}{n(z)}\to \pi_t.
 \]</span></p>
 </blockquote>
-<p>Here:</p>
 <ul>
 <li><span class="math inline">\(n(z)\)</span> is the number of patients with <span class="math inline">\(Z_i=z\)</span>,</li>
 <li><span class="math inline">\(n_t(z)\)</span> is the number of those patients assigned to treatment <span class="math inline">\(t\)</span>,</li>
@@ -2047,7 +2045,7 @@ N(0,D),
 <ul>
 <li>C3 describes the asymptotic distribution of within-stratum treatment imbalance.</li>
 </ul>
-<p>It is satisfied by simple randomization, stratified permuted block randomization, and stratified biased coin randomization. But <em>Not</em> Pocock–Simon minimization.</p>
+<p>It is satisfied by simple randomization, stratified permuted block randomization, and stratified biased coin randomization. But <em>not</em> Pocock–Simon minimization.</p>
 </section>
 <section id="asymptotic-theory-under-covariate-adaptive-randomization-c3" class="slide level2">
 <h2>3. Asymptotic Theory Under Covariate-Adaptive Randomization: C3</h2>
@@ -2079,7 +2077,7 @@ N(0,D),
 \]</span></p>
 <blockquote>
 <p><strong>Theorem 3 (i)</strong>: assumes C1, C2, and C3 and all joint levels of <span class="math inline">\(Z\)</span> are included in <span class="math inline">\(X\)</span>.</p>
-<p>Suppose <span class="math inline">\(\hat b_t\to b_t\)</span> in probability for each treatment arm <span class="math inline">\(t=1,\ldots,k\)</span>. B=(b_1,,b_k). Then</p>
+<p>Suppose <span class="math inline">\(\hat b_t\to b_t\)</span> in probability for each treatment arm <span class="math inline">\(t=1,\ldots,k\)</span>. Then</p>
 <p><span class="math display">\[
 \sqrt n
 \left\{
@@ -2103,11 +2101,7 @@ R(B)\{\Omega_{SR}-\Omega(Z_i)\}R(B)
 <p><span class="math display">\[
 \Omega_{SR}
 =
-\operatorname{diag}(\pi_t)-\pi\pi^T,
-\]</span></p>
-<p>where</p>
-<p><span class="math display">\[
-\pi=(\pi_1,\ldots,\pi_k)^T.
+\operatorname{diag}(\pi_t)-\pi\pi^T,\quad \pi=(\pi_1,\ldots,\pi_k)^T, \quad  B=(b_1,\ldots,b_k).
 \]</span></p>
 <ul>
 <li>So <span class="math inline">\(V(B)\)</span> equals the simple-randomization variance minus a term that captures the efficiency gain from covariate-adaptive randomization.</li>
@@ -2141,139 +2135,136 @@ B=B^*=(\beta_1,\ldots,\beta_k)
 \]</span></p>
 <p>and <span class="math inline">\(X\)</span> contains all joint levels of <span class="math inline">\(Z\)</span>.</p>
 </section>
-<section id="theorem-3-part-ii-optimality" class="slide level2">
-<h2>Theorem 3, part (ii): optimality</h2>
-<p>Theorem 3 also proves an optimality result.</p>
-<p>The asymptotic variance matrix</p>
+<section id="asymptotic-theory-under-covariate-adaptive-randomization-optimality" class="slide level2">
+<h2>3. Asymptotic Theory Under Covariate-Adaptive Randomization: Optimality</h2>
+<ul>
+<li><p><strong>Theorem 3</strong> proves that ANHECOVA is asymptotically optimal within this class of linearly adjusted estimators.</p>
+<p>The asymptotic variance matrix <span class="math inline">\(V(B)\)</span> is minimized at <span class="math inline">\(B=B^*=(\beta_1,\ldots,\beta_k)\)</span>, which is the same optimal slope matrix as under simple randomization.</p></li>
+</ul>
 <p><span class="math display">\[
-V(B)
-\]</span></p>
-<p>is minimized at</p>
-<p><span class="math display">\[
-B=B^*,
-\]</span></p>
-<p>where</p>
-<p><span class="math display">\[
-B^*=(\beta_1,\ldots,\beta_k),
-\]</span></p>
-<p>and</p>
-<p><span class="math display">\[
-\beta_t
+B^*=(\beta_1,\ldots,\beta_k), \quad \beta_t
 =
 \Sigma_X^{-1}\operatorname{cov}(X_i,Y_i^{(t)}).
 \]</span></p>
-<p>More formally,</p>
-<p><span class="math display">\[
-V(B)-V(B^*)
-\]</span></p>
-<p>is positive semidefinite for every possible slope matrix <span class="math inline">\(B\)</span>.</p>
-<p>Therefore, ANHECOVA is asymptotically optimal within this class of linearly adjusted estimators under covariate-adaptive randomization. <a href="sediment://file_000000006d50722fa4994058c2bf1579">oai_citation:5‡Ye et al.&nbsp;- 2023 - Toward Better Practice of Covariate Adjustment in .pdf</a></p>
+<p><strong>Special Results</strong>:</p>
+<ul>
+<li>For ANHECOVA including all joint levels of <span class="math inline">\(Z\)</span>, <span class="math inline">\(B=B^*\)</span> and <span class="math inline">\(R(B^*)=0\)</span>. So the second term in the variance formula disappears. <span class="math inline">\(V(B^*)=V_{SR}(B^*)\)</span>.</li>
+</ul>
+<blockquote>
+<p>ANHECOVA has the same asymptotic variance under covariate-adaptive randomization as under simple randomization.</p>
+</blockquote>
+<ul>
+<li>For estimators such as ANOVA or usual ANCOVA, <span class="math inline">\(R(B)\neq 0\)</span> in general. So their asymptotic variance can depend on the particular randomization scheme.</li>
+</ul>
 </section>
-<section id="special-consequence-for-anhecova" class="slide level2">
-<h2>Special consequence for ANHECOVA</h2>
-<p>For ANHECOVA,</p>
-<p><span class="math display">\[
-\hat b_t=\hat\beta_t
-\]</span></p>
-<p>and</p>
-<p><span class="math display">\[
-\hat\beta_t\to \beta_t.
-\]</span></p>
-<p>So asymptotically,</p>
-<p><span class="math display">\[
-B=B^*.
-\]</span></p>
-<p>Theorem 3 then gives</p>
-<p><span class="math display">\[
-V(B^*)=V_{SR}(B^*),
-\]</span></p>
-<p>because</p>
-<p><span class="math display">\[
-R(B^*)=0.
-\]</span></p>
-<p>This means ANHECOVA has the same asymptotic variance under covariate-adaptive randomization as under simple randomization.</p>
-<p>That is the universality property. <a href="sediment://file_000000006d50722fa4994058c2bf1579">oai_citation:6‡Ye et al.&nbsp;- 2023 - Toward Better Practice of Covariate Adjustment in .pdf</a></p>
-</section>
-<section id="how-to-interpret-theorem-3" class="slide level2">
-<h2>How to interpret Theorem 3</h2>
-<p>Theorem 3 says that under covariate-adaptive randomization, the asymptotic variance depends on two things.</p>
-<p>First, it depends on the adjustment slopes:</p>
-<p><span class="math display">\[
-B=(b_1,\ldots,b_k).
-\]</span></p>
-<p>Second, it depends on the randomization design through</p>
-<p><span class="math display">\[
-\Omega(Z_i).
-\]</span></p>
-<p>For estimators such as ANOVA or usual ANCOVA,</p>
-<p><span class="math display">\[
-R(B)\neq 0
-\]</span></p>
-<p>in general.</p>
-<p>So their asymptotic variance can depend on the particular randomization scheme.</p>
-<p>But for ANHECOVA with all joint levels of <span class="math inline">\(Z\)</span> included,</p>
-<p><span class="math display">\[
-R(B^*)=0.
-\]</span></p>
-<p>So the randomization-scheme-specific term disappears.</p>
-<p><strong>Takeaway:</strong> Theorem 3 explains why ANHECOVA is both optimal and universal, while ANOVA and ANCOVA may require design-specific inference.</p>
-</section>
-<section id="important-discussion-point-1-anhecova-is-universal-others-are-not" class="slide level2">
-<h2>Important discussion point 1: ANHECOVA is universal, others are not</h2>
-<p>After Theorem 3, the authors emphasize that ANHECOVA has a special property.</p>
-<p>When ANHECOVA includes all joint levels of <span class="math inline">\(Z\)</span>,</p>
-<p><span class="math display">\[
-R(B^*)=0.
-\]</span></p>
-<p>Therefore,</p>
-<p><span class="math display">\[
-V(B^*)=V_{SR}(B^*).
-\]</span></p>
-<p>So its asymptotic variance does not depend on the randomization scheme.</p>
-<p>But for ANOVA, ANCOVA, or ANHECOVA that does not include all levels of <span class="math inline">\(Z\)</span>,</p>
-<p><span class="math display">\[
-R(B)\neq 0
-\]</span></p>
-<p>in general.</p>
-<p>Then <span class="math inline">\(V(B)\)</span> depends on the particular randomization scheme.</p>
-<p><strong>Takeaway:</strong> ANHECOVA with all randomization covariates gives universal inference; other methods may need design-specific variance formulas. <a href="sediment://file_000000006d50722fa4994058c2bf1579">oai_citation:6‡Ye et al.&nbsp;- 2023 - Toward Better Practice of Covariate Adjustment in .pdf</a></p>
-</section>
-<section id="important-discussion-point-2-ignoring-z-has-a-price" class="slide level2">
-<h2>Important discussion point 2: ignoring (Z) has a price</h2>
-<p>The authors say there is a price for not using the heterogeneous model or not including all levels of <span class="math inline">\(Z\)</span>.</p>
-<p>That price is:</p>
+<section id="asymptotic-theory-under-covariate-adaptive-randomization-2" class="slide level2">
+<h2>3. Asymptotic Theory Under Covariate-Adaptive Randomization</h2>
+<ul>
+<li><p>The price for not using the heterogeneous model or not including all levels of <span class="math inline">\(Z\)</span> is:</p>
 <ol type="1">
-<li>extra conditions are needed, such as C3;</li>
-<li>the estimator may be less efficient;</li>
-<li>the asymptotic variance depends on the randomization scheme;</li>
-<li>variance estimation becomes more complicated.</li>
-</ol>
-<p>This is especially important for Pocock–Simon minimization.</p>
-<p>Theorem 2 applies to minimization through C2.</p>
-<p>But Theorem 3 does not directly apply because minimization does not satisfy C3.</p>
-<p>So ANHECOVA is attractive because it avoids this extra difficulty. <a href="sediment://file_000000006d50722fa4994058c2bf1579">oai_citation:7‡Ye et al.&nbsp;- 2023 - Toward Better Practice of Covariate Adjustment in .pdf</a></p>
+<li>Extra conditions are needed for the variance formula, such as C3</li>
+<li>The estimator may be less efficient</li>
+<li>The asymptotic variance depends on the randomization scheme</li>
+</ol></li>
+</ul>
+<div style="height: 1em;">
+
+</div>
+<ul>
+<li><p>Efficiency comes from two sources.</p>
+<ol type="1">
+<li><p>Analysis can improve efficiency by using covariates adjustment to reduce residual variance</p></li>
+<li><p>Covariate-adaptive randomization can improve efficiency by balancing treatment groups across prognostic factors:</p></li>
+</ol></li>
+</ul>
+<p><em>The asymptotic variance <span class="math inline">\(V(B)\)</span> reflects these two roles.</em></p>
+<blockquote>
+<p>So covariate-adaptive randomization is not only for credibility or balance. It can also improve statistical efficiency.</p>
+</blockquote>
 </section>
-<section id="important-discussion-point-3-design-and-analysis-both-affect-efficiency" class="slide level2">
-<h2>Important discussion point 3: design and analysis both affect efficiency</h2>
-<p>The paper also explains that efficiency comes from two sources.</p>
-<p>First, analysis can improve efficiency by using covariates:</p>
+<section id="section-20" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol start="4" type="1">
+<li>Robust Standard Error</li>
+</ol>
+</div>
+</section>
+<section id="robust-standard-error" class="slide level2">
+<h2>4. Robust Standard Error</h2>
+<blockquote>
+<p>How should we estimate the standard error of the ANHECOVA estimator?</p>
+</blockquote>
+<ol type="1">
+<li>Model-assisted inference should remain valid even whenthe working outcome model is wrong and the errors are heteroscedastic.</li>
+</ol>
+<p>So the paper does <strong>not</strong> recommend conventional homoskedastic OLS standard errors.</p>
+<ol start="2" type="1">
+<li>The ANHECOVA model uses centered covariates:</li>
+</ol>
 <p><span class="math display">\[
-\text{covariate adjustment}.
+X_i-\bar X.
 \]</span></p>
-<p>Second, design can improve efficiency by balancing treatment groups across prognostic factors:</p>
+<p>The sample mean <span class="math inline">\(\bar X\)</span> is random so this centering introduces extra variation into the estimator.</p>
+<p>So the paper does <strong>not</strong> recommend the Huber–White sandwich standard error formulas.</p>
+</section>
+<section id="robust-standard-error-1" class="slide level2">
+<h2>4. Robust Standard Error</h2>
+<p>For ANHECOVA, the estimator is</p>
 <p><span class="math display">\[
-\text{covariate-adaptive randomization}.
+\hat{\theta}_{ANHC,t}
+=
+\bar{Y}_{t}-\hat{\beta}_t^T(\bar{X}_t-\bar{X}).
 \]</span></p>
-<p>The asymptotic variance decomposes these two roles.</p>
-<p>So covariate-adaptive randomization is not only for credibility or balance.</p>
-<p>It can also improve statistical efficiency.</p>
-<p>But the cleanest and most universal procedure is to combine:</p>
-<p><span class="math display">\[
-\text{covariate-adaptive randomization}
+<ul>
+<li><p>Let <span class="math inline">\(\hat{\Sigma}_X\)</span> be the sample covariance matrix of <span class="math inline">\(X_i\)</span> using all patients.</p></li>
+<li><p>Let <span class="math inline">\(S_t^2(\hat{\beta}_t)\)</span> be the sample variance of <span class="math inline">\(Y_i-\hat{\beta}_t^T X_i\)</span> among patients assigned to treatment arm <span class="math inline">\(t\)</span>.</p></li>
+</ul>
+<blockquote>
+<p>Then the variance is estimatedby <span class="math display">\[
+\hat V
+=
+\operatorname{diag}
+\left\{
+\pi_t^{-1}S_t^2(\hat{\beta}_t)
+\right\}
 +
-\text{ANHECOVA including all } Z.
+\hat B^T\hat{\Sigma}_X\hat B,
 \]</span></p>
-<p><a href="sediment://file_000000006d50722fa4994058c2bf1579">oai_citation:8‡Ye et al.&nbsp;- 2023 - Toward Better Practice of Covariate Adjustment in .pdf</a></p>
+</blockquote>
+<p>where</p>
+<p><span class="math display">\[
+\hat B=(\hat{\beta}_1,\ldots,\hat{\beta}_k).
+\]</span></p>
+<p><strong>This estimator is robust to model misspecification and heteroscedasticity. It is also valid regardless of which randomization scheme is used</strong></p>
+</section>
+<section id="robust-standard-error-2" class="slide level2">
+<h2>4. Robust Standard Error</h2>
+<p><span class="math display">\[
+\hat V
+=
+\operatorname{diag}
+\left\{
+\pi_t^{-1}S_t^2(\hat\beta_t)
+\right\}
++
+\hat B^T\hat\Sigma_X\hat B.
+\]</span></p>
+<ul>
+<li>The first term is the residual variation within each treatment arm measureing how much unexplained outcome variation remains after treatment-specific adjustment:</li>
+</ul>
+<p><span class="math display">\[
+\operatorname{diag}
+\left\{
+\pi_t^{-1}var\{Y_i-\hat\beta_t^T X_i: A_i=a_t\}
+\right\}.
+\]</span></p>
+<ul>
+<li>The second term measures the extra variation from centering the covariates towards the overall mean <span class="math inline">\(\bar X\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\hat B^T\hat\Sigma_X\hat B.
+\]</span></p>
 
 
 </section>
