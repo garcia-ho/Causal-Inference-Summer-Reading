@@ -698,7 +698,7 @@ Here: $\beta_1,\beta_2,\beta_3$ are interpreted as adjusted treatment means for 
 Running OLS gives:
 
 $$
-\hat{\beta}_{MR}
+\hat{\beta}_{MLR}
 =
 (\hat{\beta}_1,\hat{\beta}_2,\hat{\beta}_3)'
 $$
@@ -2149,12 +2149,9 @@ $$
 \frac{n_t(z)}{n(z)}\to \pi_t.
 $$
 
+  $n(z)$ is the number of patients with $Z_i=z$. $n_t(z)$ is the number of those patients assigned to treatment $t$.$\pi_t$ is the target assignment proportion.
 
-- $n(z)$ is the number of patients with $Z_i=z$,
-- $n_t(z)$ is the number of those patients assigned to treatment $t$,
-- $\pi_t$ is the target assignment proportion.
-
-Many common schemes satisfy C2, including simple randomization, stratified permuted block randomization, stratified biased coin, and Pocock--Simon minimization. 
+- Many common schemes satisfy C2, including simple randomization, stratified permuted block randomization, stratified biased coin, and Pocock--Simon minimization. 
 
 - C2 assume a correct propensity score model for treatment assignment, but it does not assume a correct outcome model.
 

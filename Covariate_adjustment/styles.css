@@ -4,13 +4,13 @@
 
   top: 0 !important;
 
-  padding-top: 30px !important;
+  padding-top: 45px !important;
 
-  padding-bottom: 30px !important;
+  padding-bottom: 45px !important;
 
-  padding-left: 30px !important;
+  padding-left: 50px !important;
 
-  padding-right: 30px !important;
+  padding-right: 50px !important;
 
   box-sizing: border-box;
 
@@ -22,14 +22,14 @@
   margin-top: 0 !important;
   margin-bottom: 0.55em !important;
   padding-top: 0 !important;
-  font-size: 1.2em;
+  font-size: 1.3em;
 }
 
 /* Body text */
 
 .reveal {
 
-  font-size: 26px;
+  font-size: 22px;
 
 }
 

@@ -759,7 +759,7 @@ E(Y_i\mid U,V,W,z)
 <p>Here: <span class="math inline">\(\beta_1,\beta_2,\beta_3\)</span> are interpreted as adjusted treatment means for <span class="math inline">\(A\,B\,C\)</span>.</p>
 <p>Running OLS gives:</p>
 <p><span class="math display">\[
-\hat{\beta}_{MR}
+\hat{\beta}_{MLR}
 =
 (\hat{\beta}_1,\hat{\beta}_2,\hat{\beta}_3)'
 \]</span></p>
@@ -1985,14 +1985,10 @@ A_i \perp \{Y_i^{(1)},\ldots,Y_i^{(k)},X_i\}\mid Z_i.
 \frac{n_t(z)}{n(z)}\to \pi_t.
 \]</span></p>
 </blockquote>
+<p><span class="math inline">\(n(z)\)</span> is the number of patients with <span class="math inline">\(Z_i=z\)</span>. <span class="math inline">\(n_t(z)\)</span> is the number of those patients assigned to treatment <span class="math inline">\(t\)</span>.<span class="math inline">\(\pi_t\)</span> is the target assignment proportion.</p>
 <ul>
-<li><span class="math inline">\(n(z)\)</span> is the number of patients with <span class="math inline">\(Z_i=z\)</span>,</li>
-<li><span class="math inline">\(n_t(z)\)</span> is the number of those patients assigned to treatment <span class="math inline">\(t\)</span>,</li>
-<li><span class="math inline">\(\pi_t\)</span> is the target assignment proportion.</li>
-</ul>
-<p>Many common schemes satisfy C2, including simple randomization, stratified permuted block randomization, stratified biased coin, and Pocock–Simon minimization.</p>
-<ul>
-<li>C2 assume a correct propensity score model for treatment assignment, but it does not assume a correct outcome model.</li>
+<li><p>Many common schemes satisfy C2, including simple randomization, stratified permuted block randomization, stratified biased coin, and Pocock–Simon minimization.</p></li>
+<li><p>C2 assume a correct propensity score model for treatment assignment, but it does not assume a correct outcome model.</p></li>
 </ul>
 </section>
 <section id="asymptotic-theory-under-covariate-adaptive-randomization" class="slide level2">
