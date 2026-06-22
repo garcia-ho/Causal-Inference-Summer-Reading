@@ -1363,6 +1363,34 @@ $$
 :::
 
 
+## 2. Asymptotic Precision: Overview
+
+
+- The sampling analogy tells us **why** regression adjustment has the form
+
+$$
+\bar a_A + (\bar z-\bar z_A)q_a \quad \bar b_B + (\bar z-\bar z_B)q_b.
+$$
+  It treats the treated group as a sample for estimating $\bar a$, and the control group as a sample for estimating $\bar b$.
+
+<br>
+
+
+- The main idea of this section is:
+
+$$
+\text{good adjustment removes the part of } a_i \text{ and } b_i
+\text{ predictable from } z_i.
+$$
+
+So the variance of the adjusted estimator depends on the **remaining residualized outcomes**:
+
+$$
+a_i^*
+\quad \text{and} \quad
+b_i^*.
+$$
+
 ## 2. Asymptotic Precision: Unadjusted Estimator
 
 
@@ -1570,7 +1598,7 @@ This connects directly to ANHECOVA idea (Ye, 2023): allow each treatment arm to 
 
 ## 3. Variance Estimation: Huber-White sandwich covariance estimator
 
--  OLS software usually reports conventional standard errors. Those standard errors rely on a correctly specified regression model.
+-  OLS software usually reports conventional standard errors. *Those standard errors rely on a correctly specified regression model.*
 
 > The Huber-White sandwich covariance estimator has the form:
 $$
@@ -1679,6 +1707,35 @@ Freedman often associated difference-in-means ($\bar{Y}_A - \bar{Y}_B$) with rob
 ::: {.big-title}
 4. Bias of OLS Adjustment
 :::
+
+## 4. Bias of OLS Adjustment: 
+
+So far, Lin has addressed two parts of Freedman’s critique.
+
+1. On **precision**: interacted adjustment does not hurt asymptotic precision.
+
+2. On **standard errors**: regression adjustment can be paired with robust variance estimation.
+
+
+
+- But Freedman raises one more concern:
+
+$$
+\text{OLS adjustment can be biased in finite samples.}
+$$
+
+This bias is *NOT* caused by confounding. It comes from estimating the adjustment slopes using the same randomized data.
+
+<br>
+
+>So the next question is:
+$$
+\text{Even if adjustment improves precision, does finite-sample bias make it dangerous?}
+$$
+>
+> Lin’s answer: the bias exists, but it is smaller order than the standard error.
+
+
 
 
 ## 4. Bias of OLS Adjustment: 
@@ -1922,7 +1979,7 @@ Without centering, $\vartheta_t$ would represent the mean response at $X=0$.
 
 ## 1. Setup: Three Criteria Proposed by the Paper
 
-The authors propose three considerations for better practice.
+The authors propose three considerations for better covariates adjustment practice.
 
 1. *Guaranteed efficiency gain*
 
@@ -2015,7 +2072,7 @@ Even if the point estimator is valid, we still need a correct standard error.
 
 ## 2. Asymptotic Theory Under Simple Randomization
 
-The paper states condition C1.
+**For Simple Randomization**, the paper states condition C1.
 
 > **C1**: The patient-level variables
 >
@@ -2139,6 +2196,9 @@ $$
 
 ## 3. Covariate-adaptive randomization
 
+
+**For Covariate-adaptive Randomization**, the paper states condition C2.
+
 > **Condition C2**:  given the discrete randomization covariates $Z_i$, treatment assignment $A_i$ is conditionally independent of potential outcomes $Y_i$ and analysis covariates $X_i$:
 $$
 A_i \perp \{Y_i^{(1)},\ldots,Y_i^{(k)},X_i\}\mid Z_i.
@@ -2189,7 +2249,7 @@ The design information is absorbed by including $Z$ in the heterogeneous adjustm
 
 ## 3. Asymptotic Theory Under Covariate-Adaptive  Randomization
 
-C3 is an additional condition on the behavior of treatment imbalance within each level of the randomization covariate $Z$.
+- **C3** is an additional condition on the behavior of treatment imbalance within each level of the randomization covariate $Z$.
 
 > **Condition C3**: For each stratum $z\in Z$, define $n(z)=\#\{i:Z_i=z\}$ and $n_t(z)=\#\{i:Z_i=z,\ A_i=a_t\}$.
 >

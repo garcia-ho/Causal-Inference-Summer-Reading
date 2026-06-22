@@ -1348,6 +1348,29 @@ Y_i \sim T_i + z_i + T_i(z_i-\bar z)
 </ol>
 </div>
 </section>
+<section id="asymptotic-precision-overview" class="slide level2">
+<h2>2. Asymptotic Precision: Overview</h2>
+<ul>
+<li>The sampling analogy tells us <strong>why</strong> regression adjustment has the form</li>
+</ul>
+<p><span class="math display">\[
+\bar a_A + (\bar z-\bar z_A)q_a \quad \bar b_B + (\bar z-\bar z_B)q_b.
+\]</span> It treats the treated group as a sample for estimating <span class="math inline">\(\bar a\)</span>, and the control group as a sample for estimating <span class="math inline">\(\bar b\)</span>.</p>
+<p><br></p>
+<ul>
+<li>The main idea of this section is:</li>
+</ul>
+<p><span class="math display">\[
+\text{good adjustment removes the part of } a_i \text{ and } b_i
+\text{ predictable from } z_i.
+\]</span></p>
+<p>So the variance of the adjusted estimator depends on the <strong>remaining residualized outcomes</strong>:</p>
+<p><span class="math display">\[
+a_i^*
+\quad \text{and} \quad
+b_i^*.
+\]</span></p>
+</section>
 <section id="asymptotic-precision-unadjusted-estimator" class="slide level2">
 <h2>2. Asymptotic Precision: Unadjusted Estimator</h2>
 <ol type="1">
@@ -1517,7 +1540,7 @@ D_i=(z_i-\bar z)(Q_a-Q_b).
 <section id="variance-estimation-huber-white-sandwich-covariance-estimator" class="slide level2">
 <h2>3. Variance Estimation: Huber-White sandwich covariance estimator</h2>
 <ul>
-<li>OLS software usually reports conventional standard errors. Those standard errors rely on a correctly specified regression model.</li>
+<li>OLS software usually reports conventional standard errors. <em>Those standard errors rely on a correctly specified regression model.</em></li>
 </ul>
 <blockquote>
 <p>The Huber-White sandwich covariance estimator has the form: <span class="math display">\[
@@ -1606,6 +1629,28 @@ b_i^*(b_i-\bar b)-(z_i-\bar z)Q_b,
 </div>
 </section>
 <section id="bias-of-ols-adjustment" class="slide level2">
+<h2>4. Bias of OLS Adjustment:</h2>
+<p>So far, Lin has addressed two parts of Freedman’s critique.</p>
+<ol type="1">
+<li><p>On <strong>precision</strong>: interacted adjustment does not hurt asymptotic precision.</p></li>
+<li><p>On <strong>standard errors</strong>: regression adjustment can be paired with robust variance estimation.</p></li>
+</ol>
+<ul>
+<li>But Freedman raises one more concern:</li>
+</ul>
+<p><span class="math display">\[
+\text{OLS adjustment can be biased in finite samples.}
+\]</span></p>
+<p>This bias is <em>NOT</em> caused by confounding. It comes from estimating the adjustment slopes using the same randomized data.</p>
+<p><br></p>
+<blockquote>
+<p>So the next question is: <span class="math display">\[
+\text{Even if adjustment improves precision, does finite-sample bias make it dangerous?}
+\]</span></p>
+<p>Lin’s answer: the bias exists, but it is smaller order than the standard error.</p>
+</blockquote>
+</section>
+<section id="bias-of-ols-adjustment-1" class="slide level2">
 <h2>4. Bias of OLS Adjustment:</h2>
 <p>The regression-adjusted estimator is biased in finite samples.</p>
 <p><span class="math display">\[
