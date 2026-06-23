@@ -2451,10 +2451,350 @@ M \leq a,\quad  \text{where $a&gt;0$ is a prespecified threshold.}
 <ul>
 <li><p>So ReM removes treatment assignments with poor covariate balance.</p></li>
 <li><p>If <span class="math inline">\(a=\infty\)</span>, ReM is CRE</p></li>
-<li><p>If <span class="math inline">\(a=0\)</span>, only perfectly balanced assignments are accepted.</p></li>
 </ul>
 <blockquote>
 <p>The goal is to improve balance while still preserving enough randomization for valid design-based inference.</p>
+</blockquote>
+</section>
+<section id="rem-statistical-inference-frt" class="slide level2">
+<h2>3. ReM Statistical Inference: FRT</h2>
+<blockquote>
+<p>How should we do inference after accepting only assignments with <span class="math inline">\(M \le a\)</span>?</p>
+</blockquote>
+<ul>
+<li>We start with the <em>Fisher Randomization Test (FRT)</em>.</li>
+</ul>
+<p>Under CRE, the FRT procedure is:</p>
+<ol type="1">
+<li>Choose a test statistic, such as</li>
+</ol>
+<p><span class="math display">\[
+\hat\tau = \bar Y_T-\bar Y_C.
+\]</span></p>
+<ol start="2" type="1">
+<li><p>Randomly generate many treatment assignments from the CRE.</p></li>
+<li><p>For each assignment, recompute the test statistic.</p></li>
+<li><p>Compare the observed statistic with this randomization distribution.</p></li>
+</ol>
+<ul>
+<li><strong>The p-value:</strong> if the sharp null were true, how extreme is the observed outcome difference under the randomization design?</li>
+</ul>
+</section>
+<section id="rem-statistical-inference-frt-1" class="slide level2">
+<h2>3. ReM Statistical Inference: FRT</h2>
+<p>Under ReM, not every CRE assignment is possible. The design accepts only assignments satisfying</p>
+<p><span class="math display">\[
+M \le a.
+\]</span></p>
+<ul>
+<li>Therefore, the FRT must <em>simulate assignments from the same restricted randomization distribution</em>:</li>
+</ul>
+<p><span class="math display">\[
+Z \sim \text{CRE}, \qquad \text{keep only if } M(Z,X)\le a.
+\]</span></p>
+<p>Then recompute the test statistic <span class="math inline">\(\hat{\tau}\)</span> using only accepted assignments.</p>
+<ul>
+<li><span class="math inline">\(\hat\tau - \tau\)</span> becomes more concentrated around zero because bad covariate-imbalance assignments are excluded.</li>
+</ul>
+<blockquote>
+<p>So what is the asymptotic distribution of <span class="math inline">\(\hat\tau - \tau\)</span> under ReM?</p>
+</blockquote>
+</section>
+<section id="rem-statistical-inference-asymptotic-distribution-of-hattau---tau" class="slide level2">
+<h2>3. ReM Statistical Inference: Asymptotic Distribution of <span class="math inline">\(\hat\tau - \tau\)</span></h2>
+<ul>
+<li>The asymptotic distribution of <span class="math inline">\(\hat\tau - \tau\)</span> under ReM is a <em>truncated Gaussian distribution</em> in <strong>Theorem 6.1</strong></li>
+</ul>
+<p><strong>Theorem 6.1</strong> requires regularity Condition 6.1:</p>
+<ol type="1">
+<li>Treatment and control proportions stay positive:</li>
+</ol>
+<p><span class="math display">\[
+\frac{n_1}{n}\to p_1,\qquad \frac{n_0}{n}\to p_0.
+\]</span></p>
+<ol start="2" type="1">
+<li><p>The finite-population covariance of covariates, potential outcomes, and individual treatment effects has a finite limit.</p></li>
+<li><p>No single unit dominates the experiment: there are no asymptotically extreme outcomes or covariates.</p></li>
+</ol>
+<blockquote>
+<p>Intuition: the experiment is large and well-behaved enough for a finite-population central limit theorem to apply.</p>
+</blockquote>
+</section>
+<section id="rem-statistical-inference-asymptotic-distribution-of-hattau---tau-1" class="slide level2">
+<h2>3. ReM Statistical Inference: Asymptotic Distribution of <span class="math inline">\(\hat\tau - \tau\)</span></h2>
+<blockquote>
+<p><strong>Theorem 6.1</strong>: Under ReM with acceptance rule <span class="math inline">\(M\le a\)</span> and Condition 6.1: <span class="math display">\[
+\hat\tau-\tau
+\ \dot\sim\
+\sqrt{\operatorname{var}(\hat\tau)}
+\left(
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\varepsilon
+\right),
+\]</span></p>
+<p><span class="math inline">\(\text{where}\ R^2=\operatorname{corr}^2(\hat\tau,\hat\tau_X)\ \text{and}\ \varepsilon\sim N(0,1).\)</span></p>
+</blockquote>
+<ul>
+<li><span class="math inline">\(\tau=\frac{1}{n}\sum_{i=1}^n\{Y_i(1)-Y_i(0)\}\)</span> is the ATE.</li>
+</ul>
+<div style="height: 0.5em;">
+
+</div>
+<ul>
+<li><span class="math inline">\(\hat\tau=\bar Y_T-\bar Y_C\)</span> is the difference-in-means estimator for the <em>outcome</em>.</li>
+</ul>
+<div style="height: 0.5em;">
+
+</div>
+<ul>
+<li><span class="math inline">\(\hat\tau_X=\bar X_T-\bar X_C\)</span> is the treatment-control <em>covariate imbalance</em> vector.</li>
+</ul>
+<div style="height: 0.5em;">
+
+</div>
+<ul>
+<li><strong>ReM improves precision by reducing the variability of the covariate-related term <span class="math inline">\(L_{K,a}\)</span></strong></li>
+</ul>
+</section>
+<section id="rem-statistical-inference-asymptotic-distribution-of-hattau---tau-2" class="slide level2">
+<h2>3. ReM Statistical Inference: Asymptotic Distribution of <span class="math inline">\(\hat\tau - \tau\)</span></h2>
+<blockquote>
+<p><strong>Theorem 6.1</strong>: Under ReM with acceptance rule <span class="math inline">\(M\le a\)</span> and Condition 6.1: <span class="math display">\[
+\hat\tau-\tau
+\ \dot\sim\
+\sqrt{\operatorname{var}(\hat\tau)}
+\left(
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\varepsilon
+\right),
+\]</span></p>
+<p><span class="math inline">\(\text{where}\ R^2=\operatorname{corr}^2(\hat\tau,\hat\tau_X)\ \text{and}\ \varepsilon\sim N(0,1).\)</span></p>
+</blockquote>
+<ul>
+<li><span class="math inline">\(\operatorname{var}(\hat\tau)\)</span> is Neyman’s randomization variance of the difference-in-means estimator under CRE. <em>It works as a scaling factor for the truncated Gaussian distribution.</em></li>
+</ul>
+<p><span class="math display">\[
+\operatorname{var}(\hat\tau)
+=
+\frac{S^2(1)}{n_1}
++
+\frac{S^2(0)}{n_0}
+-
+\frac{S^2(\tau)}{n},
+\]</span></p>
+<p>where <span class="math display">\[
+S^2(1)
+=
+\frac{1}{n-1}\sum_{i=1}^n\{Y_i(1)-\bar Y(1)\}^2
+\]</span></p>
+<p>is the finite-population variance of the treated potential outcomes.</p>
+<p><span class="math inline">\(S^2(0)\)</span> and <span class="math inline">\(S^2(\tau)\)</span> are defined similarly.</p>
+</section>
+<section id="rem-statistical-inference-asymptotic-distribution-of-hattau---tau-3" class="slide level2">
+<h2>3. ReM Statistical Inference: Asymptotic Distribution of <span class="math inline">\(\hat\tau - \tau\)</span></h2>
+<blockquote>
+<p><strong>Theorem 6.1</strong>: Under ReM with acceptance rule <span class="math inline">\(M\le a\)</span> and Condition 6.1: <span class="math display">\[
+\hat\tau-\tau
+\ \dot\sim\
+\sqrt{\operatorname{var}(\hat\tau)}
+\left(
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\varepsilon
+\right),
+\]</span></p>
+</blockquote>
+<ul>
+<li>Define:</li>
+</ul>
+<p><span class="math display">\[
+L_{K,a}\sim D_1\mid D^TD\le a,
+\]</span> where the standardized covariate imbalance vector</p>
+<p><span class="math display">\[
+D=(D_1,\dots,D_K) = \operatorname{cov}(\hat\tau_X)^{-1/2}\hat\tau_X \sim N(0,I_K).
+\]</span></p>
+<ul>
+<li><p>The ReM rule becomes: <span class="math inline">\(M = D^TD\le a.\)</span></p>
+<p>So <span class="math inline">\(L_{K,a}\)</span> is one standardized covariate-imbalance direction within the Mahalanobis ball.</p></li>
+</ul>
+<blockquote>
+<p><span class="math inline">\(D_1\)</span> means the covariate-imbalance direction most relevant for the outcome estimator because it is the projection of <span class="math inline">\(\hat\tau\)</span> onto the covariate imbalance vector <span class="math inline">\(\hat\tau_X\)</span>.</p>
+</blockquote>
+</section>
+<section id="rem-statistical-inference-asymptotic-distribution-of-hattau---tau-4" class="slide level2">
+<h2>3. ReM Statistical Inference: Asymptotic Distribution of <span class="math inline">\(\hat\tau - \tau\)</span></h2>
+<blockquote>
+<p><strong>Theorem 6.1</strong>: Under ReM with acceptance rule <span class="math inline">\(M\le a\)</span> and Condition 6.1: <span class="math display">\[
+\hat\tau-\tau
+\ \dot\sim\
+\sqrt{\operatorname{var}(\hat\tau)}
+\left(
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\varepsilon
+\right),
+\]</span></p>
+</blockquote>
+<ul>
+<li>The standardized estimation error can be decomposed as:</li>
+</ul>
+<p><span class="math display">\[
+\frac{\hat\tau-\tau}{\sqrt{\operatorname{var}(\hat\tau)}}
+=
+\text{projection onto covariate imbalance}
++
+\text{orthogonal residual}.
+\]</span></p>
+
+<img data-src="images/Geo_ReM.png" class="quarto-figure quarto-figure-center r-stretch" style="width:200.0%"></section>
+<section id="rem-statistical-inference-asymptotic-distribution-of-hattau---tau-5" class="slide level2">
+<h2>3. ReM Statistical Inference: Asymptotic Distribution of <span class="math inline">\(\hat\tau - \tau\)</span></h2>
+<blockquote>
+<p><strong>Theorem 6.1</strong>: Under ReM with acceptance rule <span class="math inline">\(M\le a\)</span> and Condition 6.1: <span class="math display">\[
+\hat\tau-\tau
+\ \dot\sim\
+\sqrt{\operatorname{var}(\hat\tau)}
+\left(
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\varepsilon
+\right),
+\]</span></p>
+</blockquote>
+<ul>
+<li>The squared correlation:</li>
+</ul>
+<p><span class="math display">\[
+R^2=\operatorname{corr}^2(\hat\tau,\hat\tau_X)
+\]</span></p>
+<p>controls how useful ReM is.</p>
+<ol type="1">
+<li><p>If <span class="math inline">\(R^2\)</span> is large, much of the variation in <span class="math inline">\(\hat\tau\)</span> comes from covariate imbalance. Then ReM can improve precision substantially.</p></li>
+<li><p>If <span class="math inline">\(R^2\)</span> is small, most variation in <span class="math inline">\(\hat\tau\)</span> is residual noise. Then ReM helps only a little.</p></li>
+</ol>
+</section>
+<section id="section-24" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol start="4" type="1">
+<li>From Rerandomization to Covariate Adjustment</li>
+</ol>
+</div>
+</section>
+<section id="from-rerandomization-to-covariate-adjustment" class="slide level2">
+<h2>4. From Rerandomization to Covariate Adjustment</h2>
+<ul>
+<li>Covariates can be used in two different stages of an experiment:</li>
+</ul>
+<ol type="1">
+<li><p>Rerandomization in the design stage: use <span class="math inline">\(X\)</span> before observing outcomes.`</p></li>
+<li><p>Regression adjustment in the analysis stage: use <span class="math inline">\(X\)</span> after observing outcomes.</p></li>
+</ol>
+<ul>
+<li>Both try to address the same issue that <em>the covariate imbalance</em>:</li>
+</ul>
+<p><span class="math display">\[
+\hat\tau_X=\bar X_T-\bar X_C
+\]</span></p>
+<p>may not be exactly zero in the realized experiment.</p>
+</section>
+<section id="from-rerandomization-to-covariate-adjustment-frt" class="slide level2">
+<h2>4. From Rerandomization to Covariate Adjustment: FRT</h2>
+<ul>
+<li>Under ReM, FRT must simulate only accepted assignments:</li>
+</ul>
+<p><span class="math display">\[
+Z\sim \text{CRE},\qquad M(Z,X)\le a.
+\]</span></p>
+<p><span class="math inline">\(\rightarrowtail\)</span> randomization distribution explicitly conditions on covariate balance.</p>
+<div style="height: 0.8em;">
+
+</div>
+<ul>
+<li>Under covariate adjustment, we <em>do not</em> restrict the assignment mechanism. Instead, we keep the CRE design and modify the test statistic:</li>
+</ul>
+<p><span class="math display">\[
+T=T(Z,Y,X).
+\]</span></p>
+<blockquote>
+<p>So both approaches use covariates in randomization-based inference.</p>
+<ol type="1">
+<li>ReM changes the assignment distribution.</li>
+<li>Covariate adjustment changes the statistic.</li>
+</ol>
+</blockquote>
+</section>
+<section id="from-rerandomization-to-covariate-adjustment-frt-1" class="slide level2">
+<h2>4. From Rerandomization to Covariate Adjustment: FRT</h2>
+<ul>
+<li>In FRT, we can use any test statistic:</li>
+</ul>
+<p><span class="math display">\[
+T=T(Z,Y,X).
+\]</span></p>
+<p>Under the sharp null of <strong>no treatment effect</strong>:</p>
+<p><span class="math display">\[
+H_{0f}:Y_i(1)=Y_i(0),\qquad i=1,\dots,n,
+\]</span></p>
+<p>the observed outcomes and covariates are fixed.</p>
+<ul>
+<li>Therefore, we can simulate the distribution of <span class="math inline">\(T(Z,Y,X)\)</span>.</li>
+</ul>
+<blockquote>
+<p>Different adjusted statistics may have different power under alternatives.</p>
+<p>The paper introduces two strategies for constructing adjusted statistics:</p>
+<ol type="1">
+<li>Pseudo-outcome strategy</li>
+<li>Model-Output Strategy</li>
+</ol>
+</blockquote>
+</section>
+<section id="from-rerandomization-to-covariate-adjustment-pseudo-outcome" class="slide level2">
+<h2>4. From Rerandomization to Covariate Adjustment: Pseudo-outcome</h2>
+<p><strong>Pseudo-Outcome Strategy</strong>: construct a new outcome-like variable using residuals.</p>
+<ol type="1">
+<li>Regress the observed outcome on covariates:</li>
+</ol>
+<p><span class="math display">\[
+Y_i \sim X_i.
+\]</span></p>
+<ol start="2" type="1">
+<li>The residual is:</li>
+</ol>
+<p><span class="math display">\[
+\hat e_i=Y_i-\hat Y_i
+\]</span></p>
+<ol start="3" type="1">
+<li>Then use the residuals as pseudo-outcomes in the FRT. For example using statistic:</li>
+</ol>
+<p><span class="math display">\[
+T=\bar{\hat {e}}_T-\bar{\hat {e}}_C.
+\]</span></p>
+<blockquote>
+<p>It removes the part of the outcome predicted by covariates. Then the FRT compares treatment and control groups using the unexplained part of the outcome.</p>
+</blockquote>
+</section>
+<section id="from-rerandomization-to-covariate-adjustment-model-output" class="slide level2">
+<h2>4. From Rerandomization to Covariate Adjustment: Model-Output</h2>
+<p><strong>Model-Output Strategy</strong>: use a regression coefficient as the test statistic.</p>
+<ol type="1">
+<li>Regress:</li>
+</ol>
+<p><span class="math display">\[
+Y_i \sim Z_i+X_i.
+\]</span></p>
+<ol start="2" type="1">
+<li>Then use the coefficient on <span class="math inline">\(Z_i\)</span> as the FRT statistic:</li>
+</ol>
+<p><span class="math display">\[
+T=\hat\beta_Z.
+\]</span></p>
+<p>Here <span class="math inline">\(Z_i\)</span> is included because the coefficient on treatment measures deviation from the sharp null.</p>
+<blockquote>
+<p>For every simulated assignment, we rerun the regression and recompute <span class="math inline">\(\hat\beta_Z\)</span>.</p>
+<p>It is more intuitive than the pseudo-outcome strategy but more computationally expensive.</p>
 </blockquote>
 
 

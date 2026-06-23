@@ -2541,6 +2541,7 @@ Chapter 6: Rerandomization and Regression Adjustment
 
 
 ---
+
 ## 
 ::: {.big-title}
 1. Rerandomization Motivation
@@ -2693,3 +2694,371 @@ $$
 
 
 > The goal is to improve balance while still preserving enough randomization for valid design-based inference.
+
+
+## 3. ReM Statistical Inference: FRT
+
+> How should we do inference after accepting only assignments with  $M \le a$?
+
+- We start with the *Fisher Randomization Test (FRT)*.
+
+Under CRE, the FRT procedure is:
+
+1. Choose a test statistic, such as
+
+$$
+\hat\tau = \bar Y_T-\bar Y_C.
+$$
+
+2. Randomly generate many treatment assignments from the CRE.
+
+3. For each assignment, recompute the test statistic.
+
+4. Compare the observed statistic with this randomization distribution.
+
+
+- **The p-value:** if the sharp null were true, how extreme is the observed outcome difference under the randomization design?
+
+
+
+## 3. ReM Statistical Inference: FRT
+Under ReM, not every CRE assignment is possible. The design accepts only assignments satisfying
+
+$$
+M \le a.
+$$
+
+- Therefore, the FRT must *simulate assignments from the same restricted randomization distribution*:
+
+$$
+Z \sim \text{CRE}, \qquad \text{keep only if } M(Z,X)\le a.
+$$
+
+Then recompute the test statistic $\hat{\tau}$ using only accepted assignments.
+
+- $\hat\tau - \tau$ becomes more concentrated around zero because bad covariate-imbalance assignments are excluded.
+
+> So what is the asymptotic distribution of $\hat\tau - \tau$ under ReM? 
+
+
+## 3. ReM Statistical Inference: Asymptotic Distribution of $\hat\tau - \tau$
+
+- The asymptotic distribution of $\hat\tau - \tau$ under ReM is a *truncated Gaussian distribution* in **Theorem 6.1**
+
+**Theorem 6.1** requires regularity Condition 6.1: 
+
+1. Treatment and control proportions stay positive:
+
+$$
+\frac{n_1}{n}\to p_1,\qquad \frac{n_0}{n}\to p_0.
+$$
+
+2. The finite-population covariance of covariates, potential outcomes, and individual treatment effects has a finite limit.
+
+3. No single unit dominates the experiment: there are no asymptotically extreme outcomes or covariates.
+
+
+>Intuition: the experiment is large and well-behaved enough for a finite-population central limit theorem to apply.
+
+
+
+## 3. ReM Statistical Inference: Asymptotic Distribution of $\hat\tau - \tau$
+
+> **Theorem 6.1**: Under ReM with acceptance rule $M\le a$ and Condition 6.1:
+$$
+\hat\tau-\tau
+\ \dot\sim\
+\sqrt{\operatorname{var}(\hat\tau)}
+\left(
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\varepsilon
+\right),
+$$
+>
+> $\text{where}\ R^2=\operatorname{corr}^2(\hat\tau,\hat\tau_X)\ \text{and}\ \varepsilon\sim N(0,1).$
+
+- $\tau=\frac{1}{n}\sum_{i=1}^n\{Y_i(1)-Y_i(0)\}$
+is the ATE.
+
+<div style="height: 0.5em;"></div>
+
+- $\hat\tau=\bar Y_T-\bar Y_C$
+is the difference-in-means estimator for the *outcome*.
+
+<div style="height: 0.5em;"></div>
+
+- $\hat\tau_X=\bar X_T-\bar X_C$
+is the treatment-control *covariate imbalance* vector.
+
+<div style="height: 0.5em;"></div>
+
+- **ReM improves precision by reducing the variability of the covariate-related term $L_{K,a}$**
+
+
+
+
+
+## 3. ReM Statistical Inference: Asymptotic Distribution of $\hat\tau - \tau$
+
+> **Theorem 6.1**: Under ReM with acceptance rule $M\le a$ and Condition 6.1:
+$$
+\hat\tau-\tau
+\ \dot\sim\
+\sqrt{\operatorname{var}(\hat\tau)}
+\left(
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\varepsilon
+\right),
+$$
+>
+> $\text{where}\ R^2=\operatorname{corr}^2(\hat\tau,\hat\tau_X)\ \text{and}\ \varepsilon\sim N(0,1).$
+
+
+- $\operatorname{var}(\hat\tau)$ is Neyman's randomization variance of the difference-in-means estimator under CRE. *It works as a scaling factor for the truncated Gaussian distribution.* 
+
+$$
+\operatorname{var}(\hat\tau)
+=
+\frac{S^2(1)}{n_1}
++
+\frac{S^2(0)}{n_0}
+-
+\frac{S^2(\tau)}{n},
+$$
+
+where 
+$$
+S^2(1)
+=
+\frac{1}{n-1}\sum_{i=1}^n\{Y_i(1)-\bar Y(1)\}^2
+$$
+
+is the finite-population variance of the treated potential outcomes. 
+
+$S^2(0)$ and $S^2(\tau)$ are defined similarly.
+
+
+
+## 3. ReM Statistical Inference: Asymptotic Distribution of $\hat\tau - \tau$
+
+> **Theorem 6.1**: Under ReM with acceptance rule $M\le a$ and Condition 6.1:
+$$
+\hat\tau-\tau
+\ \dot\sim\
+\sqrt{\operatorname{var}(\hat\tau)}
+\left(
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\varepsilon
+\right),
+$$
+
+- Define:
+
+$$
+L_{K,a}\sim D_1\mid D^TD\le a,
+$$
+  where the standardized covariate imbalance vector 
+
+$$
+D=(D_1,\dots,D_K) = \operatorname{cov}(\hat\tau_X)^{-1/2}\hat\tau_X \sim N(0,I_K).
+$$
+
+- The ReM rule becomes: $M = D^TD\le a.$
+
+  So $L_{K,a}$ is one standardized covariate-imbalance direction within the Mahalanobis ball.
+
+
+> $D_1$ means the covariate-imbalance direction most relevant for the outcome estimator because it is the projection of $\hat\tau$ onto the covariate imbalance vector $\hat\tau_X$.
+
+
+## 3. ReM Statistical Inference: Asymptotic Distribution of $\hat\tau - \tau$
+
+> **Theorem 6.1**: Under ReM with acceptance rule $M\le a$ and Condition 6.1:
+$$
+\hat\tau-\tau
+\ \dot\sim\
+\sqrt{\operatorname{var}(\hat\tau)}
+\left(
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\varepsilon
+\right),
+$$
+
+- The standardized estimation error can be decomposed as:
+
+$$
+\frac{\hat\tau-\tau}{\sqrt{\operatorname{var}(\hat\tau)}}
+=
+\text{projection onto covariate imbalance}
++
+\text{orthogonal residual}.
+$$
+
+![](images/Geo_ReM.png){width=200% fig-align="center"}
+
+
+## 3. ReM Statistical Inference: Asymptotic Distribution of $\hat\tau - \tau$
+
+> **Theorem 6.1**: Under ReM with acceptance rule $M\le a$ and Condition 6.1:
+$$
+\hat\tau-\tau
+\ \dot\sim\
+\sqrt{\operatorname{var}(\hat\tau)}
+\left(
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\varepsilon
+\right),
+$$
+
+- The squared correlation:
+
+$$
+R^2=\operatorname{corr}^2(\hat\tau,\hat\tau_X)
+$$
+
+controls how useful ReM is.
+
+1. If $R^2$ is large, much of the variation in $\hat\tau$ comes from covariate imbalance. Then ReM can improve precision substantially.
+
+2. If $R^2$ is small, most variation in $\hat\tau$ is residual noise. Then ReM helps only a little.
+
+
+## 
+::: {.big-title}
+4. From Rerandomization to Covariate Adjustment
+::: 
+
+## 4. From Rerandomization to Covariate Adjustment
+
+- Covariates can be used in two different stages of an experiment:
+
+1. Rerandomization in the design stage: use $X$ before observing outcomes.`
+
+2. Regression adjustment in the analysis stage: use $X$ after observing outcomes.
+
+
+- Both try to address the same issue that *the covariate imbalance*:
+
+$$
+\hat\tau_X=\bar X_T-\bar X_C
+$$
+
+may not be exactly zero in the realized experiment.
+
+
+## 4. From Rerandomization to Covariate Adjustment: FRT
+
+- Under ReM, FRT must simulate only accepted assignments:
+
+$$
+Z\sim \text{CRE},\qquad M(Z,X)\le a.
+$$
+
+  $\rightarrowtail$ randomization distribution explicitly conditions on covariate balance.
+
+<div style="height: 0.8em;"></div>
+
+
+- Under covariate adjustment, we *do not* restrict the assignment mechanism. Instead, we keep the CRE design and modify the test statistic:
+
+$$
+T=T(Z,Y,X).
+$$
+
+>So both approaches use covariates in randomization-based inference.
+>
+>1. ReM changes the assignment distribution.
+>2. Covariate adjustment changes the statistic.
+
+
+## 4. From Rerandomization to Covariate Adjustment: FRT
+
+- In FRT, we can use any test statistic:
+
+$$
+T=T(Z,Y,X).
+$$
+
+Under the sharp null of **no treatment effect**:
+
+$$
+H_{0f}:Y_i(1)=Y_i(0),\qquad i=1,\dots,n,
+$$
+  
+  the observed outcomes and covariates are fixed.
+
+
+- Therefore, we can simulate the distribution of $T(Z,Y,X)$.
+
+> Different adjusted statistics may have different power under alternatives. 
+>
+>The paper introduces two strategies for constructing adjusted statistics:
+>
+> 1. Pseudo-outcome strategy
+> 2. Model-Output Strategy
+
+
+## 4. From Rerandomization to Covariate Adjustment: Pseudo-outcome
+
+
+**Pseudo-Outcome Strategy**: construct a new outcome-like variable using residuals.
+
+
+1. Regress the observed outcome on covariates:
+
+$$
+Y_i \sim X_i.
+$$
+
+2. The residual is:
+
+$$
+\hat e_i=Y_i-\hat Y_i
+$$
+
+
+3. Then use the residuals as pseudo-outcomes in the FRT. For example using statistic:
+
+$$
+T=\bar{\hat {e}}_T-\bar{\hat {e}}_C.
+$$
+
+> It removes the part of the outcome predicted by covariates. Then the FRT compares treatment and control groups using the unexplained part of the outcome.
+
+
+## 4. From Rerandomization to Covariate Adjustment: Model-Output
+
+**Model-Output Strategy**: use a regression coefficient as the test statistic.
+
+1. Regress:
+
+$$
+Y_i \sim Z_i+X_i.
+$$
+
+2. Then use the coefficient on $Z_i$ as the FRT statistic:
+
+$$
+T=\hat\beta_Z.
+$$
+
+Here $Z_i$ is included because the coefficient on treatment measures deviation from the sharp null.
+
+> For every simulated assignment, we rerun the regression and recompute $\hat\beta_Z$. 
+>
+>It is more intuitive than the pseudo-outcome strategy but more computationally expensive.
+
+
+## 
+::: {.big-title}
+5. Heuristics for Covariate Adjustment
+::: 
+
+
+
+## 5. Heuristics for Covariate Adjustment
