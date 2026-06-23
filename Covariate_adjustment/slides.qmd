@@ -2527,3 +2527,169 @@ $$
 $$
 \hat B^T\hat\Sigma_X\hat B.
 $$
+
+
+
+------------------
+
+::: {.big-title}
+A First Course in Causal
+Inference (Ding, 2023)
+:::
+
+Chapter 6: Rerandomization and Regression Adjustment
+
+
+---
+## 
+::: {.big-title}
+1. Rerandomization Motivation
+::: 
+
+## 1. Rerandomization Motivation
+
+Freedman and Lin's papers used covariates mainly *in the analysis stage*.
+
+
+- Rerandomization uses covariates earlier in the design stage.
+
+The basic idea is:
+
+>  First checking whether treatment and control groups are well balanced on baseline covariates before accepting the randomization.
+
+
+$$
+\text{randomize}
+\quad \rightarrow \quad
+\text{check covariate balance}
+\quad \rightarrow \quad
+\text{accept if balance is good enough.}
+$$
+
+- So regression adjustment and rerandomization have the same motivation:
+
+$$
+\text{reduce noise from accidental covariate imbalance.}
+$$
+
+
+
+## 
+::: {.big-title}
+2. Rerandomization Experimental Setting
+::: 
+
+
+## 2. Rerandomization Experimental Setting
+
+
+- There are two treatment arms: treatment and control
+  
+  Let $Z_i = 1$ if unit $i$ is assigned to treatment. Otherwise $Z_i = 0.$  
+
+$$
+Z=(Z_1,\ldots,Z_n)
+$$
+
+
+- With total sample size $n$, the design fixes the group sizes:
+
+$$
+\sum_{i=1}^n Z_i=n_1,
+\qquad
+\sum_{i=1}^n (1-Z_i)=n_0,
+$$
+
+where $n_1$ is the number assigned to treatment and $n_0$ is the number assigned to control.
+
+
+- Each unit has a baseline covariate vector $X_i \in \mathbb R^K.$
+
+$$
+X=(X_1,\ldots,X_n)^T.
+$$
+
+- All covariates are centered so that the population mean is zero.
+
+
+## 2. Rerandomization Experimental Setting: Imbalance
+
+Under complete randomization (CRE), covariates are *balanced on average*. But for the realized assignment, treatment and control groups can still differ.
+
+Define the *difference in covariate means*:
+
+$$
+\hat{\tau}_X =
+\frac{1}{n_1}\sum_{i=1}^n Z_iX_i- \frac{1}{n_0}\sum_{i=1}^n (1-Z_i)X_i.
+$$
+
+Here:
+
+* $\hat{\tau}_X$ is a $K$-dimensional vector,
+
+- Under CRE: $E(\hat{\tau}_X)=0$
+
+
+- But in the actual experiment $\hat{\tau}_X \neq 0$
+
+
+## 2. Rerandomization Experimental Setting: Mahalanobis Distance
+
+- Because $X_i$ may contain many covariates, we need *one number* to summarize imbalance.
+
+The standardized measure of covariate imbalance $M
+$ is defined as:
+$$
+M = 
+\hat{\tau}_X^T
+\operatorname{cov}(\hat{\tau}_X)^{-1}
+\hat{\tau}_X.
+$$
+
+> Mahalanobis distance M measures how large the observed covariate imbalance is relative to the imbalance expected under complete randomization.
+
+
+- Under CRE, the covariance of $\hat{\tau}_X$ is
+
+$$
+\operatorname{cov}(\hat{\tau}_X)=
+\frac{n}{n_1n_0}S_X^2,
+$$
+
+where
+
+$$
+S_X^2= 
+\frac{1}{n-1}
+\sum_{i=1}^n X_iX_i^T
+$$
+
+is the finite-population covariance matrix of the covariates.
+
+
+## 
+::: {.big-title}
+3. Rerandomization using Mahalanobis distance (ReM)
+::: 
+
+
+## 3. Rerandomization using Mahalanobis distance (ReM)
+
+The procedure for ReM:
+
+1. Draw a treatment assignment $Z$ from complete randomization.
+2. Compute the covariate imbalance $\hat{\tau}_X$ and Mahalanobis distance $M$.
+3. Accept the assignment only if
+
+$$
+M \leq a,\quad  \text{where $a>0$ is a prespecified threshold.}
+$$
+
+
+- So ReM removes treatment assignments with poor covariate balance.
+
+
+- If $a=\infty$, ReM is CRE
+
+
+> The goal is to improve balance while still preserving enough randomization for valid design-based inference.

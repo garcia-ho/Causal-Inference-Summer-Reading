@@ -1840,7 +1840,7 @@ E(X_i-\mu_X)=0,
 </section>
 <section id="setup-three-criteria-proposed-by-the-paper" class="slide level2">
 <h2>1. Setup: Three Criteria Proposed by the Paper</h2>
-<p>The authors propose three considerations for better practice.</p>
+<p>The authors propose three considerations for better covariates adjustment practice.</p>
 <ol type="1">
 <li><em>Guaranteed efficiency gain</em></li>
 </ol>
@@ -1919,7 +1919,7 @@ E(Y_i\mid A_i,X_i)
 </section>
 <section id="asymptotic-theory-under-simple-randomization" class="slide level2">
 <h2>2. Asymptotic Theory Under Simple Randomization</h2>
-<p>The paper states condition C1.</p>
+<p><strong>For Simple Randomization</strong>, the paper states condition C1.</p>
 <blockquote>
 <p><strong>C1</strong>: The patient-level variables</p>
 <p><span class="math display">\[
@@ -2022,6 +2022,7 @@ V_{SR}(B)\ \text{is minimized when}\ B=B^*=(\beta_1,\ldots,\beta_k).
 </section>
 <section id="covariate-adaptive-randomization" class="slide level2">
 <h2>3. Covariate-adaptive randomization</h2>
+<p><strong>For Covariate-adaptive Randomization</strong>, the paper states condition C2.</p>
 <blockquote>
 <p><strong>Condition C2</strong>: given the discrete randomization covariates <span class="math inline">\(Z_i\)</span>, treatment assignment <span class="math inline">\(A_i\)</span> is conditionally independent of potential outcomes <span class="math inline">\(Y_i\)</span> and analysis covariates <span class="math inline">\(X_i\)</span>: <span class="math display">\[
 A_i \perp \{Y_i^{(1)},\ldots,Y_i^{(k)},X_i\}\mid Z_i.
@@ -2062,7 +2063,9 @@ B^*=(\beta_1,\ldots,\beta_k),
 </section>
 <section id="asymptotic-theory-under-covariate-adaptive-randomization-1" class="slide level2">
 <h2>3. Asymptotic Theory Under Covariate-Adaptive Randomization</h2>
-<p>C3 is an additional condition on the behavior of treatment imbalance within each level of the randomization covariate <span class="math inline">\(Z\)</span>.</p>
+<ul>
+<li><strong>C3</strong> is an additional condition on the behavior of treatment imbalance within each level of the randomization covariate <span class="math inline">\(Z\)</span>.</li>
+</ul>
 <blockquote>
 <p><strong>Condition C3</strong>: For each stratum <span class="math inline">\(z\in Z\)</span>, define <span class="math inline">\(n(z)=\#\{i:Z_i=z\}\)</span> and <span class="math inline">\(n_t(z)=\#\{i:Z_i=z,\ A_i=a_t\}\)</span>.</p>
 <p>There exist <span class="math inline">\(k\times k\)</span> matrices <span class="math inline">\(\Omega(z)\)</span>, for <span class="math inline">\(z\in Z\)</span>, such that <span class="math display">\[
@@ -2306,6 +2309,153 @@ X_i-\bar X.
 <p><span class="math display">\[
 \hat B^T\hat\Sigma_X\hat B.
 \]</span></p>
+</section>
+<section class="slide level2">
+
+<div class="big-title">
+<p>A First Course in Causal Inference (Ding, 2023)</p>
+</div>
+<p>Chapter 6: Rerandomization and Regression Adjustment</p>
+</section>
+<section id="section-21" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol type="1">
+<li>Rerandomization Motivation</li>
+</ol>
+</div>
+</section>
+<section id="rerandomization-motivation" class="slide level2">
+<h2>1. Rerandomization Motivation</h2>
+<p>Freedman and Lin’s papers used covariates mainly <em>in the analysis stage</em>.</p>
+<ul>
+<li>Rerandomization uses covariates earlier in the design stage.</li>
+</ul>
+<p>The basic idea is:</p>
+<blockquote>
+<p>First checking whether treatment and control groups are well balanced on baseline covariates before accepting the randomization.</p>
+</blockquote>
+<p><span class="math display">\[
+\text{randomize}
+\quad \rightarrow \quad
+\text{check covariate balance}
+\quad \rightarrow \quad
+\text{accept if balance is good enough.}
+\]</span></p>
+<ul>
+<li>So regression adjustment and rerandomization have the same motivation:</li>
+</ul>
+<p><span class="math display">\[
+\text{reduce noise from accidental covariate imbalance.}
+\]</span></p>
+</section>
+<section id="section-22" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol start="2" type="1">
+<li>Rerandomization Experimental Setting</li>
+</ol>
+</div>
+</section>
+<section id="rerandomization-experimental-setting" class="slide level2">
+<h2>2. Rerandomization Experimental Setting</h2>
+<ul>
+<li><p>There are two treatment arms: treatment and control</p>
+<p>Let <span class="math inline">\(Z_i = 1\)</span> if unit <span class="math inline">\(i\)</span> is assigned to treatment. Otherwise <span class="math inline">\(Z_i = 0.\)</span></p></li>
+</ul>
+<p><span class="math display">\[
+Z=(Z_1,\ldots,Z_n)
+\]</span></p>
+<ul>
+<li>With total sample size <span class="math inline">\(n\)</span>, the design fixes the group sizes:</li>
+</ul>
+<p><span class="math display">\[
+\sum_{i=1}^n Z_i=n_1,
+\qquad
+\sum_{i=1}^n (1-Z_i)=n_0,
+\]</span></p>
+<p>where <span class="math inline">\(n_1\)</span> is the number assigned to treatment and <span class="math inline">\(n_0\)</span> is the number assigned to control.</p>
+<ul>
+<li>Each unit has a baseline covariate vector <span class="math inline">\(X_i \in \mathbb R^K.\)</span></li>
+</ul>
+<p><span class="math display">\[
+X=(X_1,\ldots,X_n)^T.
+\]</span></p>
+<ul>
+<li>All covariates are centered so that the population mean is zero.</li>
+</ul>
+</section>
+<section id="rerandomization-experimental-setting-imbalance" class="slide level2">
+<h2>2. Rerandomization Experimental Setting: Imbalance</h2>
+<p>Under complete randomization (CRE), covariates are <em>balanced on average</em>. But for the realized assignment, treatment and control groups can still differ.</p>
+<p>Define the <em>difference in covariate means</em>:</p>
+<p><span class="math display">\[
+\hat{\tau}_X =
+\frac{1}{n_1}\sum_{i=1}^n Z_iX_i- \frac{1}{n_0}\sum_{i=1}^n (1-Z_i)X_i.
+\]</span></p>
+<p>Here:</p>
+<ul>
+<li><p><span class="math inline">\(\hat{\tau}_X\)</span> is a <span class="math inline">\(K\)</span>-dimensional vector,</p></li>
+<li><p>Under CRE: <span class="math inline">\(E(\hat{\tau}_X)=0\)</span></p></li>
+<li><p>But in the actual experiment <span class="math inline">\(\hat{\tau}_X \neq 0\)</span></p></li>
+</ul>
+</section>
+<section id="rerandomization-experimental-setting-mahalanobis-distance" class="slide level2">
+<h2>2. Rerandomization Experimental Setting: Mahalanobis Distance</h2>
+<ul>
+<li>Because <span class="math inline">\(X_i\)</span> may contain many covariates, we need <em>one number</em> to summarize imbalance.</li>
+</ul>
+<p>The standardized measure of covariate imbalance <span class="math inline">\(M\)</span> is defined as: <span class="math display">\[
+M =
+\hat{\tau}_X^T
+\operatorname{cov}(\hat{\tau}_X)^{-1}
+\hat{\tau}_X.
+\]</span></p>
+<blockquote>
+<p>Mahalanobis distance M measures how large the observed covariate imbalance is relative to the imbalance expected under complete randomization.</p>
+</blockquote>
+<ul>
+<li>Under CRE, the covariance of <span class="math inline">\(\hat{\tau}_X\)</span> is</li>
+</ul>
+<p><span class="math display">\[
+\operatorname{cov}(\hat{\tau}_X)=
+\frac{n}{n_1n_0}S_X^2,
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+S_X^2=
+\frac{1}{n-1}
+\sum_{i=1}^n X_iX_i^T
+\]</span></p>
+<p>is the finite-population covariance matrix of the covariates.</p>
+</section>
+<section id="section-23" class="slide level2">
+<h2></h2>
+<div class="big-title">
+<ol start="3" type="1">
+<li>Rerandomization using Mahalanobis distance (ReM)</li>
+</ol>
+</div>
+</section>
+<section id="rerandomization-using-mahalanobis-distance-rem" class="slide level2">
+<h2>3. Rerandomization using Mahalanobis distance (ReM)</h2>
+<p>The procedure for ReM:</p>
+<ol type="1">
+<li>Draw a treatment assignment <span class="math inline">\(Z\)</span> from complete randomization.</li>
+<li>Compute the covariate imbalance <span class="math inline">\(\hat{\tau}_X\)</span> and Mahalanobis distance <span class="math inline">\(M\)</span>.</li>
+<li>Accept the assignment only if</li>
+</ol>
+<p><span class="math display">\[
+M \leq a,\quad  \text{where $a&gt;0$ is a prespecified threshold.}
+\]</span></p>
+<ul>
+<li><p>So ReM removes treatment assignments with poor covariate balance.</p></li>
+<li><p>If <span class="math inline">\(a=\infty\)</span>, ReM is CRE</p></li>
+<li><p>If <span class="math inline">\(a=0\)</span>, only perfectly balanced assignments are accepted.</p></li>
+</ul>
+<blockquote>
+<p>The goal is to improve balance while still preserving enough randomization for valid design-based inference.</p>
+</blockquote>
 
 
 </section>
