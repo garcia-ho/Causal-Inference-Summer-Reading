@@ -3062,3 +3062,26 @@ Here $Z_i$ is included because the coefficient on treatment measures deviation f
 
 
 ## 5. Heuristics for Covariate Adjustment
+
+### From Covariate-Adjusted FRT to Regression Adjustment
+
+
+- The goal of FRT is to test the sharp null:
+
+$$
+H_{0f}:Y_i(1)=Y_i(0),\qquad i=1,\dots,n.
+$$
+
+
+- Then the paper shifts *from testing to estimation*.
+
+- Now the goal is to estimate the average causal effect:
+
+$$
+\tau=\frac{1}{n}\sum_{i=1}^n\{Y_i(1)-Y_i(0)\}.
+$$
+
+So the question becomes:
+
+> Which covariate-adjusted estimator should we use, and how do we estimate its uncertainty?
+
