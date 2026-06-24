@@ -3063,7 +3063,7 @@ Here $Z_i$ is included because the coefficient on treatment measures deviation f
 
 ## 5. Heuristics for Covariate Adjustment
 
-### From Covariate-Adjusted FRT to Regression Adjustment
+### 5.1 From Covariate-Adjusted FRT to Regression Adjustment
 
 
 - The goal of FRT is to test the sharp null:
@@ -3073,7 +3073,7 @@ H_{0f}:Y_i(1)=Y_i(0),\qquad i=1,\dots,n.
 $$
 
 
-- Then the paper shifts *from testing to estimation*.
+$\rightarrowtail$ Then the paper shifts *from testing to estimation*.
 
 - Now the goal is to estimate the average causal effect:
 
@@ -3085,3 +3085,293 @@ So the question becomes:
 
 > Which covariate-adjusted estimator should we use, and how do we estimate its uncertainty?
 
+
+## 5. Heuristics for Covariate Adjustment
+
+### 5.1 From Covariate-Adjusted FRT to Regression Adjustment
+
+The estimator in Lin (2013)is the coefficient on $Z_i$ in the interacted OLS regression:
+
+$$
+Y_i\sim 1+Z_i+X_i+Z_iX_i.
+$$
+
+- The textbook uses *three views* to understand this estimator:
+
+1. Residualizing outcomes:
+
+$$
+\text{remove outcome variation explained by }X
+$$
+
+2. Predicting potential outcomes:
+
+$$
+\text{use }X\text{ to predict missing }Y_i(1)\text{ and }Y_i(0)
+$$
+
+3. Adjusting covariate imbalance:
+
+$$
+\hat\tau_L=\hat\tau-\hat\gamma^T\hat\tau_X
+$$
+
+
+
+## 5. Heuristics for Covariate Adjustment
+### 5.2 Residualing Potential Outcomes
+
+- Starting from Neyman's Result
+
+The unadjusted difference-in-means estimator is:
+$$
+\hat\tau=\bar Y_T-\bar Y_C.
+$$
+
+Under CRE, Neyman's variance formula is:
+$$
+\operatorname{var}(\hat\tau)
+=
+\frac{S^2(1)}{n_1}
++
+\frac{S^2(0)}{n_0}
+-
+\frac{S^2(\tau)}{n}.
+$$
+
+- $S^2$ are the finite-population variances of the potential outcomes and individual treatment effects.
+
+> This tells us that the precision of $\hat\tau$ depends on how variable the potential outcomes are.
+
+
+## 5. Heuristics for Covariate Adjustment
+### 5.2 Residualing Potential Outcomes
+
+> If covariates predict outcomes, then part of outcome variation is explainable by $X_i$.
+
+Define a family of estimators that residualize outcomes:
+
+$$
+\hat\tau(\beta_1,\beta_0)
+=
+\frac{1}{n_1}\sum_{i=1}^n Z_i(Y_i-\beta_1^TX_i)
+-
+\frac{1}{n_0}\sum_{i=1}^n(1-Z_i)(Y_i-\beta_0^TX_i).
+$$
+
+- Different slopes. It is unbiased for $\tau$ for fixed $\beta_1$ and $\beta_0$.
+
+- Apply Neyman's formula to find the *variance of $\hat\tau(\beta_1,\beta_0)$*:
+
+$$
+\operatorname{var}\{\hat\tau(\beta_1,\beta_0)\}
+=\frac{S^2(1;\beta_1)}{n_1}+\frac{S^2(0;\beta_0)}{n_0}- \frac{S^2(\tau;\beta_1,\beta_0)}{n}.
+$$
+
+
+## 5. Heuristics for Covariate Adjustment
+### 5.2 Residualing Potential Outcomes
+
+- For fixed $\beta_1,\beta_0$, a *conservative variance estimator* is:
+
+$$
+\hat{V}(\beta_1,\beta_0)
+=
+\frac{\hat {S}^2(1;\beta_1)}{n_1}
++
+\frac{\hat {S}^2(0;\beta_0)}{n_0}.
+$$
+
+Here:
+$$
+\hat{S}^2(1;\beta_1)
+=
+\frac{1}{n_1-1}
+\sum_{i=1}^n
+Z_i
+\left(Y_i-\alpha_1-\beta_1^TX_i\right)^2
+$$
+
+and $\hat {S}^2(0;\beta_0)$ is defined similarly.
+
+
+> Lin solves two separate OLS problems to minimize $\hat V(\beta_1,\beta_0)$:
+$$
+(\hat\alpha_1,\hat\beta_1)
+=
+\arg\min_{\alpha_1,\beta_1}
+\sum_{i=1}^n
+Z_i
+\left(Y_i-\alpha_1-\beta_1^TX_i\right)^2
+$$
+$$
+(\hat\alpha_0,\hat\beta_0)
+=
+\arg\min_{\alpha_0,\beta_0}
+\sum_{i=1}^n
+(1-Z_i)
+\left(Y_i-\alpha_0-\beta_0^TX_i\right)^2.
+$$
+
+
+## 5. Heuristics for Covariate Adjustment
+### 5.3 Predicting Potential Outcomes
+
+- Lin's estimator can also be understood as using covariates $X_i$ to predict the missing potential outcomes. Each unit we only observe: 
+
+$$
+Y_i=Z_iY_i(1)+(1-Z_i)Y_i(0).
+$$
+
+1. Use treated units to fit a model for treated potential outcomes:
+
+$$
+\hat\mu_1(X_i)=\hat\alpha_1+\hat\beta_1^TX_i.
+$$
+
+2. Use control units to fit a model for control potential outcomes:
+
+$$
+\hat\mu_0(X_i)=\hat\alpha_0+\hat\beta_0^TX_i.
+$$
+
+> The prediction models provide:
+$$
+\hat\mu_1(X_i)\approx Y_i(1),\qquad \hat\mu_0(X_i)\approx Y_i(0).
+$$
+
+
+## 5. Heuristics for Covariate Adjustment
+### 5.3 Predicting Potential Outcomes
+
+To estimates ATE:
+
+1. The *predictive estimator* uses observed outcomes when available and predicted outcomes when missing:
+
+$$
+\hat\tau_{\text{pred}}
+=
+\frac{1}{n}
+\left[
+\sum_{Z_i=1}Y_i
++
+\sum_{Z_i=0}\hat\mu_1(X_i)
+-
+\sum_{Z_i=1}\hat\mu_0(X_i)
+-
+\sum_{Z_i=0}Y_i
+\right].
+$$
+
+2. Another version of *projective estimator* predicts both potential outcomes for every unit:
+
+$$
+\hat\tau_{\text{proj}}
+=
+\frac{1}{n}\sum_{i=1}^n
+\{\hat\mu_1(X_i)-\hat\mu_0(X_i)\}.
+$$
+
+It estimates the average difference between predicted treated and control outcomes.
+
+
+
+## 5. Heuristics for Covariate Adjustment
+### 5.3 Predicting Potential Outcomes
+
+With linear prediction models:
+
+$$
+\hat\mu_1(X_i)=\hat\alpha_1+\hat\beta_1^TX_i,
+\qquad
+\hat\mu_0(X_i)=\hat\alpha_0+\hat\beta_0^TX_i,
+$$
+
+> Both estimators equal Lin's estimator:
+$$
+\hat\tau_{\text{pred}}=\hat\tau_{\text{proj}} = \hat\tau_L,
+$$
+
+
+
+- Lin's estimator still does not require the linear model to be correctly specified.
+
+<div style="height: 1em;"></div>
+
+- The predictors $\hat\mu_1(X)$ and $\hat\mu_0(X)$ can be quite general, including much more complicated machine learning algorithms. But it will not equal Lin's estimator.
+
+
+## 5. Heuristics for Covariate Adjustment
+### 5.4 Adjusting for Covariate Imbalance
+
+The linearly adjusted estimator can be rewritten as:
+$$
+\hat\tau(\beta_1,\beta_0)=\hat\tau-\gamma^T\hat\tau_X.
+$$
+
+
+- $\hat\tau=\bar Y_T-\bar Y_C$ is the unadjusted outcome difference.
+
+- $\hat\tau_X=\bar X_T-\bar X_C$ is the treatment-control covariate imbalance.
+
+
+- $\gamma=(n_0\beta_1+n_1\beta_0)/n.$ is the adjustment coefficient.
+
+
+For Lin's estimator, we estimate the slopes by two OLS fits:
+$$
+\hat\tau_L=\hat\tau-\hat\gamma^T\hat\tau_X
+\quad\text{where}\quad\
+\hat\gamma=(n_0\hat\beta_1+n_1\hat\beta_0)/n.
+$$
+
+> Lin's estimator subtracts he raw outcome difference that can be explained by accidental covariate imbalance from $\hat\tau.$
+
+
+
+## 
+::: {.big-title}
+6. Duality between ReM and Regression Adjustment
+::: 
+
+
+
+## 6. Duality between ReM and Regression Adjustment
+Recall ReM:
+
+$$
+Z\sim \text{CRE},\qquad \text{accept if }M(Z,X)\le a.
+$$
+
+- ReM uses covariates in the *design stage* to reduce:
+
+$$
+\hat\tau_X=\bar X_T-\bar X_C.
+$$
+
+- Lin's estimator uses covariates in the *analysis stage*:
+
+$$
+\hat\tau_L=\hat\tau-\hat\gamma^T\hat\tau_X.
+$$
+
+
+> When $a$ is small, they achieve nearly the same asymptotic efficiency gain. (Li et al. (2018b))
+
+
+
+## 6. Duality between ReM and Regression Adjustment
+
+> Can we use ReM and Lin adjustment together?
+
+Yes. We can use covariates twice:
+
+$$
+\text{Design stage: ReM improves covariates balance.}
+$$
+
+$$
+\text{Analysis stage: Lin adjustment improves estimation precision.}
+$$
+
+![](images/Rem_adj_dual.png){width=100% fig-align="center"}
