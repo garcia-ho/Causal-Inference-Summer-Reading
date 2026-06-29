@@ -3364,14 +3364,10 @@ $$
 
 > Can we use ReM and Lin adjustment together?
 
-Yes. We can use covariates twice:
+Yes. We can use covariates twice (Li and Ding (2020)):
 
-$$
-\text{Design stage: ReM improves covariates balance.}
-$$
+- Design stage: ReM improves covariates balance.
 
-$$
-\text{Analysis stage: Lin adjustment improves estimation precision.}
-$$
+- Analysis stage: Lin adjustment improves estimation precision.
 
 ![](images/Rem_adj_dual.png){width=100% fig-align="center"}

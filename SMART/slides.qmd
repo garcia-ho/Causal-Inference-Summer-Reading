@@ -1,0 +1,300 @@
+---
+title: "SMART Design"
+author: "Jiashan He"
+format:
+  revealjs:
+    theme: dracula
+    slide-number: true
+    controls: true
+    progress: true
+    title-slide: false
+    transition: fade
+    math: mathjax
+    url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+    css: styles.css
+    footer: "SMART Design"
+    center: false
+---
+## 
+
+::: {.big-title}
+Chapter 3:
+
+ Efficient design for clinically relevant intent-to-treat comparisons
+:::
+
+
+## 
+::: {.big-title}
+3.1. Design Framework
+:::
+
+
+## 3.1. Design Framework：From Standard Trials to SMART
+
+> Standard Trial vs. SMART
+
+- In a standard randomized trial, each subject is assigned once: $A_i \in \{0,1\}$.
+
+  The main estimand is usually a fixed-treatment mean difference:
+$$
+E(Y^1)-E(Y^0)
+$$
+
+- In a SMART, treatment is assigned sequentially: $A_1,A_2,\ldots,A_K$
+
+  Later treatment can depend on earlier patient information. *The treatment object is but a rule-based sequence.*
+
+
+
+## 3.1. Design Framework：Dynamic Treatment Regime (DTR)
+
+For subject $i$, at stage $k$:
+
+- $X_k$ is the information observed at the start of stage $k$
+
+- $A_k$ is the treatment assigned at stage $k$
+
+- The *accumulated information $\bar{X}$* and  *accumulated treatment history $\bar{A}$* is
+
+$$
+\bar{X}_k=(X_1,\ldots,X_k) \quad \bar{A}_{k-1}=(A_1,\ldots,A_{k-1})
+$$
+
+
+- The observed history **before** the stage-$k$ treatment decision.
+
+$$
+h_k=(\bar x_k,\bar a_{k-1})
+$$
+
+- Each rule $d_k$ maps patient history to the next treatment:
+
+$$
+a_k=d_k(h_k)
+$$
+
+> A DTR is denoted as $d=(d_1,\ldots,d_K)$
+
+## 3.1. Design Framework：Randomization Probabilities
+- At each stage, the SMART protocol *fixes* the randomization probability:
+
+$$
+p_k(d_k\mid \bar X_k,\bar A_{k-1})
+$$
+
+This is the probability that a subject with history $(\bar X_k,\bar A_{k-1})$ receives the treatment required by regime $d$ at stage $k$.
+
+- The cumulative probability of following regime $d$ through stage $k$ is
+
+$$
+P_k(\bar X_k)=\prod_{j=1}^k p_j(d_j\mid \bar X_j,\bar A_{j-1})
+$$
+
+## 3.1. Design Framework：Regime-Consistent Subjects
+Define
+$$
+D_k=\prod_{j=1}^k I\{A_j=d_j(\bar X_j,\bar A_{j-1})\}
+$$
+Then
+$$
+D_k=1
+$$
+means the subject has followed regime $d$ through stage $k$.
+At the final stage,
+$$
+D_K=1
+$$
+means the subject is fully consistent with regime $d$.
+## Estimand
+For a regime
+$$
+d=(d_1,\ldots,d_K)
+$$
+the target estimand is
+$$
+\mu_d=E(Y_d)
+$$
+where $Y_d$ is the final outcome that would be observed if the subject followed regime $d$.
+For comparing two embedded regimes, the main contrast is
+$$
+\mu_d-\mu_{d^*}
+$$
+
+## Transition: Estimating $\mu_d$
+::: {.big-title}
+How Do We Estimate the Mean Outcome Under a Regime?
+:::
+## A Simple Starting Point: IPW
+One direct estimator is inverse probability weighting:
+$$
+\hat\mu_d^{IPW}
+=
+\frac{1}{n}\sum_{i=1}^n
+\frac{D_{K,i}}{P_{K,i}}Y_i
+$$
+This uses subjects who actually followed regime $d$ and weights them by the inverse probability of following that regime.
+Intuition:
+$$
+\text{Rare treatment paths receive larger weights.}
+$$
+## Limitation of Simple IPW
+IPW uses the final outcomes of regime-consistent subjects:
+$$
+D_{K,i}=1
+$$
+but it does not directly use the structure of the response history
+$$
+\bar X_K=(X_1,\ldots,X_K)
+$$
+The SMART design produces intermediate information, and this information can improve estimation of
+$$
+\mu_d
+$$
+## G-Computation Identity
+The regime mean can be written as
+$$
+\mu_d
+=
+\sum_{\bar x_K}
+E(Y_d\mid \bar X_K=\bar x_K)
+P(\bar X_K=\bar x_K\mid d)
+$$
+This is the sequential version of the ordinary identity:
+$$
+E(Y)=\sum_x E(Y\mid X=x)P(X=x)
+$$
+The difference is that $X$ is now a whole treatment-response history.
+## MOM / G-Computation Estimator
+The paper writes the estimator as
+$$
+\hat\mu_d
+=
+\sum_{\bar x_K}
+\phi_K(\bar x_K)m_K(\bar x_K)
+$$
+where
+$$
+m_K(\bar x_K)
+$$
+is the sample mean of $Y$ among subjects who followed regime $d$ and had history $\bar X_K=\bar x_K$.
+Also,
+$$
+\phi_K(\bar x_K)
+$$
+estimates the probability of history $\bar x_K$ under regime $d$.
+## Meaning of $m_K(\bar x_K)$
+For each possible history $\bar x_K$,
+$$
+m_K(\bar x_K)
+\approx
+E(Y_d\mid \bar X_K=\bar x_K)
+$$
+It is estimated nonparametrically by the sample mean:
+$$
+m_K(\bar x_K)
+=
+\frac{
+\sum_i I(D_{K,i}=1,\bar X_{K,i}=\bar x_K)Y_i
+}{
+\sum_i I(D_{K,i}=1,\bar X_{K,i}=\bar x_K)
+}
+$$
+## Meaning of $\phi_K(\bar x_K)$
+The history probability is estimated as
+$$
+\phi_K(\bar x_K)
+=
+\prod_{k=1}^K f_k(\bar x_K)
+$$
+where $f_k$ is the empirical conditional response rate at stage $k$.
+Intuitively,
+$$
+\phi_K(\bar x_K)
+\approx
+P(\bar X_K=\bar x_K\mid d)
+$$
+So the estimator combines:
+$$
+\text{history-specific outcome mean}
+\times
+\text{history probability under the regime}
+$$
+## Simple Two-Stage Example
+Suppose there are two response states:
+$$
+X_1\in\{0,1\}, \qquad X_2\in\{0,1\}
+$$
+For a regime $d$, the possible histories are:
+$$
+(0,0),(0,1),(1,0),(1,1)
+$$
+The G-computation estimator is
+$$
+\hat\mu_d
+=
+\phi(0,0)m(0,0)
++
+\phi(0,1)m(0,1)
++
+\phi(1,0)m(1,0)
++
+\phi(1,1)m(1,1)
+$$
+## Example with Numbers
+Suppose the estimated history probabilities are
+$$
+\phi(0,0)=0.30,\quad \phi(0,1)=0.20,\quad \phi(1,0)=0.25,\quad \phi(1,1)=0.25
+$$
+and the outcome means are
+$$
+m(0,0)=10,\quad m(0,1)=14,\quad m(1,0)=12,\quad m(1,1)=18
+$$
+Then
+$$
+\hat\mu_d
+=
+0.30(10)+0.20(14)+0.25(12)+0.25(18)
+$$
+$$
+\hat\mu_d
+=
+13.3
+$$
+## What Is Random in $\hat\mu_d$?
+The SMART design fixes the randomization probabilities:
+$$
+p_k(d_k\mid \bar X_k,\bar A_{k-1})
+$$
+But the observed data are random:
+$$
+X_1,\ldots,X_K,\quad A_1,\ldots,A_K,\quad Y
+$$
+Therefore, both parts are random:
+$$
+m_K(\bar x_K)
+$$
+because it is a sample mean, and
+$$
+\phi_K(\bar x_K)
+$$
+because it is built from empirical response-history proportions.
+## Why This Leads to Efficient Inference
+The MOM/G-computation estimator uses the sequential structure of the SMART:
+$$
+\bar X_K \rightarrow Y
+$$
+It does not only ask:
+$$
+\text{Who followed regime }d?
+$$
+It asks:
+$$
+\text{What response histories occur under }d?
+$$
+and
+$$
+\text{What outcome mean corresponds to each history?}
+$$
+When observed and expected allocations agree, this MOM estimator coincides with the semiparametric efficient estimator in this setting.
+
