@@ -461,11 +461,168 @@ E(Y_d\mid \bar X_k,\bar A_{k-1}=\bar d_{k-1})
 \hat\nu_n+\hat\nu_p
 \]</span></p>
 </blockquote>
-<p>where</p>
+<p>The idea: <span class="math display">\[
+\text{total uncertainty}
+=
+\text{uncertainty in outcome means}
++
+\text{penalty for estimated weights}.
+\]</span></p>
+</section>
+<section id="variance-estimators-of-the-estimator-of-the-mean-of-a-dtr-2" class="slide level2">
+<h2>3.4. Variance estimators of the estimator of the mean of a DTR</h2>
+<blockquote>
+<p>Decomposes the ML variance estimator as <span class="math display">\[
+\hat\nu_{ML}
+=
+\hat\nu_n+\hat\nu_p
+\]</span></p>
+</blockquote>
+<ul>
+<li>The first component is</li>
+</ul>
 <p><span class="math display">\[
 \hat\nu_n=\sum_{\bar x_K}\phi_K^2\widehat{\operatorname{Var}}\{m_K(\bar x_K)\}
 \]</span></p>
-<p>is the naive within-history component. It treats the history weights <span class="math inline">\(\phi_K(\bar x_K)\)</span> as if they were known.</p>
+<p>is the naive within-history component. It treats the history weights <span class="math inline">\(\phi_K(\bar x_K)\)</span> as known.</p>
+<ul>
+<li>The second component is</li>
+</ul>
+<p><span class="math display">\[
+\hat\nu_p
+=
+\sum_{\bar x_K}\sum_{\bar x'_K}
+m_K(\bar x_K)m_K(\bar x'_K)
+\widehat{\operatorname{Cov}}\{\phi_K(\bar x_K),\phi_K(\bar x'_K)\}
+\]</span></p>
+<p>Extra variance from estimating the response-history probabilities.</p>
+</section>
+<section id="sample-size-calculations-for-efficient-inference" class="slide level2">
+<h2>3.5. Sample size calculations for efficient inference</h2>
+<div class="big-title">
+<p>How can we calculate the required sample size for SMART design?</p>
+</div>
+</section>
+<section id="sample-size-calculations-for-efficient-inference-1" class="slide level2">
+<h2>3.5. Sample size calculations for efficient inference</h2>
+<h3 id="rewrite-the-variance-formula">Rewrite the variance formula</h3>
+<ul>
+<li>Back to Murphy’s estimator that is defined by an estimating equation:</li>
+</ul>
+<p><span class="math display">\[
+\frac{1}{n}\sum_{i=1}^n U_{\mathrm{opt},i}(\mu_d)=0
+\]</span></p>
+<p><span class="math inline">\(U_{\mathrm{opt},i}\)</span> is the efficient influence-function contribution from subject <span class="math inline">\(i\)</span>.</p>
+<ul>
+<li>The variance of the estimator <span class="math inline">\(V(U_{\mathrm{opt}})\)</span> means the <em>population variance of one subject’s efficient estimating-function contribution.</em></li>
+</ul>
+<blockquote>
+<p>By standard estimating-equation theory, <span class="math display">\[
+\sqrt n(\hat\mu_d-\mu_d)
+\overset{d}{\longrightarrow}
+N\{0,V(U_{\mathrm{opt}})\}
+\]</span></p>
+</blockquote>
+<p><span class="math display">\[
+\operatorname{Var}(\hat\mu_d)
+\approx
+\frac{V(U_{\mathrm{opt}})}{n}
+\]</span></p>
+<p>To choose <span class="math inline">\(n\)</span>, we need an expression for <span class="math inline">\(V(U_{\mathrm{opt}})\)</span> without observing the actual SMART data.</p>
+</section>
+<section id="sample-size-calculations-for-efficient-inference-2" class="slide level2">
+<h2>3.5. Sample size calculations for efficient inference</h2>
+<ul>
+<li>The efficient variance is</li>
+</ul>
+<p><span class="math display">\[
+V(U_{\mathrm{opt}})
+=
+E_d(Y-\mu_d)^2
++
+\sum_{k=1}^K
+E_d\left[
+(1-p_k)P_k^{-1}(Y-\mu_k)^2
+\right].
+\]</span></p>
+<p><span class="math inline">\(E_d\)</span> is calculated under the distribution of <span class="math inline">\(\bar{X}_k\)</span> and <span class="math inline">\(Y\)</span> when all treatments are assigned according to the regime <span class="math inline">\(d\)</span>.</p>
+<ul>
+<li>The second term is the penalty for estimating the history probabilities, which depends on <em>stage-specific residual variation</em> after the trial data are observed.</li>
+</ul>
+<blockquote>
+<p>So for planning, the paper rewrites the <span class="math display">\[
+V(U_{\mathrm{opt}})
+=
+\sigma_Y^2 \times \mathrm{VIF},
+\]</span></p>
+</blockquote>
+<p>where <span class="math inline">\(\sigma_Y^2=\operatorname{Var}_d(Y)=E_d(Y-\mu_d)^2\)</span></p>
+</section>
+<section id="sample-size-calculations-for-efficient-inference-3" class="slide level2">
+<h2>3.5. Sample size calculations for efficient inference</h2>
+<blockquote>
+<p><span class="math display">\[
+V(U_{\mathrm{opt}})
+=
+\sigma_Y^2 \times \mathrm{VIF}.
+\]</span></p>
+</blockquote>
+<p>For a <strong>balanced</strong> SMART, <span class="math display">\[
+P_K=\prod_{k=1}^K p_k, \quad p_k\text{ is constent across decision points within stage k}
+\]</span></p>
+<p><span class="math display">\[
+\mathrm{VIF}=P_K^{-1}
+\left[1-\sum_{k=1}^K c_kR_k^2
+\right],
+\]</span></p>
+<p>where <span class="math display">\[
+c_1=1-P_K,
+\qquad
+c_k=1-P_Kp_1^{-1}\cdots p_{k-1}^{-1}
+\quad \text{for } k=2,\ldots,K.
+\]</span></p>
+<ul>
+<li><p><span class="math inline">\(P_K^{-1}\)</span> is the randomization <em>penalty</em>: only a fraction <span class="math inline">\(P_K\)</span> of subjects are expected to follow regime <span class="math inline">\(d\)</span>.</p></li>
+<li><p><span class="math inline">\(R_k^2\)</span> is the proportion of variance explained by the stage-<span class="math inline">\(k\)</span> information <span class="math inline">\(\bar X_k\)</span> for predicting the <span class="math inline">\(Y\)</span>.</p></li>
+</ul>
+</section>
+<section id="sample-size-calculations-for-efficient-inference-4" class="slide level2">
+<h2>3.5. Sample size calculations for efficient inference</h2>
+<h3 id="homoscedasticity-assumption">Homoscedasticity Assumption</h3>
+<ul>
+<li>For planning, the paper assumes</li>
+</ul>
+<p><span class="math display">\[
+E_d\{(Y-\mu_k)^2\mid \bar X_{d,k}=\bar x_{d,k}\}
+=
+\sigma_{k,d}^2
+\]</span></p>
+<p>The residual variance at stage <span class="math inline">\(k\)</span> does NOT depend on the specific response history.</p>
+<blockquote>
+<p>So although different histories may have different predicted means, they share the same residual variance around those predictions.</p>
+</blockquote>
+<ul>
+<li>Without homoscedasticity, we would need to specify many quantities:</li>
+</ul>
+<p><span class="math display">\[
+\sigma_k^2(\bar x_{d,k})
+\]</span></p>
+<p>one for each possible history given <span class="math inline">\(\bar x_{d,k}\)</span>.</p>
+</section>
+<section id="sample-size-calculations-for-efficient-inference-5" class="slide level2">
+<h2>3.5. Sample size calculations for efficient inference</h2>
+<h3 id="sample-size-formula">Sample Size Formula</h3>
+<blockquote>
+<p>Once the VIF is specified, the usual one-sample t-test formula becomes <span class="math display">\[
+n
+= (z_{\alpha/2}+z_\beta)^2
+\frac{\mathrm{VIF}}{{ES}^2}
+\]</span></p>
+</blockquote>
+<p>where <span class="math display">\[
+ES=\frac{\mu_d-\mu_0}{\sigma_Y}
+\]</span></p>
+<p>is the standardized effect size. <span class="math inline">\(\mu_0\)</span> is the mean outcome under the null hypothesis.</p>
 
 
 </section>

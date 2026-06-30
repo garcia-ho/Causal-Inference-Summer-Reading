@@ -364,10 +364,189 @@ $$
 \hat\nu_n+\hat\nu_p
 $$
 
-where
+The idea:
+$$
+\text{total uncertainty}
+=
+\text{uncertainty in outcome means}
++
+\text{penalty for estimated weights}.
+$$
+
+## 3.4. Variance estimators of the estimator of the mean of a DTR
+
+> Decomposes the ML variance estimator as
+$$
+\hat\nu_{ML}
+=
+\hat\nu_n+\hat\nu_p
+$$
+
+- The first component is
 
 $$
 \hat\nu_n=\sum_{\bar x_K}\phi_K^2\widehat{\operatorname{Var}}\{m_K(\bar x_K)\}
 $$ 
 
 is the naive within-history component. It treats the history weights $\phi_K(\bar x_K)$ as known.
+
+
+
+- The second component is
+
+$$
+\hat\nu_p
+=
+\sum_{\bar x_K}\sum_{\bar x'_K}
+m_K(\bar x_K)m_K(\bar x'_K)
+\widehat{\operatorname{Cov}}\{\phi_K(\bar x_K),\phi_K(\bar x'_K)\}
+$$
+
+Extra variance from estimating the response-history probabilities.
+
+
+
+
+## 3.5. Sample size calculations for efficient inference
+
+::: {.big-title}
+How can we calculate the required sample size for SMART design?
+:::
+
+
+## 3.5. Sample size calculations for efficient inference
+### Rewrite the variance formula
+
+- Back to Murphy's estimator that is defined by an estimating equation:
+
+$$
+\frac{1}{n}\sum_{i=1}^n U_{\mathrm{opt},i}(\mu_d)=0
+$$
+
+   $U_{\mathrm{opt},i}$ is the efficient influence-function contribution from subject $i$. 
+
+- The variance of the estimator $V(U_{\mathrm{opt}})$ means the *population variance of one subject's efficient estimating-function contribution.*
+
+
+> By standard estimating-equation theory,
+$$
+\sqrt n(\hat\mu_d-\mu_d)
+\overset{d}{\longrightarrow}
+N\{0,V(U_{\mathrm{opt}})\}
+$$
+
+$$
+\operatorname{Var}(\hat\mu_d)
+\approx
+\frac{V(U_{\mathrm{opt}})}{n}
+$$
+
+
+To choose $n$, we need an expression for $V(U_{\mathrm{opt}})$ without observing the actual SMART data.
+
+
+## 3.5. Sample size calculations for efficient inference
+
+- The efficient variance is
+
+$$
+V(U_{\mathrm{opt}})
+=
+E_d(Y-\mu_d)^2
++
+\sum_{k=1}^K
+E_d\left[
+(1-p_k)P_k^{-1}(Y-\mu_k)^2
+\right].
+$$
+
+$E_d$ is calculated under the distribution of $\bar{X}_k$ and $Y$ when all treatments are assigned according to the regime $d$.
+
+- The second term is the penalty for estimating the history probabilities, which depends on *stage-specific residual variation* after the trial data are observed.
+
+
+> So for planning, the paper rewrites the 
+$$
+V(U_{\mathrm{opt}})
+=
+\sigma_Y^2 \times \mathrm{VIF},
+$$
+
+where $\sigma_Y^2=\operatorname{Var}_d(Y)=E_d(Y-\mu_d)^2$
+
+
+## 3.5. Sample size calculations for efficient inference
+
+>$$
+>V(U_{\mathrm{opt}})
+>=
+>\sigma_Y^2 \times \mathrm{VIF}.
+>$$
+
+
+
+For a **balanced** SMART,
+$$
+P_K=\prod_{k=1}^K p_k, \quad p_k\text{ is constent across decision points within stage k}
+$$
+
+$$
+\mathrm{VIF}=P_K^{-1}
+\left[1-\sum_{k=1}^K c_kR_k^2
+\right],
+$$
+
+where
+$$
+c_1=1-P_K,
+\qquad
+c_k=1-P_Kp_1^{-1}\cdots p_{k-1}^{-1}
+\quad \text{for } k=2,\ldots,K.
+$$
+
+
+- $P_K^{-1}$ is the randomization *penalty*: only a fraction $P_K$ of subjects are expected to follow regime $d$.
+
+- $R_k^2$ is the proportion of variance explained by the stage-$k$ information $\bar X_k$ for predicting the $Y$.
+
+## 3.5. Sample size calculations for efficient inference
+### Homoscedasticity Assumption
+
+- For planning, the paper assumes
+
+$$
+E_d\{(Y-\mu_k)^2\mid \bar X_{d,k}=\bar x_{d,k}\}
+=
+\sigma_{k,d}^2
+$$
+
+The residual variance at stage $k$ does NOT depend on the specific response history.
+
+> So although different histories may have different predicted means, they share the same residual variance around those predictions.
+
+
+- Without homoscedasticity, we would need to specify many quantities:
+
+$$
+\sigma_k^2(\bar x_{d,k})
+$$
+
+one for each possible history given $\bar x_{d,k}$.
+
+
+## 3.5. Sample size calculations for efficient inference
+### Sample Size Formula
+> Once the VIF is specified, the usual one-sample t-test formula becomes
+$$
+n
+= (z_{\alpha/2}+z_\beta)^2
+\frac{\mathrm{VIF}}{{ES}^2}
+$$
+
+where
+$$
+ES=\frac{\mu_d-\mu_0}{\sigma_Y}
+$$
+
+is the standardized effect size. $\mu_0$ is the mean outcome under the null hypothesis.
+
