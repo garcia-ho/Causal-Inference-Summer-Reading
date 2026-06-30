@@ -15,18 +15,17 @@ format:
     footer: "SMART Design"
     center: false
 ---
-## 
+
 
 ::: {.big-title}
-Chapter 3:
-
- Efficient design for clinically relevant intent-to-treat comparisons
+# Chapter 3
+  Efficient design for clinically relevant intent-to-treat comparisons
 :::
 
 
-## 
+
 ::: {.big-title}
-3.1. Design Framework
+## 3.1. Design Framework
 :::
 
 
@@ -83,76 +82,65 @@ $$
 p_k(d_k\mid \bar X_k,\bar A_{k-1})
 $$
 
-This is the probability that a subject with history $(\bar X_k,\bar A_{k-1})$ receives the treatment required by regime $d$ at stage $k$.
+Probability that a subject with history $(\bar X_k,\bar A_{k-1})$ receives the treatment required by regime $d$ at stage $k$.
 
-- The cumulative probability of following regime $d$ through stage $k$ is
+- The *cumulative probability* of following regime $d$ through stage $k$ is
 
 $$
 P_k(\bar X_k)=\prod_{j=1}^k p_j(d_j\mid \bar X_j,\bar A_{j-1})
 $$
 
-## 3.1. Design Framework：Regime-Consistent Subjects
-Define
+
+
+## 3.1. Design Framework：Estimand
+
+- Define regime adherence indicator $D_k$ as
+
 $$
 D_k=\prod_{j=1}^k I\{A_j=d_j(\bar X_j,\bar A_{j-1})\}
 $$
-Then
-$$
-D_k=1
-$$
-means the subject has followed regime $d$ through stage $k$.
-At the final stage,
-$$
-D_K=1
-$$
-means the subject is fully consistent with regime $d$.
-## Estimand
-For a regime
-$$
-d=(d_1,\ldots,d_K)
-$$
-the target estimand is
+
+  $D_k=1$ means the subject has followed regime $d$ through stage $k$.
+
+- For a DTR $d=(d_1,\ldots,d_K)$, the target estimand is:
 $$
 \mu_d=E(Y_d)
 $$
 where $Y_d$ is the final outcome that would be observed if the subject followed regime $d$.
-For comparing two embedded regimes, the main contrast is
-$$
-\mu_d-\mu_{d^*}
-$$
 
-## Transition: Estimating $\mu_d$
+> How Do We Estimate the Mean Outcome Under a Regime?
+
+
 ::: {.big-title}
-How Do We Estimate the Mean Outcome Under a Regime?
+## 3.2. Efficient inference for SMART designs
 :::
-## A Simple Starting Point: IPW
-One direct estimator is inverse probability weighting:
+
+## 3.2. Efficient inference: IPW
+
+- One direct estimator is inverse probability weighting (IPW):
+
 $$
 \hat\mu_d^{IPW}
 =
 \frac{1}{n}\sum_{i=1}^n
-\frac{D_{K,i}}{P_{K,i}}Y_i
+\frac{D_{K,i}}{P_{K,i}}Y_i,
 $$
-This uses subjects who actually followed regime $d$ and weights them by the inverse probability of following that regime.
-Intuition:
-$$
-\text{Rare treatment paths receive larger weights.}
-$$
-## Limitation of Simple IPW
-IPW uses the final outcomes of regime-consistent subjects:
-$$
-D_{K,i}=1
-$$
-but it does not directly use the structure of the response history
+
+where $D_{K,i}$ is the regime adherence indicator and $P_{K,i}$ is the cumulative probability of following regime $d$ for subject $i$.
+
+> Limitation:
+>
+> IPW only uses the final outcomes of regime-consistent subjects $D_{K,i}=1$ but ignore structure of the response history
 $$
 \bar X_K=(X_1,\ldots,X_K)
 $$
-The SMART design produces intermediate information, and this information can improve estimation of
-$$
-\mu_d
-$$
-## G-Computation Identity
-The regime mean can be written as
+
+
+
+## 3.2. Efficient inference: G-Computation (MoM)
+
+- The regime mean can be written as
+
 $$
 \mu_d
 =
@@ -160,141 +148,226 @@ $$
 E(Y_d\mid \bar X_K=\bar x_K)
 P(\bar X_K=\bar x_K\mid d)
 $$
-This is the sequential version of the ordinary identity:
+
+This is the sequential version of $E(Y)=\sum_x E(Y\mid X=x)P(X=x)$. $$X$ is now a whole treatment-response history.
+
+> **G-Computation (MoM)** estimator is denoted as
 $$
-E(Y)=\sum_x E(Y\mid X=x)P(X=x)
-$$
-The difference is that $X$ is now a whole treatment-response history.
-## MOM / G-Computation Estimator
-The paper writes the estimator as
-$$
-\hat\mu_d
+\hat{\mu}_d
 =
 \sum_{\bar x_K}
 \phi_K(\bar x_K)m_K(\bar x_K)
 $$
-where
-$$
-m_K(\bar x_K)
-$$
-is the sample mean of $Y$ among subjects who followed regime $d$ and had history $\bar X_K=\bar x_K$.
-Also,
-$$
-\phi_K(\bar x_K)
-$$
-estimates the probability of history $\bar x_K$ under regime $d$.
-## Meaning of $m_K(\bar x_K)$
-For each possible history $\bar x_K$,
-$$
-m_K(\bar x_K)
-\approx
-E(Y_d\mid \bar X_K=\bar x_K)
-$$
-It is estimated nonparametrically by the sample mean:
+
+- $m_K(\bar x_K)$ is the sample mean of $Y$ among subjects who followed regime $d$ and had history $\bar x_K$.
+
+
+- $\phi_K(\bar x_K)$ estimates the probability of history $\bar x_K$ under regime $d$.
+
+## 3.2. Efficient inference: G-Computation (MoM)
+
+1.  For each possible history $\bar x_K$, $m_K(\bar x_K)$ is the sample mean:
+
 $$
 m_K(\bar x_K)
 =
 \frac{
 \sum_i I(D_{K,i}=1,\bar X_{K,i}=\bar x_K)Y_i
 }{
-\sum_i I(D_{K,i}=1,\bar X_{K,i}=\bar x_K)
-}
+\sum_i I(D_{K,i}=1,\bar X_{K,i}=\bar x_K)} \quad \text{estimates } E(Y_d\mid \bar X_K=\bar x_K)
 $$
-## Meaning of $\phi_K(\bar x_K)$
-The history probability is estimated as
+
+
+2. The history probability is estimated as
+
 $$
 \phi_K(\bar x_K)
 =
-\prod_{k=1}^K f_k(\bar x_K)
+\prod_{k=1}^K f_k(\bar x_K) \quad \text{estimates } P(\bar X_K=\bar x_K\mid d)
 $$
-where $f_k$ is the empirical conditional response rate at stage $k$.
-Intuitively,
+
+  where $f_k$ is the empirical conditional response rate at stage $k$.
+
+- So the G-Computation estimator directly estimates
+
 $$
-\phi_K(\bar x_K)
-\approx
+\mu_d
+=
+\sum_{\bar x_K}
+E(Y_d\mid \bar X_K=\bar x_K)
 P(\bar X_K=\bar x_K\mid d)
 $$
-So the estimator combines:
-$$
-\text{history-specific outcome mean}
-\times
-\text{history probability under the regime}
-$$
-## Simple Two-Stage Example
-Suppose there are two response states:
-$$
-X_1\in\{0,1\}, \qquad X_2\in\{0,1\}
-$$
-For a regime $d$, the possible histories are:
-$$
-(0,0),(0,1),(1,0),(1,1)
-$$
-The G-computation estimator is
-$$
-\hat\mu_d
-=
-\phi(0,0)m(0,0)
-+
-\phi(0,1)m(0,1)
-+
-\phi(1,0)m(1,0)
-+
-\phi(1,1)m(1,1)
-$$
-## Example with Numbers
-Suppose the estimated history probabilities are
-$$
-\phi(0,0)=0.30,\quad \phi(0,1)=0.20,\quad \phi(1,0)=0.25,\quad \phi(1,1)=0.25
-$$
-and the outcome means are
-$$
-m(0,0)=10,\quad m(0,1)=14,\quad m(1,0)=12,\quad m(1,1)=18
-$$
-Then
-$$
-\hat\mu_d
-=
-0.30(10)+0.20(14)+0.25(12)+0.25(18)
-$$
-$$
-\hat\mu_d
-=
-13.3
-$$
-## What Is Random in $\hat\mu_d$?
-The SMART design fixes the randomization probabilities:
+
+## 3.2. Efficient inference:  What Is Random in $\hat\mu_d$?
+- The SMART design *fixes* the randomization probabilities:
+
 $$
 p_k(d_k\mid \bar X_k,\bar A_{k-1})
 $$
+
 But the observed data are random:
 $$
 X_1,\ldots,X_K,\quad A_1,\ldots,A_K,\quad Y
 $$
-Therefore, both parts are random:
+Therefore, both the outcome sample mean and the history proportion are random:
 $$
-m_K(\bar x_K)
+m_K(\bar x_K) \quad \phi_K(\bar x_K)
 $$
-because it is a sample mean, and
-$$
-\phi_K(\bar x_K)
-$$
-because it is built from empirical response-history proportions.
-## Why This Leads to Efficient Inference
-The MOM/G-computation estimator uses the sequential structure of the SMART:
-$$
-\bar X_K \rightarrow Y
-$$
-It does not only ask:
-$$
-\text{Who followed regime }d?
-$$
-It asks:
-$$
-\text{What response histories occur under }d?
-$$
-and
-$$
-\text{What outcome mean corresponds to each history?}
-$$
-When observed and expected allocations agree, this MOM estimator coincides with the semiparametric efficient estimator in this setting.
 
+
+
+## 3.2. Efficient inference: A Two-Stage Example
+- Suppose all patients start with treatment $A$.
+After 12 weeks, define
+  1. $X=1$ if the patient does not recover.
+  2. $X=0$ if the patient recovers.
+
+Consider the dynamic treatment regime $d$:
+
+$$
+d:
+\begin{cases}
+\text{if }X=1,\text{ switch to }B,\\
+\text{if }X=0,\text{ reduce the dose of }A.
+\end{cases}
+$$
+
+
+- For this regime, the regime mean is $\mu_d=E(Y_d)$, which is the mean final outcome if everyone followed this rule d
+
+**G-computation**:
+
+$$
+\hat\mu_d
+=
+\hat P(X=1\mid d)m(X=1)
++
+\hat P(X=0\mid d)m(X=0)
+$$
+
+
+$m(X=1)$ is the sample mean outcome among nonresponders who were randomized to $B$.
+
+$m(X=0)$ is the sample mean outcome among responders who were randomized to reduce $A$.
+
+
+
+## 3.3. From MOM to Murphy's Efficient Estimator
+::: {.big-title}
+Why Is This MOM Estimator Efficient?
+:::
+
+## 3.3. From MOM to Murphy's Efficient Estimator 
+
+- *Murphy's optimal estimator* is written through an efficient estimating equation:
+
+$$
+\frac{1}{n}\sum_{i=1}^n U_{\text{opt},i}=0
+$$
+
+where
+$$
+\begin{aligned}
+U_{\mathrm{opt},i}(\mu_d)
+&=
+D_{K,i}P_{K,i}^{-1}
+\{Y_i-\mu_K(\bar X_{K,i},\bar d_{K-1})\} \\
+&\quad+
+\sum_{k=1}^{K-1}
+D_{k,i}P_{k,i}^{-1}
+\{\mu_{k+1}(\bar X_{k+1,i},\bar d_k)-\mu_k(\bar X_{k,i},\bar d_{k-1})\} \\
+&\quad+
+\{\mu_1(X_{1,i})-\mu_d\}.
+\end{aligned}
+$$
+
+- $\mu_k(\bar X_k,\bar d_{k-1})$ is the *predicted final outcome* under regime $d$, given all information at stage $k$. $D_k$ is the regime adherence indicator and $P_k$ is the cumulative probability of following regime $d$.
+
+
+- The final residual $Y-\mu_K(\bar X_K,\bar d_{K-1})$ uses subjects who fully followed regime $d$.
+
+> It has the smallest variance among the class of all regular asymptotically linear estimators.
+
+
+
+## 3.3. From MOM to Murphy's Efficient Estimator 
+###  Relationship Between Murphy's Estimator and MOM
+
+- Murphy's formula defines the efficient estimator through the estimating equation:
+
+$$
+\frac{1}{n}\sum_{i=1}^n U_{\mathrm{opt},i}(\mu_d)=0
+$$
+
+The estimating function $U_{opt}$ contains nuisance functions:
+
+$$
+\mu_k(\bar X_k,\bar d_{k-1})
+=
+E(Y_d\mid \bar X_k,\bar A_{k-1}=\bar d_{k-1})
+$$
+
+
+- MOM / G-computation can also estimate each conditional mean $\mu_k$. Starting from a current history $\bar x_k$, we *average over the possible future histories* after stage k:
+
+$$
+\hat\mu_k(\bar x_k,\bar d_{k-1})
+=
+\sum_{\bar {x}_{k+1:K}}
+\hat{P}(\bar X_{k+1:K}=\bar x_{k+1:K}\mid \bar x_k,d)
+\hat{E}(Y_d\mid \bar X_K=\bar x_K)
+$$
+
+> G-computation provides nonparametric plug-in estimates for the conditional predictions required in Murphy's formula.
+
+## 3.3. From MOM to Murphy's Efficient Estimator 
+###  Relationship Between Murphy's Estimator and MOM
+
+- After plugging the G-computation estimates of the $\mu_k$'s into Murphy's efficient estimating equation, the solution for $\mu_d$ simplifies to
+
+$$
+\hat{\mu}_d
+=
+\sum_{\bar{x}_K}
+\phi_K(\bar{x}_K)m_K(\bar{x}_K)
+$$
+
+This is exactly the MOM / G-computation estimator for the regime mean $\mu_d$.
+
+- *In discrete SMART setting*, MOM coincides with the semiparametric efficient estimator.
+
+> This equivalence is especially clean when observed allocations agree with the planned randomization probabilities.
+
+
+## 3.4. Variance estimators of the estimator of the mean of a DTR
+::: {.big-title}
+How can we estimate $\operatorname{Var}(\hat\mu_d)$?
+:::
+
+## 3.4. Variance estimators of the estimator of the mean of a DTR
+
+$$
+\hat\mu_d
+=
+\sum_{\bar x_K}
+\phi_K(\bar x_K)m_K(\bar x_K),
+$$
+
+This is also the *Maximum Likelihood (ML)* estimator for the regime mean $\mu_d$.
+
+- The uncertainty comes from both the sample mean and the history proportion, which motivates the *ANOVA-style* variance decomposition.
+
+> Decomposes the ML variance estimator as
+$$
+\hat\nu_{ML}
+=
+\hat\nu_n+\hat\nu_p
+$$
+
+where
+
+$$
+\hat\nu_n=\sum_{\bar x_K}\phi_K^2\widehat{\operatorname{Var}}\{m_K(\bar x_K)\}
+$$ 
+
+is the naive within-history component. It treats the history weights $\phi_K(\bar x_K)$ as known.

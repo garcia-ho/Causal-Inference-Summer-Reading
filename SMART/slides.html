@@ -142,18 +142,13 @@ Jiashan He
 </div>
 
 </section>
-<section id="section" class="slide level2">
-<h2></h2>
-<div class="big-title">
-<p>Chapter 3:</p>
+<section id="chapter-3" class="title-slide slide level1 big-title center">
+<h1>Chapter 3</h1>
 <p>Efficient design for clinically relevant intent-to-treat comparisons</p>
-</div>
 </section>
-<section id="section-1" class="slide level2">
-<h2></h2>
-<div class="big-title">
-<p>3.1. Design Framework</p>
-</div>
+
+<section id="design-framework" class="slide level2 big-title">
+<h2>3.1. Design Framework</h2>
 </section>
 <section id="design-frameworkfrom-standard-trials-to-smart" class="slide level2">
 <h2>3.1. Design Framework：From Standard Trials to SMART</h2>
@@ -199,140 +194,278 @@ a_k=d_k(h_k)
 <section id="design-frameworkrandomization-probabilities" class="slide level2">
 <h2>3.1. Design Framework：Randomization Probabilities</h2>
 <ul>
-<li>At each stage, the SMART protocol <span class="math inline">\(fixes\)</span> the randomization probability:</li>
+<li>At each stage, the SMART protocol <em>fixes</em> the randomization probability:</li>
 </ul>
 <p><span class="math display">\[
 p_k(d_k\mid \bar X_k,\bar A_{k-1})
 \]</span></p>
-<p>This is the probability that a subject with history <span class="math inline">\((\bar X_k,\bar A_{k-1})\)</span> receives the treatment required by regime <span class="math inline">\(d\)</span> at stage <span class="math inline">\(k\)</span>.</p>
+<p>Probability that a subject with history <span class="math inline">\((\bar X_k,\bar A_{k-1})\)</span> receives the treatment required by regime <span class="math inline">\(d\)</span> at stage <span class="math inline">\(k\)</span>.</p>
 <ul>
-<li>The cumulative probability of following regime <span class="math inline">\(d\)</span> through stage <span class="math inline">\(k\)</span> is</li>
+<li>The <em>cumulative probability</em> of following regime <span class="math inline">\(d\)</span> through stage <span class="math inline">\(k\)</span> is</li>
 </ul>
 <p><span class="math display">\[
 P_k(\bar X_k)=\prod_{j=1}^k p_j(d_j\mid \bar X_j,\bar A_{j-1})
 \]</span></p>
 </section>
-<section id="design-frameworkregime-consistent-subjects" class="slide level2">
-<h2>3.1. Design Framework：Regime-Consistent Subjects</h2>
-<p>Define <span class="math display">\[
+<section id="design-frameworkestimand" class="slide level2">
+<h2>3.1. Design Framework：Estimand</h2>
+<ul>
+<li>Define regime adherence indicator <span class="math inline">\(D_k\)</span> as</li>
+</ul>
+<p><span class="math display">\[
 D_k=\prod_{j=1}^k I\{A_j=d_j(\bar X_j,\bar A_{j-1})\}
-\]</span> Then <span class="math display">\[
-D_k=1
-\]</span> means the subject has followed regime <span class="math inline">\(d\)</span> through stage <span class="math inline">\(k\)</span>. At the final stage, <span class="math display">\[
-D_K=1
-\]</span> means the subject is fully consistent with regime <span class="math inline">\(d\)</span>. ## Estimand For a regime <span class="math display">\[
-d=(d_1,\ldots,d_K)
-\]</span> the target estimand is <span class="math display">\[
-\mu_d=E(Y_d)
-\]</span> where <span class="math inline">\(Y_d\)</span> is the final outcome that would be observed if the subject followed regime <span class="math inline">\(d\)</span>. For comparing two embedded regimes, the main contrast is <span class="math display">\[
-\mu_d-\mu_{d^*}
 \]</span></p>
-</section>
-<section id="transition-estimating-mu_d" class="slide level2">
-<h2>Transition: Estimating <span class="math inline">\(\mu_d\)</span></h2>
-<div class="big-title">
+<p><span class="math inline">\(D_k=1\)</span> means the subject has followed regime <span class="math inline">\(d\)</span> through stage <span class="math inline">\(k\)</span>.</p>
+<ul>
+<li>For a DTR <span class="math inline">\(d=(d_1,\ldots,d_K)\)</span>, the target estimand is: <span class="math display">\[
+\mu_d=E(Y_d)
+\]</span> where <span class="math inline">\(Y_d\)</span> is the final outcome that would be observed if the subject followed regime <span class="math inline">\(d\)</span>.</li>
+</ul>
+<blockquote>
 <p>How Do We Estimate the Mean Outcome Under a Regime?</p>
-</div>
+</blockquote>
 </section>
-<section id="a-simple-starting-point-ipw" class="slide level2">
-<h2>A Simple Starting Point: IPW</h2>
-<p>One direct estimator is inverse probability weighting: <span class="math display">\[
+<section id="efficient-inference-for-smart-designs" class="slide level2 big-title">
+<h2>3.2. Efficient inference for SMART designs</h2>
+</section>
+<section id="efficient-inference-ipw" class="slide level2">
+<h2>3.2. Efficient inference: IPW</h2>
+<ul>
+<li>One direct estimator is inverse probability weighting (IPW):</li>
+</ul>
+<p><span class="math display">\[
 \hat\mu_d^{IPW}
 =
 \frac{1}{n}\sum_{i=1}^n
-\frac{D_{K,i}}{P_{K,i}}Y_i
-\]</span> This uses subjects who actually followed regime <span class="math inline">\(d\)</span> and weights them by the inverse probability of following that regime. Intuition: <span class="math display">\[
-\text{Rare treatment paths receive larger weights.}
-\]</span> ## Limitation of Simple IPW IPW uses the final outcomes of regime-consistent subjects: <span class="math display">\[
-D_{K,i}=1
-\]</span> but it does not directly use the structure of the response history <span class="math display">\[
+\frac{D_{K,i}}{P_{K,i}}Y_i,
+\]</span></p>
+<p>where <span class="math inline">\(D_{K,i}\)</span> is the regime adherence indicator and <span class="math inline">\(P_{K,i}\)</span> is the cumulative probability of following regime <span class="math inline">\(d\)</span> for subject <span class="math inline">\(i\)</span>.</p>
+<blockquote>
+<p>Limitation:</p>
+<p>IPW only uses the final outcomes of regime-consistent subjects <span class="math inline">\(D_{K,i}=1\)</span> but ignore structure of the response history <span class="math display">\[
 \bar X_K=(X_1,\ldots,X_K)
-\]</span> The SMART design produces intermediate information, and this information can improve estimation of <span class="math display">\[
-\mu_d
-\]</span> ## G-Computation Identity The regime mean can be written as <span class="math display">\[
+\]</span></p>
+</blockquote>
+</section>
+<section id="efficient-inference-g-computation-mom" class="slide level2">
+<h2>3.2. Efficient inference: G-Computation (MoM)</h2>
+<ul>
+<li>The regime mean can be written as</li>
+</ul>
+<p><span class="math display">\[
 \mu_d
 =
 \sum_{\bar x_K}
 E(Y_d\mid \bar X_K=\bar x_K)
 P(\bar X_K=\bar x_K\mid d)
-\]</span> This is the sequential version of the ordinary identity: <span class="math display">\[
-E(Y)=\sum_x E(Y\mid X=x)P(X=x)
-\]</span> The difference is that <span class="math inline">\(X\)</span> is now a whole treatment-response history. ## MOM / G-Computation Estimator The paper writes the estimator as <span class="math display">\[
-\hat\mu_d
+\]</span></p>
+<p>This is the sequential version of <span class="math inline">\(E(Y)=\sum_x E(Y\mid X=x)P(X=x)\)</span>. $<span class="math inline">\(X\)</span> is now a whole treatment-response history.</p>
+<blockquote>
+<p><strong>G-Computation (MoM)</strong> estimator is denoted as <span class="math display">\[
+\hat{\mu}_d
 =
 \sum_{\bar x_K}
 \phi_K(\bar x_K)m_K(\bar x_K)
-\]</span> where <span class="math display">\[
-m_K(\bar x_K)
-\]</span> is the sample mean of <span class="math inline">\(Y\)</span> among subjects who followed regime <span class="math inline">\(d\)</span> and had history <span class="math inline">\(\bar X_K=\bar x_K\)</span>. Also, <span class="math display">\[
-\phi_K(\bar x_K)
-\]</span> estimates the probability of history <span class="math inline">\(\bar x_K\)</span> under regime <span class="math inline">\(d\)</span>. ## Meaning of <span class="math inline">\(m_K(\bar x_K)\)</span> For each possible history <span class="math inline">\(\bar x_K\)</span>, <span class="math display">\[
-m_K(\bar x_K)
-\approx
-E(Y_d\mid \bar X_K=\bar x_K)
-\]</span> It is estimated nonparametrically by the sample mean: <span class="math display">\[
+\]</span></p>
+</blockquote>
+<ul>
+<li><p><span class="math inline">\(m_K(\bar x_K)\)</span> is the sample mean of <span class="math inline">\(Y\)</span> among subjects who followed regime <span class="math inline">\(d\)</span> and had history <span class="math inline">\(\bar x_K\)</span>.</p></li>
+<li><p><span class="math inline">\(\phi_K(\bar x_K)\)</span> estimates the probability of history <span class="math inline">\(\bar x_K\)</span> under regime <span class="math inline">\(d\)</span>.</p></li>
+</ul>
+</section>
+<section id="efficient-inference-g-computation-mom-1" class="slide level2">
+<h2>3.2. Efficient inference: G-Computation (MoM)</h2>
+<ol type="1">
+<li>For each possible history <span class="math inline">\(\bar x_K\)</span>, <span class="math inline">\(m_K(\bar x_K)\)</span> is the sample mean:</li>
+</ol>
+<p><span class="math display">\[
 m_K(\bar x_K)
 =
 \frac{
 \sum_i I(D_{K,i}=1,\bar X_{K,i}=\bar x_K)Y_i
 }{
-\sum_i I(D_{K,i}=1,\bar X_{K,i}=\bar x_K)
-}
-\]</span> ## Meaning of <span class="math inline">\(\phi_K(\bar x_K)\)</span> The history probability is estimated as <span class="math display">\[
+\sum_i I(D_{K,i}=1,\bar X_{K,i}=\bar x_K)} \quad \text{estimates } E(Y_d\mid \bar X_K=\bar x_K)
+\]</span></p>
+<ol start="2" type="1">
+<li>The history probability is estimated as</li>
+</ol>
+<p><span class="math display">\[
 \phi_K(\bar x_K)
 =
-\prod_{k=1}^K f_k(\bar x_K)
-\]</span> where <span class="math inline">\(f_k\)</span> is the empirical conditional response rate at stage <span class="math inline">\(k\)</span>. Intuitively, <span class="math display">\[
-\phi_K(\bar x_K)
-\approx
+\prod_{k=1}^K f_k(\bar x_K) \quad \text{estimates } P(\bar X_K=\bar x_K\mid d)
+\]</span></p>
+<p>where <span class="math inline">\(f_k\)</span> is the empirical conditional response rate at stage <span class="math inline">\(k\)</span>.</p>
+<ul>
+<li>So the G-Computation estimator directly estimates</li>
+</ul>
+<p><span class="math display">\[
+\mu_d
+=
+\sum_{\bar x_K}
+E(Y_d\mid \bar X_K=\bar x_K)
 P(\bar X_K=\bar x_K\mid d)
-\]</span> So the estimator combines: <span class="math display">\[
-\text{history-specific outcome mean}
-\times
-\text{history probability under the regime}
-\]</span> ## Simple Two-Stage Example Suppose there are two response states: <span class="math display">\[
-X_1\in\{0,1\}, \qquad X_2\in\{0,1\}
-\]</span> For a regime <span class="math inline">\(d\)</span>, the possible histories are: <span class="math display">\[
-(0,0),(0,1),(1,0),(1,1)
-\]</span> The G-computation estimator is <span class="math display">\[
-\hat\mu_d
-=
-\phi(0,0)m(0,0)
-+
-\phi(0,1)m(0,1)
-+
-\phi(1,0)m(1,0)
-+
-\phi(1,1)m(1,1)
-\]</span> ## Example with Numbers Suppose the estimated history probabilities are <span class="math display">\[
-\phi(0,0)=0.30,\quad \phi(0,1)=0.20,\quad \phi(1,0)=0.25,\quad \phi(1,1)=0.25
-\]</span> and the outcome means are <span class="math display">\[
-m(0,0)=10,\quad m(0,1)=14,\quad m(1,0)=12,\quad m(1,1)=18
-\]</span> Then <span class="math display">\[
-\hat\mu_d
-=
-0.30(10)+0.20(14)+0.25(12)+0.25(18)
-\]</span> <span class="math display">\[
-\hat\mu_d
-=
-13.3
-\]</span> ## What Is Random in <span class="math inline">\(\hat\mu_d\)</span>? The SMART design fixes the randomization probabilities: <span class="math display">\[
+\]</span></p>
+</section>
+<section id="efficient-inference-what-is-random-in-hatmu_d" class="slide level2">
+<h2>3.2. Efficient inference: What Is Random in <span class="math inline">\(\hat\mu_d\)</span>?</h2>
+<ul>
+<li>The SMART design <em>fixes</em> the randomization probabilities:</li>
+</ul>
+<p><span class="math display">\[
 p_k(d_k\mid \bar X_k,\bar A_{k-1})
-\]</span> But the observed data are random: <span class="math display">\[
+\]</span></p>
+<p>But the observed data are random: <span class="math display">\[
 X_1,\ldots,X_K,\quad A_1,\ldots,A_K,\quad Y
-\]</span> Therefore, both parts are random: <span class="math display">\[
-m_K(\bar x_K)
-\]</span> because it is a sample mean, and <span class="math display">\[
-\phi_K(\bar x_K)
-\]</span> because it is built from empirical response-history proportions. ## Why This Leads to Efficient Inference The MOM/G-computation estimator uses the sequential structure of the SMART: <span class="math display">\[
-\bar X_K \rightarrow Y
-\]</span> It does not only ask: <span class="math display">\[
-\text{Who followed regime }d?
-\]</span> It asks: <span class="math display">\[
-\text{What response histories occur under }d?
-\]</span> and <span class="math display">\[
-\text{What outcome mean corresponds to each history?}
-\]</span> When observed and expected allocations agree, this MOM estimator coincides with the semiparametric efficient estimator in this setting.</p>
+\]</span> Therefore, both the outcome sample mean and the history proportion are random: <span class="math display">\[
+m_K(\bar x_K) \quad \phi_K(\bar x_K)
+\]</span></p>
+</section>
+<section id="efficient-inference-a-two-stage-example" class="slide level2">
+<h2>3.2. Efficient inference: A Two-Stage Example</h2>
+<ul>
+<li>Suppose all patients start with treatment <span class="math inline">\(A\)</span>. After 12 weeks, define
+<ol type="1">
+<li><span class="math inline">\(X=1\)</span> if the patient does not recover.</li>
+<li><span class="math inline">\(X=0\)</span> if the patient recovers.</li>
+</ol></li>
+</ul>
+<p>Consider the dynamic treatment regime <span class="math inline">\(d\)</span>:</p>
+<p><span class="math display">\[
+d:
+\begin{cases}
+\text{if }X=1,\text{ switch to }B,\\
+\text{if }X=0,\text{ reduce the dose of }A.
+\end{cases}
+\]</span></p>
+<ul>
+<li>For this regime, the regime mean is <span class="math inline">\(\mu_d=E(Y_d)\)</span>, which is the mean final outcome if everyone followed this rule d</li>
+</ul>
+<p><strong>G-computation</strong>:</p>
+<p><span class="math display">\[
+\hat\mu_d
+=
+\hat P(X=1\mid d)m(X=1)
++
+\hat P(X=0\mid d)m(X=0)
+\]</span></p>
+<p><span class="math inline">\(m(X=1)\)</span> is the sample mean outcome among nonresponders who were randomized to <span class="math inline">\(B\)</span>.</p>
+<p><span class="math inline">\(m(X=0)\)</span> is the sample mean outcome among responders who were randomized to reduce <span class="math inline">\(A\)</span>.</p>
+</section>
+<section id="from-mom-to-murphys-efficient-estimator" class="slide level2">
+<h2>3.3. From MOM to Murphy’s Efficient Estimator</h2>
+<div class="big-title">
+<p>Why Is This MOM Estimator Efficient?</p>
+</div>
+</section>
+<section id="from-mom-to-murphys-efficient-estimator-1" class="slide level2">
+<h2>3.3. From MOM to Murphy’s Efficient Estimator</h2>
+<ul>
+<li><em>Murphy’s optimal estimator</em> is written through an efficient estimating equation:</li>
+</ul>
+<p><span class="math display">\[
+\frac{1}{n}\sum_{i=1}^n U_{\text{opt},i}=0
+\]</span></p>
+<p>where <span class="math display">\[
+\begin{aligned}
+U_{\mathrm{opt},i}(\mu_d)
+&amp;=
+D_{K,i}P_{K,i}^{-1}
+\{Y_i-\mu_K(\bar X_{K,i},\bar d_{K-1})\} \\
+&amp;\quad+
+\sum_{k=1}^{K-1}
+D_{k,i}P_{k,i}^{-1}
+\{\mu_{k+1}(\bar X_{k+1,i},\bar d_k)-\mu_k(\bar X_{k,i},\bar d_{k-1})\} \\
+&amp;\quad+
+\{\mu_1(X_{1,i})-\mu_d\}.
+\end{aligned}
+\]</span></p>
+<ul>
+<li><p><span class="math inline">\(\mu_k(\bar X_k,\bar d_{k-1})\)</span> is the <em>predicted final outcome</em> under regime <span class="math inline">\(d\)</span>, given all information at stage <span class="math inline">\(k\)</span>. <span class="math inline">\(D_k\)</span> is the regime adherence indicator and <span class="math inline">\(P_k\)</span> is the cumulative probability of following regime <span class="math inline">\(d\)</span>.</p></li>
+<li><p>The final residual <span class="math inline">\(Y-\mu_K(\bar X_K,\bar d_{K-1})\)</span> uses subjects who fully followed regime <span class="math inline">\(d\)</span>.</p></li>
+</ul>
+<blockquote>
+<p>It has the smallest variance among the class of all regular asymptotically linear estimators.</p>
+</blockquote>
+</section>
+<section id="from-mom-to-murphys-efficient-estimator-2" class="slide level2">
+<h2>3.3. From MOM to Murphy’s Efficient Estimator</h2>
+<h3 id="relationship-between-murphys-estimator-and-mom">Relationship Between Murphy’s Estimator and MOM</h3>
+<ul>
+<li>Murphy’s formula defines the efficient estimator through the estimating equation:</li>
+</ul>
+<p><span class="math display">\[
+\frac{1}{n}\sum_{i=1}^n U_{\mathrm{opt},i}(\mu_d)=0
+\]</span></p>
+<p>The estimating function <span class="math inline">\(U_{opt}\)</span> contains nuisance functions:</p>
+<p><span class="math display">\[
+\mu_k(\bar X_k,\bar d_{k-1})
+=
+E(Y_d\mid \bar X_k,\bar A_{k-1}=\bar d_{k-1})
+\]</span></p>
+<ul>
+<li>MOM / G-computation can also estimate each conditional mean <span class="math inline">\(\mu_k\)</span>. Starting from a current history <span class="math inline">\(\bar x_k\)</span>, we <em>average over the possible future histories</em> after stage k:</li>
+</ul>
+<p><span class="math display">\[
+\hat\mu_k(\bar x_k,\bar d_{k-1})
+=
+\sum_{\bar {x}_{k+1:K}}
+\hat{P}(\bar X_{k+1:K}=\bar x_{k+1:K}\mid \bar x_k,d)
+\hat{E}(Y_d\mid \bar X_K=\bar x_K)
+\]</span></p>
+<blockquote>
+<p>G-computation provides nonparametric plug-in estimates for the conditional predictions required in Murphy’s formula.</p>
+</blockquote>
+</section>
+<section id="from-mom-to-murphys-efficient-estimator-3" class="slide level2">
+<h2>3.3. From MOM to Murphy’s Efficient Estimator</h2>
+<h3 id="relationship-between-murphys-estimator-and-mom-1">Relationship Between Murphy’s Estimator and MOM</h3>
+<ul>
+<li>After plugging the G-computation estimates of the <span class="math inline">\(\mu_k\)</span>’s into Murphy’s efficient estimating equation, the solution for <span class="math inline">\(\mu_d\)</span> simplifies to</li>
+</ul>
+<p><span class="math display">\[
+\hat{\mu}_d
+=
+\sum_{\bar{x}_K}
+\phi_K(\bar{x}_K)m_K(\bar{x}_K)
+\]</span></p>
+<p>This is exactly the MOM / G-computation estimator for the regime mean <span class="math inline">\(\mu_d\)</span>.</p>
+<ul>
+<li><em>In discrete SMART setting</em>, MOM coincides with the semiparametric efficient estimator.</li>
+</ul>
+<blockquote>
+<p>This equivalence is especially clean when observed allocations agree with the planned randomization probabilities.</p>
+</blockquote>
+</section>
+<section id="variance-estimators-of-the-estimator-of-the-mean-of-a-dtr" class="slide level2">
+<h2>3.4. Variance estimators of the estimator of the mean of a DTR</h2>
+<div class="big-title">
+<p>How can we estimate <span class="math inline">\(\operatorname{Var}(\hat\mu_d)\)</span>?</p>
+</div>
+</section>
+<section id="variance-estimators-of-the-estimator-of-the-mean-of-a-dtr-1" class="slide level2">
+<h2>3.4. Variance estimators of the estimator of the mean of a DTR</h2>
+<p><span class="math display">\[
+\hat\mu_d
+=
+\sum_{\bar x_K}
+\phi_K(\bar x_K)m_K(\bar x_K),
+\]</span></p>
+<p>This is also the <em>Maximum Likelihood (ML)</em> estimator for the regime mean <span class="math inline">\(\mu_d\)</span>.</p>
+<ul>
+<li>The uncertainty comes from both the sample mean and the history proportion, which motivates the <em>ANOVA-style</em> variance decomposition.</li>
+</ul>
+<blockquote>
+<p>Decomposes the ML variance estimator as <span class="math display">\[
+\hat\nu_{ML}
+=
+\hat\nu_n+\hat\nu_p
+\]</span></p>
+</blockquote>
+<p>where</p>
+<p><span class="math display">\[
+\hat\nu_n=\sum_{\bar x_K}\phi_K^2\widehat{\operatorname{Var}}\{m_K(\bar x_K)\}
+\]</span></p>
+<p>is the naive within-history component. It treats the history weights <span class="math inline">\(\phi_K(\bar x_K)\)</span> as if they were known.</p>
 
 
 </section>
