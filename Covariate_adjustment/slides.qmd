@@ -1442,7 +1442,7 @@ $$
 
 where $p_A = \lim \frac{n_A}{n}$ is the limiting proportion of subjects assigned to treatment $A$.
 
-- $\sigma_{a^*}^2,\quad \sigma_{b^*}^2,\quad \sigma_{a^*,b^*}$ are finite-population variance and covariance terms for the residualized potential outcomes $a_i^*$ and $b_i^*$. (e.g. $\sigma_{a^*}^2 = \lim \frac{1}{n}\sum_{i=1}^n (a_i^*)^2$)
+- $\sigma_{a^*}^2,\quad \sigma_{b^*}^2,\quad \sigma_{a^*,b^*}$ are finite-population variance and covariance terms for the residualized potential outcomes $a_i^*$ and $b_i^*$. (e.g. $\sigma_{a^*}^2 = \frac{1}{n}\sum_{i=1}^n (a_i^*)^2$)
 
 - $\widehat{ATE}_{interact}$ is asymptotically normal and centered around the true finite-population average treatment effect. *It does NOT require the regression model to be true.*
 

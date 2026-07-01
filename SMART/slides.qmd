@@ -550,3 +550,117 @@ $$
 
 is the standardized effect size. $\mu_0$ is the mean outcome under the null hypothesis.
 
+
+
+## 3.6. Performance of the sample size formula
+::: {.big-title}
+Use simulation to evaluate ML/MOM estimator and the Murphy's semiparametric estimator.
+:::
+
+
+## 3.6. Performance of the sample size formula
+### VIF-based sample size formula
+
+- We want to check whether the VIF-based formula actually gives the planned power:
+$$
+n=
+\frac{(z_{\alpha/2}+z_\beta)^2\mathrm{VIF}}{ES^2}.
+$$
+
+The formula relies on **rewriting the nonparametric efficient variance into an $R^2$-based VIF form**, using a homoscedasticity assumption for the stage-specific residual variances.
+
+<div style="height: 1em;"></div>
+
+> So its performance can fail when:
+>
+> 1. History-specific residual variances are not homogeneous
+>
+> 2. Repeated randomization createsrandom zeros or near-empty SMART cells
+
+
+## 3.6. Performance of the sample size formula
+### ML / MOM vs. Murphy's Semiparametric Estimation
+
+- In the simulation, both estimators use the simulated SMART data but they use allocation information differently. For a fixed regime $d$,
+$$
+D_{k,i}
+=
+\prod_{j=1}^k
+I\{A_{j,i}=d_j(\bar X_{j,i},\bar A_{j-1,i})\}
+$$
+is random for both estimators.
+
+1. The Murphy's semiparametric estimator uses the *planned design* probability:
+$$
+P_{k,i}
+=
+\prod_{j=1}^k
+p_j(d_j\mid \bar X_{j,i},\bar A_{j-1,i}).
+$$
+
+2. ML / MOM instead uses *observed sample proportions*, so it can adapt to the realized allocation imbalance in a finite sample.
+
+
+## 3.6. Performance of the sample size formula
+### Empirical Power Calculation
+
+1. Fix a regime $d$ and specify an effect size
+$$
+ES=\frac{\mu_d-\mu_0}{\sigma_Y}.
+$$
+
+2. Use the VIF formula to calculate the total sample size $n$.
+
+3. Simulate 2000 SMART trials under the alternative.
+
+4. In each simulated trial, estimate $\mu_d$ and its standard error.
+
+5. Test
+
+$$
+H_0:\mu_d=\mu_0 \quad \text{using } Z=
+\frac{\hat\mu_d-\mu_0}{\widehat{SE}(\hat\mu_d)}.
+$$
+
+6. Reject when
+
+$$
+|Z|>1.96.
+$$
+
+7. Empirical power is the proportion of simulated trials that reject $H_0$.
+
+## 3.6. Performance of the sample size formula
+### Continuous Outcome Results
+
+For continuous $Y_d$, the simulation uses
+$Y_d=X_{d,2}'g+e,\quad e\sim N(0,\sigma_e^2)$
+
+::: {.center}
+![](images/table3.1.png){width=70% fig-align="center"}
+:::
+
+- The main findings: 
+
+1. ML / MOM usually achieves power close to the nominal target $0.80$.
+
+2. The optimal semiparametric estimator can be underpowered when SMART cells are sparse, because it relies on planned probabilities rather than realized allocation proportions.
+
+3. The “safe” mechanism brings semiparametric power closer to the target.
+
+
+## 3.6. Performance of the sample size formula
+### Binary Outcome Results
+
+For binary $Y_d$, the simulation uses $Y_d\sim \mathrm{Bernoulli}(p),\quad p=\operatorname{logit}^{-1}(X_{d,2}'g)$.
+
+::: {.center}
+![](images/table3.2.png){width=70% fig-align="center"}
+:::
+
+- The binary-outcome cases generally require larger sample sizes, which reduces the chance of empty or near-empty cells.
+
+- ML / MOM and semiparametric power are more similar than in the continuous-outcome table.
+
+
+
