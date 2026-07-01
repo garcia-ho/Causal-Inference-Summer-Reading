@@ -663,4 +663,161 @@ For binary $Y_d$, the simulation uses $Y_d\sim \mathrm{Bernoulli}(p),\quad p=\op
 - ML / MOM and semiparametric power are more similar than in the continuous-outcome table.
 
 
+## 3.7. Sizing the SMART
+::: {.big-title}
+Compare two regimes in a SMART
+:::
+
+ How many subjects are needed to detect a difference between two regimes?
+
+## 3.7. Sizing the SMART
+### From One-Regime Mean to Two-Regime Comparison
+
+- Section 3.6 first sized a SMART for inference about one embedded regime:
+
+$$
+H_0:\mu_d=\mu_0.
+$$
+
+- Section 3.7 moves to pairwise comparisons:
+
+$$
+H_0:\mu_d-\mu_{d^*}=0.
+$$
+
+
+> The difficulty is that two embedded DTRs may share part of their treatment paths. This overlap has two consequences:
+>
+>  1. Causal difference may become smaller.
+>
+>  2. Between-regime covariance may become larger
+
+So sizing a SMART requires deciding which regime comparisons are clinically meaningful and how overlap affects power.
+
+## 3.7. Sizing the SMART
+### ES-Distinct Regimes and Two-Sample Formula
+
+- The trialist should first **specifies a clinically relevant effect size**:
+
+$$
+ES=\frac{\Delta}{\sigma_P},
+\qquad
+\Delta=\mu_d-\mu_{d^*}.
+$$
+
+Here, $\sigma_P$ is the pooled marginal outcome standard deviation for the two regimes.
+
+- A pair of regimes is called **ES-distinct** if their difference is at least clinically meaningful:
+
+$$
+|\mu_d-\mu_{d^*}|\ge ES\cdot \sigma_P.
+$$
+
+- For each ES-distinct pair, we calculate the required sample size using the two-sample formula (We will discuss this formula in next page.)
+
+> The SMART should be sized by the largest required $n$ across ES-distinct comparisons. $\max_{d,d^*}n(d,d^*).$
+
+## 3.7. Sizing the SMART
+### Two Sample Size Formulas
+
+> Whether a covariance-adjusted formula is needed for highly overlapping regimes.
+
+- For comparing two embedded regimes $d$ and $d^*$, the standard two-sample formula is
+
+$$
+n=
+\frac{(z_{\alpha/2}+z_\beta)^2\mathrm{VIF}_p}{ES^2},
+$$
+  
+  where $\mathrm{VIF}_p$ is the pooled or averaged VIF for the two regimes.
+
+- When two regimes have substantial overlap, the paper also considers a **covariance-adjusted formula**:
+
+$$
+n^{**}
+=
+n(1-R_p^2)\frac{P_K^{-1}}{\mathrm{VIF}_p}
++
+ES^2n.
+$$
+
+  The standard formula ignores the covariance between $\hat\mu_d$ and $\hat\mu_{d^*}$.
+
+
+
+
+
+## 3.7. Sizing the SMART
+### Simulation Setup: Good and Bad Transition Matrices
+
+- To study the role of overlap, the paper simulates binary response histories using two Markov transition matrices:
+$$
+TM_G=
+\begin{pmatrix}
+0.7 & 0.3\\
+0.5 & 0.5
+\end{pmatrix},
+\qquad
+TM_B=
+\begin{pmatrix}
+0.5 & 0.5\\
+0.4 & 0.6
+\end{pmatrix}.
+$$
+  Each entry is a transition probability:
+
+$$
+TM_{ij}=P(\text{next response state}=j\mid \text{current response state}=i).
+$$
+
+- For example, if the current response is *poor*, $TM_G$ gives
+
+$$
+P(\text{next response good})=0.5,
+$$
+while $TM_B$ gives
+
+$$
+P(\text{next response good})=0.4.
+$$
+
+> $TM_G$ represents a more effective treatment tendency while $TM_B$ is a less effective.
+
+## 3.7. Sizing the SMART
+### Simulation Setup: Regime Labels 
+
+- Each simulated DTR is labeled by a sequence of transition matrices.
+For $K=3$:
+
+  1. $GGG$: regime uses the good transition pattern at all three stages.
+
+  2. $GBB$: good at stage 1, then bad at stages 2 and 3.
+
+  3. $GGB$: good at stages 1 and 2, then bad at stage 3.
+
+<div style="height: 1em;"></div>
+
+- The paper compares pairs with different degrees of overlap. 
+
+  If two regimes diverge late, they share more of the treatment path and have larger covariance.
+
+
+
+
+
+
+
+
+## 3.7. Sizing the SMART
+### Simulation Results: Achieved Power and Sample Size
+
+::: {.center}
+![](images/table3.3.png){width=60% fig-align="center"}
+:::
+
+- When regimes diverge before the last stage, the standard formula ignoring covariance generally achieves power close to $0.80$.
+
+
+- When regimes diverge only at the final stage, the required sample size is very large.
+
 

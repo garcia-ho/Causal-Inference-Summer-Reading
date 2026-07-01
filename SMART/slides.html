@@ -627,7 +627,7 @@ ES=\frac{\mu_d-\mu_0}{\sigma_Y}
 <section id="performance-of-the-sample-size-formula" class="slide level2">
 <h2>3.6. Performance of the sample size formula</h2>
 <div class="big-title">
-<p>Use simulation to evaluate ML/MOM estimator and the Murphy’s efficient estimator.</p>
+<p>Use simulation to evaluate ML/MOM estimator and the Murphy’s semiparametric estimator.</p>
 </div>
 </section>
 <section id="performance-of-the-sample-size-formula-1" class="slide level2">
@@ -732,6 +732,156 @@ H_0:\mu_d=\mu_0 \quad \text{using } Z=
 <ul>
 <li><p>The binary-outcome cases generally require larger sample sizes, which reduces the chance of empty or near-empty cells.</p></li>
 <li><p>ML / MOM and semiparametric power are more similar than in the continuous-outcome table.</p></li>
+</ul>
+</section>
+<section id="sizing-the-smart" class="slide level2">
+<h2>3.7. Sizing the SMART</h2>
+<div class="big-title">
+<p>Compare two regimes in a SMART</p>
+</div>
+<p>How many subjects are needed to detect a difference between two regimes?</p>
+</section>
+<section id="sizing-the-smart-1" class="slide level2">
+<h2>3.7. Sizing the SMART</h2>
+<h3 id="from-one-regime-mean-to-two-regime-comparison">From One-Regime Mean to Two-Regime Comparison</h3>
+<ul>
+<li>Section 3.6 first sized a SMART for inference about one embedded regime:</li>
+</ul>
+<p><span class="math display">\[
+H_0:\mu_d=\mu_0.
+\]</span></p>
+<ul>
+<li>Section 3.7 moves to pairwise comparisons:</li>
+</ul>
+<p><span class="math display">\[
+H_0:\mu_d-\mu_{d^*}=0.
+\]</span></p>
+<blockquote>
+<p>The difficulty is that two embedded DTRs may share part of their treatment paths. This overlap has two consequences:</p>
+<ol type="1">
+<li><p>Causal difference may become smaller.</p></li>
+<li><p>Between-regime covariance may become larger</p></li>
+</ol>
+</blockquote>
+<p>So sizing a SMART requires deciding which regime comparisons are clinically meaningful and how overlap affects power.</p>
+</section>
+<section id="sizing-the-smart-2" class="slide level2">
+<h2>3.7. Sizing the SMART</h2>
+<h3 id="es-distinct-regimes-and-two-sample-formula">ES-Distinct Regimes and Two-Sample Formula</h3>
+<ul>
+<li>The trialist should first <strong>specifies a clinically relevant effect size</strong>:</li>
+</ul>
+<p><span class="math display">\[
+ES=\frac{\Delta}{\sigma_P},
+\qquad
+\Delta=\mu_d-\mu_{d^*}.
+\]</span></p>
+<p>Here, <span class="math inline">\(\sigma_P\)</span> is the pooled marginal outcome standard deviation for the two regimes.</p>
+<ul>
+<li>A pair of regimes is called <strong>ES-distinct</strong> if their difference is at least clinically meaningful:</li>
+</ul>
+<p><span class="math display">\[
+|\mu_d-\mu_{d^*}|\ge ES\cdot \sigma_P.
+\]</span></p>
+<ul>
+<li>For each ES-distinct pair, we calculate the required sample size using the two-sample formula (We will discuss this formula in next page.)</li>
+</ul>
+<blockquote>
+<p>The SMART should be sized by the largest required <span class="math inline">\(n\)</span> across ES-distinct comparisons. <span class="math inline">\(\max_{d,d^*}n(d,d^*).\)</span></p>
+</blockquote>
+</section>
+<section id="sizing-the-smart-3" class="slide level2">
+<h2>3.7. Sizing the SMART</h2>
+<h3 id="two-sample-size-formulas">Two Sample Size Formulas</h3>
+<blockquote>
+<p>Whether a covariance-adjusted formula is needed for highly overlapping regimes.</p>
+</blockquote>
+<ul>
+<li>For comparing two embedded regimes <span class="math inline">\(d\)</span> and <span class="math inline">\(d^*\)</span>, the standard two-sample formula is</li>
+</ul>
+<p><span class="math display">\[
+n=
+\frac{(z_{\alpha/2}+z_\beta)^2\mathrm{VIF}_p}{ES^2},
+\]</span></p>
+<p>where <span class="math inline">\(\mathrm{VIF}_p\)</span> is the pooled or averaged VIF for the two regimes.</p>
+<ul>
+<li>When two regimes have substantial overlap, the paper also considers a <strong>covariance-adjusted formula</strong>:</li>
+</ul>
+<p><span class="math display">\[
+n^{**}
+=
+n(1-R_p^2)\frac{P_K^{-1}}{\mathrm{VIF}_p}
++
+ES^2n.
+\]</span></p>
+<p>The standard formula ignores the covariance between <span class="math inline">\(\hat\mu_d\)</span> and <span class="math inline">\(\hat\mu_{d^*}\)</span>.</p>
+</section>
+<section id="sizing-the-smart-4" class="slide level2">
+<h2>3.7. Sizing the SMART</h2>
+<h3 id="simulation-setup-good-and-bad-transition-matrices">Simulation Setup: Good and Bad Transition Matrices</h3>
+<ul>
+<li>To study the role of overlap, the paper simulates binary response histories using two Markov transition matrices: <span class="math display">\[
+TM_G=
+\begin{pmatrix}
+0.7 &amp; 0.3\\
+0.5 &amp; 0.5
+\end{pmatrix},
+\qquad
+TM_B=
+\begin{pmatrix}
+0.5 &amp; 0.5\\
+0.4 &amp; 0.6
+\end{pmatrix}.
+\]</span> Each entry is a transition probability:</li>
+</ul>
+<p><span class="math display">\[
+TM_{ij}=P(\text{next response state}=j\mid \text{current response state}=i).
+\]</span></p>
+<ul>
+<li>For example, if the current response is <em>poor</em>, <span class="math inline">\(TM_G\)</span> gives</li>
+</ul>
+<p><span class="math display">\[
+P(\text{next response good})=0.5,
+\]</span> while <span class="math inline">\(TM_B\)</span> gives</p>
+<p><span class="math display">\[
+P(\text{next response good})=0.4.
+\]</span></p>
+<blockquote>
+<p><span class="math inline">\(TM_G\)</span> represents a more effective treatment tendency while <span class="math inline">\(TM_B\)</span> is a less effective.</p>
+</blockquote>
+</section>
+<section id="sizing-the-smart-5" class="slide level2">
+<h2>3.7. Sizing the SMART</h2>
+<h3 id="simulation-setup-regime-labels">Simulation Setup: Regime Labels</h3>
+<ul>
+<li><p>Each simulated DTR is labeled by a sequence of transition matrices. For <span class="math inline">\(K=3\)</span>:</p>
+<ol type="1">
+<li><p><span class="math inline">\(GGG\)</span>: regime uses the good transition pattern at all three stages.</p></li>
+<li><p><span class="math inline">\(GBB\)</span>: good at stage 1, then bad at stages 2 and 3.</p></li>
+<li><p><span class="math inline">\(GGB\)</span>: good at stages 1 and 2, then bad at stage 3.</p></li>
+</ol></li>
+</ul>
+<div style="height: 1em;">
+
+</div>
+<ul>
+<li><p>The paper compares pairs with different degrees of overlap.</p>
+<p>If two regimes diverge late, they share more of the treatment path and have larger covariance.</p></li>
+</ul>
+</section>
+<section id="sizing-the-smart-6" class="slide level2">
+<h2>3.7. Sizing the SMART</h2>
+<h3 id="simulation-results-achieved-power-and-sample-size">Simulation Results: Achieved Power and Sample Size</h3>
+<div class="center">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/table3.3.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
+</figure>
+</div>
+</div>
+<ul>
+<li><p>When regimes diverge before the last stage, the standard formula ignoring covariance generally achieves power close to <span class="math inline">\(0.80\)</span>.</p></li>
+<li><p>When regimes diverge only at the final stage, the required sample size is very large.</p></li>
 </ul>
 
 
