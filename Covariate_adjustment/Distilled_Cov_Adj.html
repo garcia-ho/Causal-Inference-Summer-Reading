@@ -187,34 +187,19 @@
 <h1>2. Randomization Does Not Justify Logistic Regression</h1>
 <p>Freedman (2008a)</p>
 </section>
-<section id="freedman-2008a-logistic-regression" class="slide level2">
-<h2>2. Freedman (2008a): Logistic Regression</h2>
-<ul>
-<li>Freedman’s first warning concerns binary outcomes and logistic regression.</li>
-</ul>
-<p>Randomization tells us that treatment assignment is independent of potential outcomes.</p>
-<p>But it does not imply that the conditional logit model is correct:</p>
-<p><span class="math display">\[
-\log\frac{P(Y_i=1\mid X_i,Z_i)}{1-P(Y_i=1\mid X_i,Z_i)}
-=
-\beta_1+\beta_2X_i+\beta_3Z_i.
-\]</span></p>
-<p>Here <span class="math inline">\(X_i\)</span> is treatment assignment and <span class="math inline">\(Z_i\)</span> is a covariate.</p>
-<p>The coefficient <span class="math inline">\(\beta_2\)</span> is a conditional log-odds coefficient, not automatically the marginal causal log-odds effect.</p>
-<p>Main warning:</p>
-<p><span class="math display">\[
-\text{randomization does not turn a regression coefficient into the causal estimand.}
-\]</span></p>
-</section>
 <section id="freedman-2008a-neymans-setup-for-binary-outcomes" class="slide level2">
 <h2>2. Freedman (2008a): Neyman’s Setup for Binary Outcomes</h2>
-<p>There are <span class="math inline">\(n\)</span> subjects. Each subject <span class="math inline">\(i\)</span> has two potential binary outcomes:</p>
+<ul>
+<li>There are <span class="math inline">\(n\)</span> subjects. Each subject <span class="math inline">\(i\)</span> has two potential binary outcomes:</li>
+</ul>
 <p><span class="math display">\[
 Y_i^T \quad \text{if assigned to treatment},
 \qquad
 Y_i^C \quad \text{if assigned to control}.
 \]</span></p>
-<p>Only one potential outcome is observed. If <span class="math inline">\(X_i\)</span> is the treatment indicator,</p>
+<ul>
+<li>Only one potential outcome is observed. If <span class="math inline">\(X_i\)</span> is the treatment indicator,</li>
+</ul>
 <p><span class="math display">\[
 Y_i=X_iY_i^T+(1-X_i)Y_i^C.
 \]</span></p>
@@ -224,12 +209,40 @@ Y_i=X_iY_i^T+(1-X_i)Y_i^C.
 \qquad
 \alpha^C=\frac{1}{n}\sum_{i=1}^n Y_i^C.
 \]</span></p>
-<p>These are marginal quantities: what would happen if all subjects were treated or all subjects were controlled.</p>
+<p>These are marginal quantities, not conditional on covariates.</p>
+<blockquote>
 <p>Randomization supports estimating these marginal quantities by treatment-group and control-group averages.</p>
+</blockquote>
 </section>
-<section id="marginal-differential-log-odds" class="slide level2">
-<h2>5. Marginal Differential Log Odds</h2>
-<p>Freedman defines the marginal differential log odds:</p>
+<section id="freedman-2008a-logistic-regression" class="slide level2">
+<h2>2. Freedman (2008a): Logistic Regression</h2>
+<ul>
+<li><p>Freedman’s first warning concerns binary outcomes and logistic regression.</p>
+<ol type="1">
+<li>Randomization tells us that treatment assignment is independent of potential outcomes.</li>
+<li>But it does not imply that the conditional logit model is correct:</li>
+</ol></li>
+</ul>
+<p><span class="math display">\[
+\log\frac{P(Y_i=1\mid X_i,Z_i)}{1-P(Y_i=1\mid X_i,Z_i)}
+=
+\beta_1+\beta_2X_i+\beta_3Z_i.
+\]</span></p>
+<p>Here <span class="math inline">\(X_i\)</span> is treatment assignment and <span class="math inline">\(Z_i\)</span> is a covariate.</p>
+<ul>
+<li>The coefficient <span class="math inline">\(\beta_2\)</span> is often interpreted as the causal effect, but it is not automatically the marginal causal log-odds effect.</li>
+</ul>
+<blockquote>
+<p>Freedman’s warning: <span class="math display">\[
+\text{randomization does not turn a regression coefficient into the causal estimand.}
+\]</span></p>
+</blockquote>
+</section>
+<section id="freedman-2008a-marginal-differential-log-odds" class="slide level2">
+<h2>2. Freedman (2008a): Marginal Differential Log Odds</h2>
+<ul>
+<li><strong>What we should estimate</strong> is the marginal differential log odds:</li>
+</ul>
 <p><span class="math display">\[
 \Delta
 =
@@ -238,118 +251,147 @@ Y_i=X_iY_i^T+(1-X_i)Y_i^C.
 \log\frac{\alpha^C}{1-\alpha^C}.
 \]</span></p>
 <p>This is a population-level causal estimand.</p>
-<p>It compares:</p>
+<ul>
+<li>It compares:</li>
+</ul>
 <p><span class="math display">\[
-\text{log odds if everyone were treated}
+\text{log odds if everyone were treated} \quad \text{against} \quad \text{log odds if everyone were controlled}.
 \]</span></p>
-<p>against</p>
-<p><span class="math display">\[
-\text{log odds if everyone were controlled}.
-\]</span></p>
-<p>This is not the same object as a conditional logistic regression coefficient.</p>
-<p>Even if treatment is randomized, the logit coefficient <span class="math inline">\(\beta_2\)</span> from a model with covariates can target a different parameter.</p>
-<p>Core lesson:</p>
-<p><span class="math display">\[
-\text{first define the causal estimand, then ask whether the regression coefficient estimates it.}
-\]</span></p>
+<blockquote>
+<p>Even if treatment is randomized, the logit coefficient <span class="math inline">\(\beta_2\)</span> from a model with covariates can target a different parameter than <span class="math inline">\(\Delta\)</span>.</p>
+</blockquote>
 </section>
-<section id="conditional-vs-marginal-effects" class="slide level2">
-<h2>6. Conditional vs Marginal Effects</h2>
-<p>A logistic regression coefficient is conditional on covariates:</p>
+<section id="freedman-2008a-conditional-vs-marginal-effects" class="slide level2">
+<h2>2. Freedman (2008a): Conditional vs Marginal Effects</h2>
+<ol type="1">
+<li>A logistic regression coefficient <span class="math inline">\(\beta_2\)</span> is conditional on covariates:</li>
+</ol>
 <p><span class="math display">\[
 \beta_2
 =
 \text{log-odds treatment comparison holding } Z_i \text{ fixed}.
 \]</span></p>
-<p>Freedman’s estimand <span class="math inline">\(\Delta\)</span> is marginal:</p>
+<ol start="2" type="1">
+<li>Freedman’s estimand <span class="math inline">\(\Delta\)</span> is marginal:</li>
+</ol>
 <p><span class="math display">\[
 \Delta
 =
 \text{log-odds comparison after averaging over the whole population}.
 \]</span></p>
-<p>For odds ratios, conditional and marginal parameters generally differ.</p>
-<p>Therefore:</p>
+<ul>
+<li>For odds ratios, conditional and marginal parameters generally differ.</li>
+</ul>
 <p><span class="math display">\[
 \beta_2 \neq \Delta
 \]</span></p>
-<p>in general, even in a randomized experiment.</p>
-<p>This is not a failure of randomization. It is a mismatch between the regression parameter and the causal estimand.</p>
-<p>So the first Freedman lesson is conceptual:</p>
+<blockquote>
+<p>The first Freedman lesson is conceptual:</p>
+</blockquote>
 <p><span class="math display">\[
-\text{covariate adjustment must preserve the intended causal target.}
+\text{Covariate adjustment must preserve the intended causal target.}
 \]</span></p>
 </section>
-<section id="transition-from-logistic-regression-to-ols-adjustment" class="slide level2">
-<h2>7. Transition: From Logistic Regression to OLS Adjustment</h2>
-<p>The logistic-regression critique gives a broad principle:</p>
+<section id="freedman-2008a-from-logistic-regression-to-ols-adjustment" class="slide level2">
+<h2>2. Freedman (2008a): From Logistic Regression to OLS Adjustment</h2>
+<ul>
+<li>The logistic regression critique gives a broad principle:</li>
+</ul>
 <p><span class="math display">\[
-\text{randomization does not justify a working model by itself.}
+\text{randomization does not justify logistic regression.}
 \]</span></p>
-<p>But covariates are still useful because baseline variables can predict outcomes.</p>
-<p>If treatment and control are accidentally imbalanced on prognostic covariates, the treatment-effect estimate can be noisy.</p>
-<p>This motivates OLS covariate adjustment.</p>
-<p>However, Freedman also critiques ordinary OLS adjustment.</p>
-<p>New question:</p>
-<p><span class="math display">\[
-\text{Can OLS adjustment improve precision without introducing other problems?}
+<p>But covariates are still useful because baseline variables can predict outcomes</p>
+<ul>
+<li>If treatment and control are accidentally imbalanced on prognostic covariates, the treatment-effect estimate can be noisy.</li>
+</ul>
+<blockquote>
+<p>New question: <span class="math display">\[
+\text{Can we use OLS adjustment to reduce this noise?}
 \]</span></p>
+</blockquote>
 <p>Freedman’s answer is cautious: ordinary ANCOVA has several pitfalls.</p>
 </section>
-<section id="freedman-ii-ols-adjustment-under-neymans-model" class="slide level2">
-<h2>8. Freedman II: OLS Adjustment Under Neyman’s Model</h2>
-<div class="big-title">
-<p>Freedman: Problems with OLS Adjustment</p>
-</div>
-<p>Consider a randomized experiment with potential outcomes:</p>
-<p><span class="math display">\[
-Y_i(1),\qquad Y_i(0).
-\]</span></p>
-<p>The target is the marginal average treatment effect:</p>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="on-regression-adjustments-in-experiments-with-several-treatments" class="title-slide slide level1 center">
+<h1>3. On Regression Adjustments in Experiments with Several Treatments</h1>
+<p>Freedman (2008b)</p>
+</section>
+<section id="freedman-2008b-ols-adjustment-under-neymans-model" class="slide level2">
+<h2>3. Freedman (2008b): OLS Adjustment Under Neyman’s Model</h2>
+<ul>
+<li><p>Consider a randomized experiment with potential outcomes: <span class="math inline">\(Y_i(1)\)</span> and <span class="math inline">\(Y_i(0)\)</span></p></li>
+<li><p>The target is the marginal average treatment effect:</p></li>
+</ul>
 <p><span class="math display">\[
 \tau=\bar Y(1)-\bar Y(0).
 \]</span></p>
-<p>The unadjusted estimator is:</p>
+<ol type="1">
+<li>The unadjusted estimator is:</li>
+</ol>
 <p><span class="math display">\[
-\hat\tau=\bar Y_1-\bar Y_0.
+\hat\tau=\bar Y_1-\bar Y_0 , \text{where}\ \bar{Y}_1\ \text{and } \bar{Y}_0 \text{ are observed sample means}.
 \]</span></p>
-<p>A common adjusted estimator is the coefficient on <span class="math inline">\(Z_i\)</span> in the OLS regression:</p>
+<ol start="2" type="1">
+<li>A common <em>ANCOVA</em> adjusted estimator is the coefficient on <span class="math inline">\(Z_i\)</span> in the OLS regression:</li>
+</ol>
 <p><span class="math display">\[
 Y_i \sim 1+Z_i+X_i.
 \]</span></p>
-<p>This is the usual ANCOVA estimator.</p>
+<div style="height: 1em;">
+
+</div>
+<blockquote>
 <p>Freedman’s critique asks whether this regression estimator is actually better under randomization alone.</p>
+</blockquote>
 </section>
-<section id="why-usual-ancova-is-restrictive" class="slide level2">
-<h2>9. Why Usual ANCOVA Is Restrictive</h2>
-<p>The usual ANCOVA regression uses one common covariate slope:</p>
+<section id="freedman-2008b-why-usual-ancova-is-restrictive" class="slide level2">
+<h2>3. Freedman (2008b): Why Usual ANCOVA Is Restrictive</h2>
+<ul>
+<li>The usual ANCOVA regression uses one common covariate slope:</li>
+</ul>
 <p><span class="math display">\[
 Y_i \sim 1+Z_i+X_i.
 \]</span></p>
-<p>This implicitly adjusts treatment and control outcomes using the same linear relation with <span class="math inline">\(X_i\)</span>.</p>
-<p>But in the potential-outcome view, <span class="math inline">\(X_i\)</span> may predict <span class="math inline">\(Y_i(1)\)</span> and <span class="math inline">\(Y_i(0)\)</span> differently.</p>
-<p>That is, the best slopes for the two potential outcomes may satisfy:</p>
+<p><span class="math inline">\(\longrightarrow\)</span> Adjust treatment and control outcomes using the same linear relation with <span class="math inline">\(X_i\)</span>.</p>
+<ul>
+<li>But in the potential-outcome view, <span class="math inline">\(X_i\)</span> may predict <span class="math inline">\(Y_i(1)\)</span> and <span class="math inline">\(Y_i(0)\)</span> <em>differently</em>.</li>
+</ul>
+<p><span class="math inline">\(\longrightarrow\)</span> The best slopes for the two potential outcomes may satisfy:</p>
 <p><span class="math display">\[
 \beta_1 \neq \beta_0.
 \]</span></p>
 <p>Forcing one common slope can over-adjust one arm and under-adjust the other.</p>
-<p>This is why usual ANCOVA may not guarantee an efficiency gain.</p>
-<p>Freedman’s critique therefore targets the unexamined use of model-based regression adjustment.</p>
+<blockquote>
+<p>Usual ANCOVA may not guarantee an efficiency gain.</p>
+</blockquote>
 </section>
-<section id="freedmans-three-ols-concerns" class="slide level2">
-<h2>10. Freedman’s Three OLS Concerns</h2>
+<section id="freedman-2008b-freedmans-three-ols-concerns" class="slide level2">
+<h2>3. Freedman (2008b): Freedman’s Three OLS Concerns</h2>
 <p>Freedman’s critique can be summarized in three concerns.</p>
-<p><strong>1. Precision</strong></p>
-<p>The asymptotic variance of the ANCOVA estimator can be larger than the variance of the unadjusted difference in means, especially when treatment allocation is unbalanced.</p>
-<p><strong>2. Standard error</strong></p>
-<p>The usual OLS standard error relies on model assumptions such as homoskedastic errors. Randomization does not guarantee these assumptions.</p>
-<p><strong>3. Bias</strong></p>
-<p>The adjusted estimator can be biased in finite samples because the same data are used to estimate the adjustment slope and the treatment effect.</p>
-<p>Freedman does not say covariates are useless.</p>
-<p>He says regression adjustment needs design-based justification.</p>
+<ol type="1">
+<li><strong>Precision</strong></li>
+</ol>
+<p>The <em>asymptotic variance</em> of the ANCOVA estimator can be larger than the variance of the unadjusted difference in means, especially when treatment allocation is unbalanced.</p>
+<ol start="2" type="1">
+<li><strong>Standard error</strong></li>
+</ol>
+<p>The usual OLS standard error relies on model assumptions such as <em>homoskedastic errors</em>. Randomization does not guarantee these assumptions.</p>
+<ol start="3" type="1">
+<li><strong>Bias</strong></li>
+</ol>
+<p>The adjusted estimator can be <em>biased in finite samples</em> because the same data are used to estimate the adjustment slope and the treatment effect.</p>
+<blockquote>
+<p>OLS regression adjustment needs design-based justification.</p>
+</blockquote>
 </section>
-<section id="transition-what-would-a-better-adjustment-need" class="slide level2">
-<h2>11. Transition: What Would a Better Adjustment Need?</h2>
-<p>Freedman leaves us with a constructive question.</p>
+<section id="freedman-2008b-what-would-a-better-adjustment-need" class="slide level2">
+<h2>3. Freedman (2008b): What Would a Better Adjustment Need?</h2>
+<ul>
+<li>Freedman leaves us with a constructive question.</li>
+</ul>
 <p>Can we build a covariate-adjusted estimator that:</p>
 <ol type="1">
 <li>targets the marginal treatment effect;</li>
@@ -358,195 +400,182 @@ Y_i \sim 1+Z_i+X_i.
 <li>uses robust standard errors;</li>
 <li>has only negligible finite-sample bias?</li>
 </ol>
-<p>Lin’s answer is yes.</p>
-<p>The key modification is simple but powerful:</p>
-<p><span class="math display">\[
-\text{include treatment-by-covariate interactions.}
-\]</span></p>
-<p>This allows separate covariate slopes for the treatment and control potential outcomes.</p>
-</section>
-<section id="lin-2013-agnostic-regression-adjustment" class="slide level2">
-<h2>12. Lin (2013): Agnostic Regression Adjustment</h2>
-<div class="big-title">
-<p>Lin: Reexamining Freedman’s Critique</p>
+<div style="height: 1em;">
+
 </div>
-<p>Lin’s central message is:</p>
-<p><span class="math display">\[
-\text{regression adjustment can be used agnostically.}
+<blockquote>
+<p>Lin’s answer is yes. <span class="math display">\[
+\text{We should include treatment-by-covariate interactions.}
 \]</span></p>
-<p>“Agnostic” means we do not assume the linear regression model is true.</p>
-<p>Instead, OLS is used as a tool for removing linear covariate imbalance.</p>
-<p>Lin recommends:</p>
+</blockquote>
+</section></section>
+<section>
+<section id="agnostic-notes-on-regression-adjustments" class="title-slide slide level1 center">
+<h1>4. Agnostic Notes On Regression Adjustments</h1>
+<p>Lin (2013)</p>
+</section>
+<section id="lin-2013-reexamining-freedmans-critique" class="slide level2">
+<h2>4. Lin (2013): Reexamining Freedman’s Critique</h2>
+<ul>
+<li>Main Idea:</li>
+</ul>
+<p><span class="math display">\[
+\text{Regression adjustment can be used agnostically.}
+\]</span></p>
+<p><span class="math inline">\(\longrightarrow\)</span> we do not assume the linear regression model is true.</p>
+<ul>
+<li>Instead, OLS is used as a tool for removing linear covariate imbalance.</li>
+</ul>
 <p><span class="math display">\[
 Y_i \sim 1+T_i+(z_i-\bar z)+T_i(z_i-\bar z),
 \]</span></p>
-<p>with Huber–White robust standard errors.</p>
-<p>The interaction term lets the covariate slope differ between treatment and control.</p>
-<p>This directly addresses Freedman’s common-slope concern.</p>
+<p>with <em>Huber–White sandwich estimator</em> for robust standard errors.</p>
+<ul>
+<li>The interaction term lets the covariate slope differ between treatment and control, which directly addresses Freedman’s common-slope concern.</li>
+</ul>
 </section>
-<section id="lins-neyman-setup-and-estimand" class="slide level2">
-<h2>13. Lin’s Neyman Setup and Estimand</h2>
-<p>For unit <span class="math inline">\(i\)</span>:</p>
+<section id="lin-2013-neyman-setup-and-estimand" class="slide level2">
+<h2>4. Lin (2013): Neyman Setup and Estimand</h2>
+<ul>
+<li>For unit <span class="math inline">\(i\)</span>:</li>
+</ul>
 <p><span class="math display">\[
 a_i=\text{potential outcome under treatment},
 \qquad
 b_i=\text{potential outcome under control}.
 \]</span></p>
-<p>The observed outcome is:</p>
+<ul>
+<li>The observed outcome is:</li>
+</ul>
 <p><span class="math display">\[
 Y_i=T_i a_i+(1-T_i)b_i.
 \]</span></p>
-<p>The estimand is:</p>
+<ul>
+<li>The estimand is:</li>
+</ul>
 <p><span class="math display">\[
-ATE=\bar a-\bar b,
+ATE=\bar a-\bar b, \quad \text{where } \bar a=\frac{1}{n}\sum_{i=1}^n a_i, \quad \bar b=\frac{1}{n}\sum_{i=1}^n b_i.
 \]</span></p>
-<p>where</p>
-<p><span class="math display">\[
-\bar a=\frac{1}{n}\sum_{i=1}^n a_i,
-\qquad
-\bar b=\frac{1}{n}\sum_{i=1}^n b_i.
-\]</span></p>
-<p>The covariate is <span class="math inline">\(z_i\)</span>, with mean <span class="math inline">\(\bar z\)</span>.</p>
-<p>The key point is that all potential outcomes and covariates are fixed; only treatment assignment is random.</p>
+<ul>
+<li>The covariate is <span class="math inline">\(z_i\)</span>, with mean <span class="math inline">\(\bar z\)</span>.</li>
+</ul>
+<blockquote>
+<p>All potential outcomes and covariates are fixed; only treatment assignment is random.</p>
+</blockquote>
 </section>
-<section id="sampling-analogy-why-two-slopes" class="slide level2">
-<h2>14. Sampling Analogy: Why Two Slopes?</h2>
-<p>The treatment group is a random sample for estimating <span class="math inline">\(\bar a\)</span>.</p>
-<p>The control group is a random sample for estimating <span class="math inline">\(\bar b\)</span>.</p>
-<p>A regression-style estimate of <span class="math inline">\(\bar a\)</span> is:</p>
-<p><span class="math display">\[
-\bar a_A+(\bar z-\bar z_A)q_a.
-\]</span></p>
-<p>A regression-style estimate of <span class="math inline">\(\bar b\)</span> is:</p>
-<p><span class="math display">\[
-\bar b_B+(\bar z-\bar z_B)q_b.
-\]</span></p>
-<p>Therefore an adjusted ATE estimator is:</p>
-<p><span class="math display">\[
-\left\{\bar a_A+(\bar z-\bar z_A)q_a\right\}
--
-\left\{\bar b_B+(\bar z-\bar z_B)q_b\right\}.
-\]</span></p>
-<p>There is no design-based reason to force <span class="math inline">\(q_a=q_b\)</span>.</p>
-<p>This motivates treatment-by-covariate interactions.</p>
-</section>
-<section id="three-estimators-in-lin" class="slide level2">
-<h2>15. Three Estimators in Lin</h2>
+<section id="lin-2013-three-estimators" class="slide level2">
+<h2>4. Lin (2013): Three Estimators</h2>
 <p>Lin compares three estimators.</p>
-<p><strong>Unadjusted difference in means</strong></p>
+<ol type="1">
+<li><strong>Unadjusted difference in means</strong></li>
+</ol>
 <p><span class="math display">\[
 \hat\tau_{unadj}=\bar Y_A-\bar Y_B.
 \]</span></p>
-<p><strong>Usual OLS adjustment</strong></p>
+<ol start="2" type="1">
+<li><strong>Usual ANCOVA OLS adjustment</strong></li>
+</ol>
 <p><span class="math display">\[
 Y_i \sim 1+T_i+z_i.
 \]</span></p>
 <p>This uses one common covariate slope.</p>
-<p><strong>Interacted OLS adjustment</strong></p>
+<ol start="3" type="1">
+<li><strong>Interacted OLS adjustment</strong></li>
+</ol>
 <p><span class="math display">\[
 Y_i \sim 1+T_i+(z_i-\bar z)+T_i(z_i-\bar z).
 \]</span></p>
-<p>This uses separate slopes by treatment arm.</p>
-<p>The treatment coefficient in the interacted regression estimates the treatment-control contrast at the overall covariate mean <span class="math inline">\(\bar z\)</span>.</p>
-<p>Thus the estimand remains the marginal ATE, not a conditional effect at an arbitrary <span class="math inline">\(z\)</span> value.</p>
+<p>The treatment coefficient in the interacted regression estimates the treatment-control contrast at the <em>overall covariate mean <span class="math inline">\(\bar z\)</span></em>.</p>
 </section>
-<section id="residualized-potential-outcomes" class="slide level2">
-<h2>16. Residualized Potential Outcomes</h2>
-<p>Let <span class="math inline">\(Q_a\)</span> be the population least-squares slope from regressing <span class="math inline">\(a_i\)</span> on <span class="math inline">\(z_i\)</span>.</p>
-<p>Let <span class="math inline">\(Q_b\)</span> be the corresponding slope from regressing <span class="math inline">\(b_i\)</span> on <span class="math inline">\(z_i\)</span>.</p>
-<p>Define residualized potential outcomes:</p>
+<section id="lin-2013-residualized-potential-outcomes" class="slide level2">
+<h2>4. Lin (2013): Residualized Potential Outcomes</h2>
+<ul>
+<li><p>Let <span class="math inline">\(Q_a\)</span> be the <strong>population</strong> least-squares slope from regressing <span class="math inline">\(a_i\)</span> on <span class="math inline">\(z_i\)</span> in treatment group.</p>
+<p><span class="math inline">\(Q_b\)</span> for control group.</p></li>
+</ul>
+<p>Define <strong>residualized potential outcomes</strong>:</p>
 <p><span class="math display">\[
 a_i^*=(a_i-\bar a)-(z_i-\bar z)Q_a,
 \]</span></p>
 <p><span class="math display">\[
 b_i^*=(b_i-\bar b)-(z_i-\bar z)Q_b.
 \]</span></p>
-<p>These are the parts of the potential outcomes that remain after removing the best linear prediction from <span class="math inline">\(z_i\)</span>.</p>
-<p>Lin’s variance results are expressed using these residuals.</p>
-<p>Intuition:</p>
-<p><span class="math display">\[
-\text{if covariates predict outcomes, residualized outcomes have smaller variance.}
-\]</span></p>
-<p>That is the source of efficiency gain.</p>
+<p>Remaining potential outcomes after removing the best linear prediction from <span class="math inline">\(z_i\)</span>.</p>
+<div style="height: 1em;">
+
+</div>
+<blockquote>
+<p>Lin’s variance results are proved using these residuals:</p>
+<p>If covariates predict outcomes, residualized outcomes have smaller variance. The estimator is more efficient.</p>
+</blockquote>
 </section>
-<section id="lins-asymptotic-precision-result" class="slide level2">
-<h2>17. Lin’s Asymptotic Precision Result</h2>
-<p>Lin shows that the interacted estimator is asymptotically at least as precise as the unadjusted estimator.</p>
-<p>In words:</p>
+<section id="lin-2013-asymptotic-precision-result" class="slide level2">
+<h2>4. Lin (2013): Asymptotic Precision Result</h2>
+<ol type="1">
+<li>The interacted estimator is <em>asymptotically at least as precise as</em> the unadjusted estimator.</li>
+</ol>
 <p><span class="math display">\[
 V_{interact}\leq V_{unadjusted}.
 \]</span></p>
-<p>The reason is that interacted adjustment removes the linearly predictable component of each potential outcome separately.</p>
-<p>It is also asymptotically at least as efficient as the usual adjusted estimator in the relevant comparisons.</p>
-<p>Usual ANCOVA can fail because it uses one compromise slope.</p>
-<p>Interacted adjustment lets:</p>
-<p><span class="math display">\[
-Q_a \neq Q_b.
-\]</span></p>
-<p>Therefore, Lin’s first response to Freedman is:</p>
-<p><span class="math display">\[
-\text{the right regression adjustment is interacted adjustment.}
-\]</span></p>
-</section>
-<section id="usual-adjustment-vs-interacted-adjustment" class="slide level2">
-<h2>18. Usual Adjustment vs Interacted Adjustment</h2>
-<p>The usual adjusted estimator forces a common slope.</p>
-<p>This is harmless only in special cases.</p>
-<p>For example, if the treatment and control slopes are equal,</p>
-<p><span class="math display">\[
-Q_a=Q_b,
-\]</span></p>
-<p>then using one slope is not restrictive.</p>
-<p>If the design is balanced, some common-slope errors can cancel asymptotically.</p>
-<p>But generally, especially with unequal allocation or heterogeneous slopes, usual ANCOVA may be less efficient.</p>
-<p>Lin’s conclusion is not “never use OLS.”</p>
-<p>It is:</p>
-<p><span class="math display">\[
-\text{if using OLS adjustment, include treatment-by-covariate interactions.}
-\]</span></p>
-<p>This converts regression from a fragile model-based method into a more robust model-assisted adjustment.</p>
-</section>
-<section id="robust-standard-errors-in-lin" class="slide level2">
-<h2>19. Robust Standard Errors in Lin</h2>
-<p>Freedman criticized conventional OLS standard errors.</p>
-<p>Lin separates two questions:</p>
-<ol type="1">
-<li>What point estimator should we use?</li>
-<li>What variance estimator should we use?</li>
+<p>Because interacted adjustment removes the linearly predictable component of each potential outcome separately.</p>
+<div style="height: 1em;">
+
+</div>
+<ol start="2" type="1">
+<li>The interacted estimator is also <em>asymptotically at least as efficient as</em> the ANCOVA adjusted estimator.</li>
 </ol>
-<p>Regression adjustment does not require conventional OLS standard errors.</p>
-<p>Lin recommends Eicker–Huber–White robust standard errors.</p>
-<p>The robust SE is asymptotically conservative for the true randomization-based standard error.</p>
-<p>This is important because potential outcomes may be heteroskedastic and treatment effects may vary.</p>
-<p>Main message:</p>
 <p><span class="math display">\[
-\text{interacted OLS point estimator} + \text{robust SE}.
+V_{interact}\leq V_{ANCOVA}.
 \]</span></p>
+<p>ANCOVA can fail because it forces one common adjustment slope for treatment and control.</p>
 </section>
-<section id="bias-of-ols-adjustment" class="slide level2">
-<h2>20. Bias of OLS Adjustment</h2>
-<p>Lin agrees that OLS adjustment has finite-sample bias.</p>
+<section id="lin-2013-robust-standard-errors" class="slide level2">
+<h2>4. Lin (2013): Robust Standard Errors</h2>
+<ul>
+<li>Freedman criticized conventional OLS standard errors.</li>
+</ul>
+<blockquote>
+<p>Lin recommends: <strong>Huber-White sandwich covariance estimator</strong> with the form: <span class="math display">\[
+(X'X)^{-1}X'
+\operatorname{diag}(\hat e_1^2,\ldots,\hat e_n^2)
+X(X'X)^{-1}
+\]</span></p>
+</blockquote>
+<p>where:</p>
+<ul>
+<li><p><span class="math inline">\(X\)</span> is the regression design matrix,</p></li>
+<li><p><span class="math inline">\(\hat{e}_i\)</span> is the OLS residual for unit <span class="math inline">\(i\)</span>.</p></li>
+<li><p>This estimator does not require the classical regression assumptions such as linearity and homoskedasticity.</p></li>
+</ul>
+<blockquote>
+<p>The robust SE is asymptotically conservative for the true randomization-based standard error.</p>
+</blockquote>
+</section>
+<section id="lin-2013-bias-of-ols-adjustment" class="slide level2">
+<h2>4. Lin (2013): Bias of OLS Adjustment</h2>
+<ul>
+<li>Lin agrees that OLS adjustment has finite-sample bias.</li>
+</ul>
 <p>The bias appears because estimated slopes are random:</p>
 <p><span class="math display">\[
 \hat q_a,\quad \hat q_b.
 \]</span></p>
 <p>They are estimated from the same treatment assignment that produces the covariate imbalance terms.</p>
-<p>If <span class="math inline">\(q_a\)</span> and <span class="math inline">\(q_b\)</span> were fixed before randomization, the adjusted estimator would be unbiased.</p>
-<p>But with estimated slopes, bias appears.</p>
-<p>Lin’s key rate comparison is:</p>
+<blockquote>
+<p>Lin argues that the bias is asymptotically negligible:</p>
+</blockquote>
 <p><span class="math display">\[
 \text{bias}=O(n^{-1}),
 \qquad
-SE=O(n^{-1/2}).
+SE=O(n^{-1/2}). \quad \longrightarrow \frac{\text{bias}}{SE}=O(n^{-1/2})\to 0.
 \]</span></p>
-<p>Therefore:</p>
-<p><span class="math display">\[
-\frac{\text{bias}}{SE}=O(n^{-1/2})\to 0.
-\]</span></p>
-<p>The bias is real but asymptotically negligible.</p>
+<ul>
+<li>If <span class="math inline">\(q_a\)</span> and <span class="math inline">\(q_b\)</span> were fixed before randomization, the adjusted estimator would be unbiased.</li>
+</ul>
 </section>
-<section id="lins-complete-response-to-freedman" class="slide level2">
-<h2>21. Lin’s Complete Response to Freedman</h2>
+<section id="lin-2013-complete-response-to-freedman" class="slide level2">
+<h2>4. Lin (2013): Complete Response to Freedman</h2>
+<div class="roomy-table">
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -573,58 +602,53 @@ SE=O(n^{-1/2}).
 </tr>
 </tbody>
 </table>
-<p>Lin does not reject Freedman’s caution.</p>
-<p>Instead, he shows how to adjust safely under randomization.</p>
-<p>The lesson is broader than OLS:</p>
+</div>
+<div style="height: 1em;">
+
+</div>
+<ul>
+<li>The lesson is broader than OLS:</li>
+</ul>
 <p><span class="math display">\[
 \text{covariate adjustment should be model-assisted, not model-dependent.}
 \]</span></p>
 <p>This prepares the transition to design-stage covariate balance.</p>
 </section>
-<section id="transition-adjustment-after-randomization-vs-balance-before-randomization" class="slide level2">
-<h2>22. Transition: Adjustment After Randomization vs Balance Before Randomization</h2>
-<p>Lin adjusts after observing the random assignment.</p>
-<p>But if accidental covariate imbalance is the problem, another strategy is to avoid bad imbalance in the first place.</p>
-<p>Regression adjustment:</p>
+<section id="lin-2013-adjustment-after-randomization-vs-rerandomization" class="slide level2">
+<h2>4. Lin (2013): Adjustment After Randomization vs Rerandomization</h2>
+<ul>
+<li>If accidental covariate imbalance is the problem, <em>another strategy</em> is to avoid bad imbalance in the first place.</li>
+</ul>
+<ol type="1">
+<li>Regression adjustment:</li>
+</ol>
 <p><span class="math display">\[
 \text{accept the randomization, then correct imbalance in analysis.}
 \]</span></p>
-<p>Rerandomization:</p>
+<ol start="2" type="1">
+<li>Rerandomization:</li>
+</ol>
 <p><span class="math display">\[
 \text{randomize repeatedly until covariate imbalance is small.}
 \]</span></p>
-<p>Both use covariates to reduce variance.</p>
-<p>The difference is timing:</p>
-<p><span class="math display">\[
+<blockquote>
+<p>Both use covariates to reduce variance but in different stages. <span class="math display">\[
 \text{analysis stage} \quad \text{versus} \quad \text{design stage}.
 \]</span></p>
+</blockquote>
 <p>This is the main motivation of Chapter 6 on rerandomization and regression adjustment.</p>
+</section></section>
+<section>
+<section id="rerandomization-and-regression-adjustment" class="title-slide slide level1 center">
+<h1>5. Rerandomization and Regression Adjustment</h1>
+<p>Ding (2023) Chapter 6</p>
 </section>
-<section id="textbook-chapter-6-rerandomization" class="slide level2">
-<h2>23. Textbook Chapter 6: Rerandomization</h2>
-<div class="big-title">
-<p>Rerandomization and Regression Adjustment</p>
-</div>
-<p>The chapter presents a design-analysis duality:</p>
-<p><span class="math display">\[
-\begin{array}{c|cc}
-&amp; \text{Design} &amp; \text{Analysis} \\
-\hline
-\text{Discrete covariate} &amp; \text{stratification} &amp; \text{post-stratification} \\
-\text{General covariate} &amp; \text{rerandomization} &amp; \text{regression adjustment}
-\end{array}
-\]</span></p>
-<p>Stratification handles discrete covariates at the design stage.</p>
-<p>Post-stratification handles them at the analysis stage.</p>
-<p>For multidimensional or continuous covariates, the analogous pair is:</p>
-<p><span class="math display">\[
-\text{rerandomization} \quad \text{and} \quad \text{regression adjustment.}
-\]</span></p>
-</section>
-<section id="rerandomization-setting" class="slide level2">
-<h2>24. Rerandomization Setting</h2>
-<p>Consider a finite population of <span class="math inline">\(n\)</span> units.</p>
-<p>Exactly <span class="math inline">\(n_1\)</span> units receive treatment and <span class="math inline">\(n_0\)</span> receive control.</p>
+<section id="ding-2023-rerandomization-setting" class="slide level2">
+<h2>5. Ding (2023): Rerandomization Setting</h2>
+<ul>
+<li><p>Consider a finite population of <span class="math inline">\(n\)</span> units.</p>
+<p>Exactly <span class="math inline">\(n_1\)</span> units receive treatment and <span class="math inline">\(n_0\)</span> receive control.</p></li>
+</ul>
 <p>The treatment vector is:</p>
 <p><span class="math display">\[
 Z=(Z_1,\ldots,Z_n),
@@ -637,21 +661,23 @@ Z_i=
 0, &amp; \text{unit } i \text{ receives control}.
 \end{cases}
 \]</span></p>
-<p>Each unit has a <span class="math inline">\(K\)</span>-dimensional covariate vector:</p>
+<ul>
+<li>Each unit has a <span class="math inline">\(K\)</span>-dimensional covariate vector. Stacking all covariates gives the matrix:</li>
+</ul>
 <p><span class="math display">\[
-X_i\in\mathbb R^K.
+X=(X_1,\ldots,X_n)^T, \quad \text{where }X_i\in\mathbb R^K.
 \]</span></p>
-<p>Stacking all covariates gives the matrix:</p>
-<p><span class="math display">\[
-X=(X_1,\ldots,X_n)^T.
-\]</span></p>
-<p>The chapter centers covariates so that <span class="math inline">\(\bar X=0\)</span> for simpler notation.</p>
+<ul>
+<li>The chapter <em>centers covariates</em> so that <span class="math inline">\(\bar X=0\)</span> for simpler notation.</li>
+</ul>
 </section>
-<section id="covariate-imbalance-under-complete-randomization" class="slide level2">
-<h2>25. Covariate Imbalance Under Complete Randomization</h2>
-<p>Complete randomization balances covariates on average.</p>
-<p>But the realized assignment can still be imbalanced.</p>
-<p>Define the treatment-control covariate mean difference:</p>
+<section id="ding-2023-covariate-imbalance-under-complete-randomization" class="slide level2">
+<h2>5. Ding (2023): Covariate Imbalance Under Complete Randomization</h2>
+<ul>
+<li><p>Complete randomization balances covariates on average.</p>
+<p>But the realized assignment can still be imbalanced.</p></li>
+<li><p>Define the treatment-control <em>covariate mean difference</em>:</p></li>
+</ul>
 <p><span class="math display">\[
 \hat\tau_X
 =
@@ -660,36 +686,40 @@ X=(X_1,\ldots,X_n)^T.
 \frac{1}{n_0}\sum_{i=1}^n (1-Z_i)X_i.
 \]</span></p>
 <p>Here <span class="math inline">\(\hat\tau_X\)</span> is a <span class="math inline">\(K\)</span>-dimensional vector.</p>
-<p>Under complete randomization:</p>
+<ul>
+<li>Under complete randomization:</li>
+</ul>
 <p><span class="math display">\[
 E(\hat\tau_X)=0.
 \]</span></p>
-<p>But for the one assignment actually used:</p>
-<p><span class="math display">\[
-\hat\tau_X \neq 0
-\]</span></p>
-<p>is common.</p>
+<blockquote>
 <p>Rerandomization is motivated by rejecting assignments with large realized covariate imbalance.</p>
+</blockquote>
 </section>
-<section id="why-mahalanobis-distance" class="slide level2">
-<h2>26. Why Mahalanobis Distance?</h2>
-<p>We need a scalar measure of multivariate imbalance.</p>
+<section id="ding-2023-mahalanobis-distance" class="slide level2">
+<h2>5. Ding (2023): Mahalanobis Distance</h2>
+<ul>
+<li>We need <strong>a scalar measure</strong> of multivariate imbalance.</li>
+</ul>
 <p>A raw norm of <span class="math inline">\(\hat\tau_X\)</span> is not ideal because:</p>
 <ol type="1">
 <li>covariates have different units and scales;</li>
 <li>covariates can be correlated;</li>
 <li>imbalance should be measured relative to its randomization variability.</li>
 </ol>
-<p>The Mahalanobis distance is:</p>
+<ul>
+<li>The Mahalanobis distance is a standardized measure of multivariate imbalance:</li>
+</ul>
 <p><span class="math display">\[
 M=\hat\tau_X^T\operatorname{cov}(\hat\tau_X)^{-1}\hat\tau_X.
 \]</span></p>
-<p>Under complete randomization:</p>
+<ul>
+<li>Under complete randomization:</li>
+</ul>
 <p><span class="math display">\[
 \operatorname{cov}(\hat\tau_X)=\frac{n}{n_1n_0}S_X^2,
 \]</span></p>
 <p>where <span class="math inline">\(S_X^2\)</span> is the finite-population covariance matrix of the covariates.</p>
-<p>Thus <span class="math inline">\(M\)</span> is a standardized covariate imbalance score.</p>
 </section>
 <section id="definition-of-rem" class="slide level2">
 <h2>27. Definition of ReM</h2>
