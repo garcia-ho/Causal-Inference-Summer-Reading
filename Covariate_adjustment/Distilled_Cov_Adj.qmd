@@ -635,142 +635,93 @@ where $S_X^2$ is the finite-population covariance matrix of the covariates.
 
 ---
 
-## 27. Definition of ReM
+## 5. Ding (2023): Definition of ReM
 
-ReM means rerandomization using the Mahalanobis distance.
+- ReM means Rerandomization using the Mahalanobis distance.
 
 The procedure is:
 
-1. Draw $Z$ from complete randomization.
-2. Compute $\hat\tau_X$.
-3. Compute $M$.
-4. Accept the assignment if and only if:
+  1. Draw $Z$ from complete randomization.
+  2. Compute $\hat\tau_X$ and its Mahalanobis distance $M$.
+  3. Accept the assignment if and only if:
 
 $$
-M\leq a,
+M\leq a, \quad \text{where } a>0 \text{ is prespecified.}
 $$
-
-where $a>0$ is chosen before the experiment.
 
 If $M>a$, discard the assignment and randomize again.
 
-Interpretation:
+> Pick a small threshold $a$ to leave randomness but improve covariate balance.
 
+
+
+## 5. Ding (2023): Inference and Theorem 6.1
+
+- Under ReM, treatment assignments are no longer all equally accepted. Ordinary complete-randomization inference can be *conservative*.
+
+
+
+> **Theorem 6.1**: Under ReM $M \leq a$ and some regularity conditions,
 $$
-\text{small } M = \text{good covariate balance},
-$$
-
-$$
-\text{large } M = \text{poor covariate balance}.
-$$
-
-So ReM keeps randomness but removes very imbalanced randomizations.
-
----
-
-## 28. Threshold Choice and Practical Tradeoff
-
-The threshold $a$ controls the strictness of the design.
-
-If:
-
-$$
-a=\infty,
-$$
-
-then every assignment is accepted.
-
-ReM becomes complete randomization.
-
-If:
-
-$$
-a=0,
+\hat\tau-\tau
+\dot\sim
+\sqrt{\operatorname{var}(\hat\tau)}
+\left\{
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\epsilon
+\right\}, \quad \text{where}\ 
+\hat\tau=\bar Y_1-\bar Y_0
 $$
 
-then only perfectly balanced assignments are accepted.
+Here:
 
-This usually leaves too little randomness for randomization-based inference.
+- $\operatorname{var}(\hat\tau)$ is Neyman’s variance under complete randomization;
 
-So $a$ should be small but not extremely small.
+- $R^2=\operatorname{corr}^2(\hat\tau,\hat\tau_X)$ is the  fraction of variation in $\hat\tau$ explained by covariate imbalance $\hat{\tau}_X$.
 
-The design tradeoff is:
+- $L_{K,a}$ is a truncated-normal component induced by the restriction $M\leq a$;
 
-$$
-\text{better covariate balance}
-\quad \text{versus} \quad
-\text{enough randomization.}
-$$
+- $\epsilon\sim N(0,1)$ is the part orthogonal to covariate imbalance.
 
-This is analogous to choosing how fine the strata should be in stratified randomization.
 
----
-
-## 29. Inference and Theorem 6.1: Main Idea
-
-Under ReM, treatment assignments are no longer all equally accepted.
-
-So ordinary complete-randomization inference can be conservative.
-
-Theorem 6.1 gives the asymptotic distribution of the difference-in-means estimator under ReM.
-
-The key geometric idea is that $\hat\tau$ can be decomposed into:
-
-1. a component correlated with covariate imbalance $\hat\tau_X$;
-2. a component orthogonal to $\hat\tau_X$.
-
-ReM restricts $M\leq a$, so it shrinks the first component.
-
-It does not affect the orthogonal component.
-
-Therefore ReM improves precision mainly through the part of the outcome estimator explained by covariate imbalance.
-
----
-
-## 30. Role of \(R^2\) Under ReM
-
-The theorem uses:
+## 5. Ding (2023): Inference and Theorem 6.1
+**Theorem 6.1**: Under ReM $M \leq a$ and some regularity conditions,
 
 $$
-R^2=\operatorname{corr}^2(\hat\tau,\hat\tau_X),
+\hat\tau-\tau
+\dot\sim
+\sqrt{\operatorname{var}(\hat\tau)}
+\left\{
+\sqrt{R^2}L_{K,a}
++
+\sqrt{1-R^2}\epsilon
+\right\}, \quad \text{where}\ 
+\hat\tau=\bar Y_1-\bar Y_0
 $$
 
-where:
+- $\hat\tau$ can be decomposed into:
 
-- $\hat\tau$ is the difference-in-means outcome estimator;
-- $\hat\tau_X$ is the covariate mean-difference vector.
+  1. a component correlated with covariate imbalance $\hat\tau_X$;
+  2. a component orthogonal to $\hat\tau_X$.
 
-Interpretation:
+![](images/Geo_ReM.png){width=150% fig-align="center"}
 
-$$
-R^2
-=
-\text{fraction of variation in }\hat\tau
-\text{ explained by covariate imbalance.}
-$$
 
-If $R^2$ is large, covariates are strongly prognostic.
+> If $R^2$ is large, much of the variation in $\hat\tau$ comes from covariate imbalance. Then ReM can improve precision substantially.
 
-Then ReM can substantially improve precision.
 
-If $R^2$ is close to zero, covariate imbalance does not explain much outcome variation.
 
-Then rerandomization has limited benefit.
+## 5. Ding (2023): ReM and Lin Are Duals
 
----
+- Duality: design and analysis are two ways to control the same source of noise.
 
-## 31. ReM and Lin Are Duals
-
-The chapter emphasizes a duality.
-
-ReM uses covariates at the design stage:
-
+  1. ReM uses covariates at the design stage:
 $$
 \text{choose only balanced assignments.}
 $$
 
-Lin uses covariates at the analysis stage:
-
+  2. Lin uses covariates at the analysis stage:
 $$
 \text{subtract a linear function of covariate imbalance.}
 $$
@@ -781,91 +732,75 @@ $$
 \hat\tau_L=\hat\tau-\hat\gamma^T\hat\tau_X.
 $$
 
-This directly shows that regression adjustment removes the part of $\hat\tau$ related to $\hat\tau_X$.
+  $\longrightarrow$ Regression adjustment removes the part of $\hat\tau$ related to $\hat\tau_X$.
 
-When the ReM threshold $a$ is small, ReM and Lin adjustment can deliver similar asymptotic efficiency gains.
+> When the ReM threshold $a$ is small, ReM and Lin adjustment can deliver similar asymptotic efficiency gains.
 
-Design and analysis are two ways to control the same source of noise.
 
----
+## 5. Ding (2023): Modern Clinical Trials Need More General Theory
 
-## 32. Transition: Modern Clinical Trials Need More General Theory
+- The story so far is mainly two-arm randomized experiments. But modern clinical trials often involve:
 
-The story so far is mainly two-arm randomized experiments.
+  1. multiple treatment arms;
+  2. unequal allocation ratios;
+  3. covariate-adaptive randomization;
+  4. nonlinear estimands such as ratios or odds ratios;
 
-But modern clinical trials often involve:
+<div style="height: 1em;"></div>
 
-1. multiple treatment arms;
-2. unequal allocation ratios;
-3. baseline covariates used in randomization;
-4. nonlinear estimands such as ratios or odds ratios;
-5. robust standard errors under model misspecification.
+> Question:
+>
+> Can interacted adjustment remain optimal and universal under covariate-adaptive randomization?
 
-This motivates Ye et al. (2023).
+This motivates Ye et al. (2023). Turn the Freedman--Lin lesson into general clinical-trial guidance.
 
-Their goal is to turn the Freedman--Lin lesson into general clinical-trial guidance.
 
-Main question:
+# 6. Toward Better Practice of Covariate Adjustment 
+Ye et al. (2023)
 
-$$
-\text{Can interacted adjustment remain optimal and universal under covariate-adaptive randomization?}
-$$
 
----
+## 6. Ye et al. (2023): Better Practice
 
-## 33. Ye et al. (2023): Better Practice
+- Three criteria are proposed for better practice of covariate adjustment:
 
-::: {.big-title}
-Ye et al.: Toward Better Practice of Covariate Adjustment
-:::
+  1. **Guaranteed efficiency gain**
+  
+  Adjustment should not asymptotically hurt compared with ANOVA.
 
-Ye et al. propose three criteria.
+  2. **Wide applicability**
+  
+  The procedure should work across common randomization schemes, including covariate-adaptive randomization.
 
-**1. Guaranteed efficiency gain**
+  3. **Robust standard error**
+  
+  The variance estimator should remain valid under outcome-model misspecification and heteroscedasticity.
 
-Adjustment should not asymptotically hurt compared with ANOVA.
-
-**2. Wide applicability**
-
-The procedure should work across common randomization schemes, including covariate-adaptive randomization.
-
-**3. Robust standard error**
-
-The variance estimator should remain valid under outcome-model misspecification and heteroscedasticity.
-
-This directly extends the Freedman--Lin debate:
+- Extends the Freedman--Lin debate:
 
 $$
-\text{use covariates, but do not trust the working model blindly.}
+\text{use covariates without a correctly specified working model.}
 $$
 
 ---
 
-## 34. Ye's Setup and Estimand
+## 6. Ye et al. (2023): Setup and Estimand
 
-There are $k$ treatment arms.
-
-For patient $i$, the potential outcomes are:
+- There are $k$ treatment arms. For patient $i$, the potential outcomes are:
 
 $$
 Y_i^{(1)},\ldots,Y_i^{(k)}.
 $$
 
-The target mean under arm $t$ is:
+- The target mean is a vector of marginal means:
 
 $$
-\theta_t=E\{Y^{(t)}\}.
+\theta=(\theta_1,\ldots,\theta_k)^T \quad \text{where}\ \theta_t=E\{Y^{(t)}\}.
 $$
 
-Collect them into:
 
-$$
-\theta=(\theta_1,\ldots,\theta_k)^T.
-$$
+- The estimand can be any smooth function of $\theta$.
 
-The estimand can be any smooth function of $\theta$.
-
-Examples:
+For example, for two arms $s$ and $t$, the estimand can be:
 
 $$
 \theta_t-\theta_s,
@@ -875,13 +810,13 @@ $$
 \frac{\theta_t/(1-\theta_t)}{\theta_s/(1-\theta_s)}.
 $$
 
-This is broader than Lin's two-arm mean-difference setting.
+
 
 ---
 
-## 35. ANOVA, ANCOVA, and ANHECOVA
+## 6. Ye et al. (2023): ANOVA, ANCOVA, and ANHECOVA
 
-Ye et al. compare three estimators.
+- Compare three estimators.
 
 **ANOVA:** no covariate adjustment
 
@@ -901,51 +836,13 @@ $$
 \hat\theta_{ANHC,t}=\bar Y_t-\hat\beta_t^T(\bar X_t-\bar X).
 $$
 
-The key distinction is:
-
-$$
-\hat\beta \quad \text{versus} \quad \hat\beta_t.
-$$
-
 ANHECOVA is the multi-arm version of Lin's interacted regression adjustment.
 
----
 
-## 36. Why Centering \(X\) Matters
 
-The working models use centered covariates:
+## 6. Ye et al. (2023): Simple Randomization: Theorem 1
 
-$$
-X_i-\mu_X.
-$$
-
-In practice, $\mu_X$ is replaced by the full-sample mean $\bar X$.
-
-Centering matters because the target is the marginal mean:
-
-$$
-\theta_t=E\{Y^{(t)}\}.
-$$
-
-Without centering, the treatment coefficient would represent a mean at $X=0$.
-
-With centering:
-
-$$
-E(X_i-\mu_X)=0,
-$$
-
-so the treatment coefficient identifies the marginal treatment-arm mean.
-
-But replacing $\mu_X$ by $\bar X$ introduces additional variation.
-
-That is why Ye et al.'s robust variance formula has an extra centering-related term.
-
----
-
-## 37. Simple Randomization: Theorem 1
-
-Ye et al. study the broad class:
+Ye et al. study the broad class including includes ANOVA, ANCOVA, and ANHECOVA:
 
 $$
 \hat\theta(\hat b_1,\ldots,\hat b_k)
@@ -957,82 +854,77 @@ $$
 \right)^T.
 $$
 
-This class includes ANOVA, ANCOVA, and ANHECOVA.
 
-Let:
-
+> **Theorem 1 in Ye et al.**
+>
+> 1. If each estimated slope converges $\hat b_t\to b_t$, then the adjusted estimator is asymptotically normal:
+$$
+\sqrt n\{\hat\theta(\hat b_1,\ldots,\hat b_k)-\theta\}
+\Rightarrow
+N\{0,V_{SR}(B)\}.
+$$
+>
+> 2. The asymptotic variance $V_{SR}(B)$ is **minimized** when the slope for each treatment arm equals its population least-squares slope:
 $$
 \beta_t=\Sigma_X^{-1}\operatorname{cov}(X_i,Y_i^{(t)}).
 $$
 
-Theorem 1 says the asymptotic variance $V_{SR}(B)$ is minimized at:
-
-$$
-B=\mathcal B=(\beta_1,\ldots,\beta_k).
-$$
-
-Therefore ANHECOVA is asymptotically optimal under simple randomization.
+**Conclusion:** ANHECOVA is asymptotically optimal under *simple randomization*.
 
 ---
 
-## 38. Important Discussion After Theorem 1
 
-For two arms and balanced allocation, usual ANCOVA can sometimes match ANHECOVA for a linear contrast.
+## 6. Ye et al. (2023): Covariate-Adaptive Randomization: Theorem 2
 
-This explains why earlier work sometimes recommended ANCOVA in balanced two-arm trials.
+- Let $Z_i$ be the discrete covariates used in randomization.
 
-But Ye et al. emphasize that this is a special case.
+*Condition 2* :
 
-The result does not generally extend to:
-
-1. more than two treatment arms;
-2. nonlinear functions such as ratios or odds ratios;
-3. covariate-adaptive randomization without extra care.
-
-For multiple arms, ANCOVA usually matches ANHECOVA only under the strong condition:
-
-$$
-\beta_1=\cdots=\beta_k.
-$$
-
-Thus ANHECOVA is the safer general recommendation.
-
----
-
-## 39. Covariate-Adaptive Randomization: C2 and Theorem 2
-
-Let $Z_i$ be the discrete covariates used in randomization.
-
-A joint level of $Z$ is a full stratum, such as:
-
-$$
-(\text{site},\text{disease stage},\text{age group}).
-$$
-
-C2 requires:
-
-1. given $Z_i$, treatment assignment is independent of potential outcomes and analysis covariates;
-2. within each joint level $z$:
+1. Given $Z_i$, treatment assignment is independent of potential outcomes and analysis covariates;
+2. Within each joint level $z$,  the realized treatment proportions converge to the target proportions:
 
 $$
 \frac{n_t(z)}{n(z)}\to \pi_t.
 $$
 
-Theorem 2 says: if ANHECOVA includes dummy variables for all joint levels of $Z$, then:
-
+> **Theorem 2 in Ye et al.** : if Condition 2 is satisfied and ANHECOVA includes dummy variables for all joint levels of $Z$, then:
 $$
 \sqrt n(\hat\theta_{ANHC}-\theta)
 \Rightarrow
-N\{0,V_{SR}(\mathcal B)\}.
+N\{0,V_{SR}(\beta)\}.
 $$
 
-The same variance form applies across common randomization schemes.
+**Universality Result**: The same variance form applies across common randomization schemes.
 
-This is universality.
 
 ---
 
-## 40. Final Synthesis and Practical Lesson
+## 6. Ye et al. (2023): Robust Standard Error
+
+- Even standard sandwich variance estimator cannot be applied blindly. Centering covariates at $\bar X$ will contribute to the asymptotic variance. 
+
+>For ANHECOVA, Ye et al. propose a robust variance estimator:
+$$
+\hat V
+=
+\operatorname{diag}\{\pi_t^{-1}S_t^2(\hat\beta_t)\}
++
+\hat B^T\hat\Sigma_X\hat B.
+$$
+
+- $\pi_t$ is the target allocation proportion for arm $t$;
+- $S_t^2(\hat\beta_t)$ is the sample variance of $Y_i-\hat\beta_t^TX_i$ among patients in arm $t$;
+- $\hat\Sigma_X$ is the sample covariance matrix of all baseline covariates;
+- $\hat B=(\hat\beta_1,\ldots,\hat\beta_k)$ collects the treatment-specific adjustment slopes.
+
+
+1. $\operatorname{diag}\{\pi_t^{-1}S_t^2(\hat\beta_t)\}$ captures residual outcome variation within each arm, while
+
+2. $\hat B^T\hat\Sigma_X\hat B$ captures the additional variation from centering covariates at $\bar X$.
+
+
+
+## 6. Ye et al. (2023): Final Synthesis and Practical Lesson
 
 The five sources form a single development.
 
@@ -1060,14 +952,253 @@ $$
 \text{Lin's interacted adjustment to multi-arm covariate-adaptive trials.}
 $$
 
-Final principle:
-
-$$
-\boxed{\text{Use covariates, but make the analysis respect the design and estimand.}}
-$$
-
-Practical recommendation for modern trials:
+- Practical recommendation for modern trials:
 
 $$
 \boxed{\text{ANHECOVA + all randomization covariates + robust SEs.}}
 $$
+
+
+# 7. The Generalized Oaxaca-Blinder Estimator
+Guo and Basse (2023)
+
+
+## 7. Guo and Basse: From Freedman’s Logistic Critique 
+
+- For binary outcomes, logistic regression estimates a conditional log-odds coefficient $\beta_2$, while the randomized experiment naturally targets a marginal causal effect.
+
+$$
+\log\frac{P(Y_i=1\mid X_i,Z_i)}{1-P(Y_i=1\mid X_i,Z_i)}
+=
+\beta_1+\beta_2X_i+\beta_3Z_i.
+$$
+
+>Can nonlinear models be used for covariate >adjustment without relying on model correctness?
+
+- Guo and Basse answer yes. They extend Lin’s model-agnostic OLS adjustment to a broader class of nonlinear prediction models.
+
+>Their key idea:
+$$
+\text{fill in missing potential outcomes using prediction-unbiased models.}
+$$
+
+
+
+---
+
+## 7. Guo and Basse: Generalized Oaxaca-Blinder Algorithm
+
+- Setup: each unit $i$ has covariates $x_i$, treatment indicator $Z_i$, and potential outcomes $(y_{1i},y_{0i})$.
+
+- The target is the sample average treatment effect:
+
+$$
+\tau
+=
+\frac{1}{n}\sum_{i=1}^n (y_{1i}-y_{0i}).
+$$
+
+**Generalized Oaxaca-Blinder Algorithm:**
+
+1. Fit a *prediction model* $\hat\mu_1(x)$ using only treated units, where $Z_i=1$.
+2. Use $\hat\mu_1(x_i)$ to fill in missing treated potential outcomes for control units:
+
+$$
+\hat y_{1i}
+=
+\begin{cases}
+y_{1i}, & Z_i=1,\\
+\hat\mu_1(x_i), & Z_i=0.
+\end{cases}
+$$
+
+3. Fit another prediction model $\hat\mu_0(x)$ using only control units, where $Z_i=0$. Predict the control potential outcome \hat y_{0i} from covariates similarly
+
+4. Estimate the treatment effect by the average completed-data contrast:
+
+$$
+\hat\tau
+=
+\frac{1}{n}\sum_{i=1}^n
+(\hat y_{1i}-\hat y_{0i}).
+$$
+
+
+---
+
+## 7. Guo and Basse:  Prediction Unbiasedness
+
+- Not every prediction model gives robust covariate adjustment.
+
+For treatment arm $t\in\{0,1\}$, a fitted model $\hat\mu_t$ is **prediction unbiased (Calibration)** if:
+
+$$
+\frac{1}{n_t}\sum_{Z_i=t}\hat\mu_t(x_i)
+=
+\frac{1}{n_t}\sum_{Z_i=t}y_{ti}.
+$$
+
+It ensures that the prediction model does not systematically overpredict or underpredict on the group where it was trained.
+
+- Many common models satisfy this automatically because of first-order conditions: OLS, Logistic regression, and Poisson regression, etc. 
+
+> Even if a model is not prediction unbiased, it can be calibrated (debiased). Given any initial predictor $\hat\mu_t(x)$, one can subtract its training-sample bias:
+$$
+\hat\mu_t^{db}(x)
+=
+\hat\mu_t(x)
+-
+\frac{1}{n_t}\sum_{Z_i=t}
+\{\hat\mu_t(x_i)-y_{ti}\}.
+$$
+
+
+
+---
+
+## 7. Guo and Basse: Consistency and Confidence Intervals
+
+- If $\hat\mu_1$ and $\hat\mu_0$ are *prediction unbiased and stable*, the generalized Oaxaca-Blinder estimator is *consistent*.
+
+$$
+\hat\tau
+=
+\frac{1}{n}\sum_i(\hat y_{1i}-\hat y_{0i})
+\approx
+\frac{1}{n}\sum_i(y_{1i}-y_{0i})
+=
+\tau.
+$$
+
+The confidence interval uses the residual mean-squared errors from the two prediction models:
+
+$$
+\widehat{MSE}(t)
+=
+\frac{1}{n_t-1}
+\sum_{Z_i=t}
+\{y_{ti}-\hat\mu_t(x_i)\}^2.
+$$
+
+Then the proposed interval is:
+
+$$
+\hat\tau
+\pm
+z_{1-\alpha/2}
+\sqrt{
+\frac{\widehat{MSE}(1)}{n_1}
++
+\frac{\widehat{MSE}(0)}{n_0}
+}.
+$$
+
+- The result does not require the prediction model to be correct.
+
+- When the models are *linear,* it is asymptotically equivalent to Lin’s robust OLS adjustment.
+
+---
+
+## 7. Guo and Basse: Asymptotic Normality
+
+- The asymptotic normality requires the prediction models must be *typically simple*.
+
+  The fitted functions $\hat\mu_t$ should come from a function class that is not too complex.
+
+> **Theorem:** Under stability, prediction unbiasedness, and typical simlicity, the generalized Oaxaca-Blinder estimator behaves like a difference in mean-zero residuals:
+$$
+\sqrt n(\hat\tau-\tau)
+\approx
+\sqrt n
+\left[
+\frac{1}{n_1}\sum_{Z_i=1}\epsilon_{1i}^*
+-
+\frac{1}{n_0}\sum_{Z_i=0}\epsilon_{0i}^*
+\right], \quad \text{where } \epsilon_{ti}^*=y_{ti}-\mu_t^*(x_i).
+$$
+
+
+So, by the finite-population central limit theorem,
+
+$$
+\frac{\sqrt n(\hat\tau-\tau)}{\sigma_n}
+\Rightarrow
+N(0,1).
+$$
+
+- Prediction unbiasedness gives calibration, stability gives consistency, and typical simplicity ensures the estimator have a normal large-sample distribution.
+
+
+
+## 7. Guo and Basse:  Debiasing a General Binary Classifier
+
+- Different use of Logistic Regression:
+
+  Generate calibrated predictions for missing binary potential outcomes.
+
+1. Suppose a machine-learning classifier (may not be calibrated) gives fitted labels or scores:
+
+$$
+\hat\mu(x_i)\in\{0,1\}
+\quad \text{or} \quad
+[0,1].
+$$
+
+2. Fit a second-stage logistic regression within treatment arm $t$:
+
+$$
+\operatorname{logit}\{\hat\mu_t^{\text{logit2}}(x_i)\}
+=
+\hat\alpha_t+\hat\gamma_t\hat\mu(x_i),
+\qquad Z_i=t.
+$$
+
+
+
+3. The second-stage logistic model is **prediction unbiased**.
+
+$$
+\frac{1}{n_t}\sum_{Z_i=t}
+\hat\mu_t^{\text{logit2}}(x_i)
+=
+\frac{1}{n_t}\sum_{Z_i=t}
+y_{ti}.
+$$
+
+
+> Logistic regression is not used to interpret a causal log-odds coefficient; it is used to calibrate binary predictions before imputing missing potential outcomes.
+
+
+## 7. Guo and Basse:  General Parametric Models
+
+- Why smooth parametric models can be used for covariate adjustment?
+
+The setting is a parametric model estimated by minimizing a convex empirical loss:
+
+$$
+\hat\theta_n
+\in
+\arg\min_{\theta}
+\frac{1}{n_1}
+\sum_{Z_i=1}
+\ell(\theta,x_i,y_{1i}).
+$$
+
+
+>**Theorem**: If the following conditions hold:
+>
+> 1. the loss is convex and twice differentiable;
+> 2. the population optimum exists and is locally identifiable;
+> 3. the loss is smooth near the population optimum;
+>
+>Then:
+$$
+\hat\theta_n\to_p \theta_n^*.
+$$
+>
+> And the **fitted prediction functions** are: **stable and typically simple**.
+
+
+These are the conditions needed for the generalized Oaxaca-Blinder asymptotic theory.
+
+
