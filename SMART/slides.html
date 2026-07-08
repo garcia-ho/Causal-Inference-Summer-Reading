@@ -157,9 +157,15 @@ Jiashan He
 </blockquote>
 <ul>
 <li><p>In a standard randomized trial, each subject is assigned once: <span class="math inline">\(A_i \in \{0,1\}\)</span>.</p>
-<p>The main estimand is usually a fixed-treatment mean difference: <span class="math display">\[
+<p>The main estimand is usually a fixed-treatment mean difference:</p></li>
+</ul>
+<p><span class="math display">\[
 E(Y^1)-E(Y^0)
-\]</span></p></li>
+\]</span></p>
+<div style="height: 1em;">
+
+</div>
+<ul>
 <li><p>In a SMART, treatment is assigned sequentially: <span class="math inline">\(A_1,A_2,\ldots,A_K\)</span></p>
 <p>Later treatment can depend on earlier patient information. <em>The treatment object is but a rule-based sequence.</em></p></li>
 </ul>
@@ -199,7 +205,10 @@ a_k=d_k(h_k)
 <p><span class="math display">\[
 p_k(d_k\mid \bar X_k,\bar A_{k-1})
 \]</span></p>
-<p>Probability that a subject with history <span class="math inline">\((\bar X_k,\bar A_{k-1})\)</span> receives the treatment required by regime <span class="math inline">\(d\)</span> at stage <span class="math inline">\(k\)</span>.</p>
+<p>Probability that a subject with history <span class="math inline">\((\bar X_k,\bar A_{k-1})\)</span> receives the treatment by regime <span class="math inline">\(d\)</span> at stage <span class="math inline">\(k\)</span>.</p>
+<div style="height: 1em;">
+
+</div>
 <ul>
 <li>The <em>cumulative probability</em> of following regime <span class="math inline">\(d\)</span> through stage <span class="math inline">\(k\)</span> is</li>
 </ul>
@@ -210,19 +219,20 @@ P_k(\bar X_k)=\prod_{j=1}^k p_j(d_j\mid \bar X_j,\bar A_{j-1})
 <section id="design-frameworkestimand" class="slide level2">
 <h2>3.1. Design Framework：Estimand</h2>
 <ul>
-<li>Define regime adherence indicator <span class="math inline">\(D_k\)</span> as</li>
-</ul>
-<p><span class="math display">\[
+<li>Define regime adherence indicator <span class="math inline">\(D_k\)</span> as <span class="math display">\[
 D_k=\prod_{j=1}^k I\{A_j=d_j(\bar X_j,\bar A_{j-1})\}
-\]</span></p>
-<p><span class="math inline">\(D_k=1\)</span> means the subject has followed regime <span class="math inline">\(d\)</span> through stage <span class="math inline">\(k\)</span>.</p>
+\]</span> <span class="math inline">\(D_k=1\)</span> means the subject has followed regime <span class="math inline">\(d\)</span> through stage <span class="math inline">\(k\)</span>.</li>
+</ul>
+<div style="height: 1em;">
+
+</div>
 <ul>
 <li>For a DTR <span class="math inline">\(d=(d_1,\ldots,d_K)\)</span>, the target estimand is: <span class="math display">\[
 \mu_d=E(Y_d)
-\]</span> where <span class="math inline">\(Y_d\)</span> is the final outcome that would be observed if the subject followed regime <span class="math inline">\(d\)</span>.</li>
+\]</span> where <span class="math inline">\(Y_d\)</span> is the final outcome that <strong>would be observed if</strong> the subject followed regime <span class="math inline">\(d\)</span>.</li>
 </ul>
 <blockquote>
-<p>How Do We Estimate the Mean Outcome Under a Regime?</p>
+<p>How do we estimate the mean potential outcome under a regime?</p>
 </blockquote>
 </section>
 <section id="efficient-inference-for-smart-designs" class="slide level2 big-title">
@@ -238,11 +248,13 @@ D_k=\prod_{j=1}^k I\{A_j=d_j(\bar X_j,\bar A_{j-1})\}
 =
 \frac{1}{n}\sum_{i=1}^n
 \frac{D_{K,i}}{P_{K,i}}Y_i,
-\]</span></p>
-<p>where <span class="math inline">\(D_{K,i}\)</span> is the regime adherence indicator and <span class="math inline">\(P_{K,i}\)</span> is the cumulative probability of following regime <span class="math inline">\(d\)</span> for subject <span class="math inline">\(i\)</span>.</p>
+\]</span> <span class="math inline">\(D_{K,i}\)</span> is the regime adherence indicator.</p>
+<p><span class="math inline">\(P_{K,i}\)</span> is the cumulative probability of following regime <span class="math inline">\(d\)</span> for subject <span class="math inline">\(i\)</span>.</p>
+<div style="height: 1em;">
+
+</div>
 <blockquote>
-<p>Limitation:</p>
-<p>IPW only uses the final outcomes of regime-consistent subjects <span class="math inline">\(D_{K,i}=1\)</span> but ignore structure of the response history <span class="math display">\[
+<p><strong>Limitation:</strong> IPW only uses the final outcomes of regime-consistent subjects <span class="math inline">\(D_{K,i}=1\)</span> but ignore structure of the response history <span class="math display">\[
 \bar X_K=(X_1,\ldots,X_K)
 \]</span></p>
 </blockquote>
@@ -250,16 +262,17 @@ D_k=\prod_{j=1}^k I\{A_j=d_j(\bar X_j,\bar A_{j-1})\}
 <section id="efficient-inference-g-computation-mom" class="slide level2">
 <h2>3.2. Efficient inference: G-Computation (MoM)</h2>
 <ul>
-<li>The regime mean can be written as</li>
-</ul>
-<p><span class="math display">\[
+<li>The regime mean can be written as <span class="math display">\[
 \mu_d
 =
 \sum_{\bar x_K}
 E(Y_d\mid \bar X_K=\bar x_K)
 P(\bar X_K=\bar x_K\mid d)
-\]</span></p>
-<p>This is the sequential version of <span class="math inline">\(E(Y)=\sum_x E(Y\mid X=x)P(X=x)\)</span>. $<span class="math inline">\(X\)</span> is now a whole treatment-response history.</p>
+\]</span> This is the sequential version of <span class="math inline">\(E(Y)=\sum_x E(Y\mid X=x)P(X=x)\)</span>. <span class="math inline">\(X\)</span> is now a whole treatment-response history.</li>
+</ul>
+<div style="height: 1em;">
+
+</div>
 <blockquote>
 <p><strong>G-Computation (MoM)</strong> estimator is denoted as <span class="math display">\[
 \hat{\mu}_d
@@ -276,18 +289,15 @@ P(\bar X_K=\bar x_K\mid d)
 <section id="efficient-inference-g-computation-mom-1" class="slide level2">
 <h2>3.2. Efficient inference: G-Computation (MoM)</h2>
 <ol type="1">
-<li>For each possible history <span class="math inline">\(\bar x_K\)</span>, <span class="math inline">\(m_K(\bar x_K)\)</span> is the sample mean:</li>
-</ol>
-<p><span class="math display">\[
+<li><p>For each possible history <span class="math inline">\(\bar x_K\)</span>, <span class="math inline">\(m_K(\bar x_K)\)</span> is the sample mean: <span class="math display">\[
 m_K(\bar x_K)
 =
 \frac{
 \sum_i I(D_{K,i}=1,\bar X_{K,i}=\bar x_K)Y_i
 }{
 \sum_i I(D_{K,i}=1,\bar X_{K,i}=\bar x_K)} \quad \text{estimates } E(Y_d\mid \bar X_K=\bar x_K)
-\]</span></p>
-<ol start="2" type="1">
-<li>The history probability is estimated as</li>
+\]</span> <span class="math inline">\(D_k\)</span> is the regime adherence indicator</p></li>
+<li><p>The history probability is estimated as</p></li>
 </ol>
 <p><span class="math display">\[
 \phi_K(\bar x_K)
@@ -320,8 +330,8 @@ X_1,\ldots,X_K,\quad A_1,\ldots,A_K,\quad Y
 m_K(\bar x_K) \quad \phi_K(\bar x_K)
 \]</span></p>
 </section>
-<section id="efficient-inference-a-two-stage-example" class="slide level2">
-<h2>3.2. Efficient inference: A Two-Stage Example</h2>
+<section id="efficient-inference-a-single-stage-example" class="slide level2">
+<h2>3.2. Efficient inference: A Single-Stage Example</h2>
 <ul>
 <li>Suppose all patients start with treatment <span class="math inline">\(A\)</span>. After 12 weeks, define
 <ol type="1">
@@ -360,7 +370,7 @@ d:
 <section id="from-mom-to-murphys-efficient-estimator-1" class="slide level2">
 <h2>3.3. From MOM to Murphy’s Efficient Estimator</h2>
 <ul>
-<li><em>Murphy’s optimal estimator</em> is written through an efficient estimating equation:</li>
+<li><strong>Murphy’s optimal estimator</strong> is written through an efficient estimating equation:</li>
 </ul>
 <p><span class="math display">\[
 \frac{1}{n}\sum_{i=1}^n U_{\text{opt},i}=0
@@ -380,8 +390,8 @@ D_{k,i}P_{k,i}^{-1}
 \end{aligned}
 \]</span></p>
 <ul>
-<li><p><span class="math inline">\(\mu_k(\bar X_k,\bar d_{k-1})\)</span> is the <em>predicted final outcome</em> under regime <span class="math inline">\(d\)</span>, given all information at stage <span class="math inline">\(k\)</span>. <span class="math inline">\(D_k\)</span> is the regime adherence indicator and <span class="math inline">\(P_k\)</span> is the cumulative probability of following regime <span class="math inline">\(d\)</span>.</p></li>
-<li><p>The final residual <span class="math inline">\(Y-\mu_K(\bar X_K,\bar d_{K-1})\)</span> uses subjects who fully followed regime <span class="math inline">\(d\)</span>.</p></li>
+<li><p><span class="math inline">\(\mu_k(\bar X_k,\bar d_{k-1})\)</span> is the <em>predicted outcome</em> under regime <span class="math inline">\(d\)</span>, given all information at stage <span class="math inline">\(k\)</span>. <span class="math inline">\(D_k\)</span> is the regime adherence indicator and <span class="math inline">\(P_k\)</span> is the cumulative probability of following regime <span class="math inline">\(d\)</span>.</p></li>
+<li><p>The <em>final</em> residual <span class="math inline">\(Y-\mu_K(\bar X_K,\bar d_{K-1})\)</span> uses subjects who fully followed regime <span class="math inline">\(d\)</span>.</p></li>
 </ul>
 <blockquote>
 <p>It has the smallest variance among the class of all regular asymptotically linear estimators.</p>
@@ -450,9 +460,13 @@ E(Y_d\mid \bar X_k,\bar A_{k-1}=\bar d_{k-1})
 \sum_{\bar x_K}
 \phi_K(\bar x_K)m_K(\bar x_K),
 \]</span></p>
+<ul>
+<li><p><span class="math inline">\(m_K(\bar x_K)\)</span> is the sample mean of <span class="math inline">\(Y\)</span> among subjects who followed regime <span class="math inline">\(d\)</span> and had history <span class="math inline">\(\bar x_K\)</span>.</p></li>
+<li><p><span class="math inline">\(\phi_K(\bar x_K)\)</span> estimates the probability of history <span class="math inline">\(\bar x_K\)</span> under regime <span class="math inline">\(d\)</span>.</p></li>
+</ul>
 <p>This is also the <em>Maximum Likelihood (ML)</em> estimator for the regime mean <span class="math inline">\(\mu_d\)</span>.</p>
 <ul>
-<li>The uncertainty comes from both the sample mean and the history proportion, which motivates the <em>ANOVA-style</em> variance decomposition.</li>
+<li>The uncertainty comes from both the sample mean and the history proportion, which motivates the <strong>ANOVA-style</strong> variance decomposition.</li>
 </ul>
 <blockquote>
 <p>Decomposes the ML variance estimator as <span class="math display">\[
@@ -461,7 +475,7 @@ E(Y_d\mid \bar X_k,\bar A_{k-1}=\bar d_{k-1})
 \hat\nu_n+\hat\nu_p
 \]</span></p>
 </blockquote>
-<p>The idea: <span class="math display">\[
+<p><span class="math display">\[
 \text{total uncertainty}
 =
 \text{uncertainty in outcome means}
@@ -478,24 +492,18 @@ E(Y_d\mid \bar X_k,\bar A_{k-1}=\bar d_{k-1})
 \hat\nu_n+\hat\nu_p
 \]</span></p>
 </blockquote>
-<ul>
-<li>The first component is</li>
-</ul>
-<p><span class="math display">\[
+<ol type="1">
+<li><p>The first component is <span class="math display">\[
 \hat\nu_n=\sum_{\bar x_K}\phi_K^2\widehat{\operatorname{Var}}\{m_K(\bar x_K)\}
-\]</span></p>
-<p>is the naive within-history component. It treats the history weights <span class="math inline">\(\phi_K(\bar x_K)\)</span> as known.</p>
-<ul>
-<li>The second component is</li>
-</ul>
-<p><span class="math display">\[
+\]</span> is the naive within-history component. It treats the history weights <span class="math inline">\(\phi_K(\bar x_K)\)</span> as known.</p></li>
+<li><p>The second component is <span class="math display">\[
 \hat\nu_p
 =
 \sum_{\bar x_K}\sum_{\bar x'_K}
 m_K(\bar x_K)m_K(\bar x'_K)
 \widehat{\operatorname{Cov}}\{\phi_K(\bar x_K),\phi_K(\bar x'_K)\}
-\]</span></p>
-<p>Extra variance from estimating the response-history probabilities.</p>
+\]</span> Extra variance from estimating the response-history probabilities.</p></li>
+</ol>
 </section>
 <section id="sample-size-calculations-for-efficient-inference" class="slide level2">
 <h2>3.5. Sample size calculations for efficient inference</h2>
@@ -533,7 +541,7 @@ N\{0,V(U_{\mathrm{opt}})\}
 <section id="sample-size-calculations-for-efficient-inference-2" class="slide level2">
 <h2>3.5. Sample size calculations for efficient inference</h2>
 <ul>
-<li>The efficient variance is</li>
+<li>The <em>original</em> efficient variance is</li>
 </ul>
 <p><span class="math display">\[
 V(U_{\mathrm{opt}})
@@ -544,10 +552,9 @@ E_d(Y-\mu_d)^2
 E_d\left[
 (1-p_k)P_k^{-1}(Y-\mu_k)^2
 \right].
-\]</span></p>
-<p><span class="math inline">\(E_d\)</span> is calculated under the distribution of <span class="math inline">\(\bar{X}_k\)</span> and <span class="math inline">\(Y\)</span> when all treatments are assigned according to the regime <span class="math inline">\(d\)</span>.</p>
+\]</span> <span class="math inline">\(E_d\)</span> is calculated under the distribution of <span class="math inline">\(\bar{X}_k\)</span> and <span class="math inline">\(Y\)</span> when all treatments are assigned according to the regime <span class="math inline">\(d\)</span>.</p>
 <ul>
-<li>The second term is the penalty for estimating the history probabilities, which depends on <em>stage-specific residual variation</em> after the trial data are observed.</li>
+<li>The second term is the penalty for estimating the history probabilities, which depends on <strong>stage-specific residual variation after the trial data are observed</strong>.</li>
 </ul>
 <blockquote>
 <p>So for planning, the paper rewrites the <span class="math display">\[
@@ -556,7 +563,7 @@ V(U_{\mathrm{opt}})
 \sigma_Y^2 \times \mathrm{VIF},
 \]</span></p>
 </blockquote>
-<p>where <span class="math inline">\(\sigma_Y^2=\operatorname{Var}_d(Y)=E_d(Y-\mu_d)^2\)</span></p>
+<p>where <span class="math inline">\(\sigma_Y^2=\operatorname{Var}_d(Y)=E_d(Y-\mu_d)^2\)</span> and VIF summarizes the SMART-specific variance inflation</p>
 </section>
 <section id="sample-size-calculations-for-efficient-inference-3" class="slide level2">
 <h2>3.5. Sample size calculations for efficient inference</h2>
@@ -583,7 +590,7 @@ c_k=1-P_Kp_1^{-1}\cdots p_{k-1}^{-1}
 \]</span></p>
 <ul>
 <li><p><span class="math inline">\(P_K^{-1}\)</span> is the randomization <em>penalty</em>: only a fraction <span class="math inline">\(P_K\)</span> of subjects are expected to follow regime <span class="math inline">\(d\)</span>.</p></li>
-<li><p><span class="math inline">\(R_k^2\)</span> is the proportion of variance explained by the stage-<span class="math inline">\(k\)</span> information <span class="math inline">\(\bar X_k\)</span> for predicting the <span class="math inline">\(Y\)</span>.</p></li>
+<li><p><span class="math inline">\(R_k^2\)</span> is the proportion of variance explained by the stage-<span class="math inline">\(k\)</span> information <span class="math inline">\(\bar X_k\)</span> for predicting the <span class="math inline">\(Y\)</span>. (This is a prespecified quantity for planning.)</p></li>
 </ul>
 </section>
 <section id="sample-size-calculations-for-efficient-inference-4" class="slide level2">
@@ -676,11 +683,9 @@ p_j(d_j\mid \bar X_{j,i},\bar A_{j-1,i}).
 <h2>3.6. Performance of the sample size formula</h2>
 <h3 id="empirical-power-calculation">Empirical Power Calculation</h3>
 <ol type="1">
-<li><p>Fix a regime <span class="math inline">\(d\)</span> and specify an effect size <span class="math display">\[
-ES=\frac{\mu_d-\mu_0}{\sigma_Y}.
-\]</span></p></li>
+<li><p>Fix a regime <span class="math inline">\(d\)</span> and specify an effect size.</p></li>
 <li><p>Use the VIF formula to calculate the total sample size <span class="math inline">\(n\)</span>.</p></li>
-<li><p>Simulate 2000 SMART trials under the alternative.</p></li>
+<li><p>Simulate 2000 SMART trials <em>under the alternative</em>.</p></li>
 <li><p>In each simulated trial, estimate <span class="math inline">\(\mu_d\)</span> and its standard error.</p></li>
 <li><p>Test</p></li>
 </ol>
@@ -709,13 +714,10 @@ H_0:\mu_d=\mu_0 \quad \text{using } Z=
 </figure>
 </div>
 </div>
-<ul>
-<li>The main findings:</li>
-</ul>
 <ol type="1">
 <li><p>ML / MOM usually achieves power close to the nominal target <span class="math inline">\(0.80\)</span>.</p></li>
 <li><p>The optimal semiparametric estimator can be underpowered when SMART cells are sparse, because it relies on planned probabilities rather than realized allocation proportions.</p></li>
-<li><p>The “safe” mechanism brings semiparametric power closer to the target.</p></li>
+<li><p>The “safe” mechanism (Subjects continue on regime <span class="math inline">\(d\)</span> if the cell <span class="math inline">\(n&lt;6\)</span>.) brings semiparametric power closer to the target.</p></li>
 </ol>
 </section>
 <section id="performance-of-the-sample-size-formula-5" class="slide level2">
@@ -787,7 +789,7 @@ ES=\frac{\Delta}{\sigma_P},
 <li>For each ES-distinct pair, we calculate the required sample size using the two-sample formula (We will discuss this formula in next page.)</li>
 </ul>
 <blockquote>
-<p>The SMART should be sized by the largest required <span class="math inline">\(n\)</span> across ES-distinct comparisons. <span class="math inline">\(\max_{d,d^*}n(d,d^*).\)</span></p>
+<p>If multiple regimes are compared, the SMART should be sized by the largest required <span class="math inline">\(n\)</span> across ES-distinct comparisons. <span class="math inline">\(\max_{d,d^*}n(d,d^*).\)</span></p>
 </blockquote>
 </section>
 <section id="sizing-the-smart-3" class="slide level2">

@@ -973,14 +973,14 @@ $$
 \beta_1+\beta_2X_i+\beta_3Z_i.
 $$
 
->Can nonlinear models be used for covariate >adjustment without relying on model correctness?
+>Can nonlinear models be used for covariate adjustment without relying on model correctness?
 
 - Guo and Basse answer yes. They extend Lin’s model-agnostic OLS adjustment to a broader class of nonlinear prediction models.
 
 >Their key idea:
-$$
-\text{fill in missing potential outcomes using prediction-unbiased models.}
-$$
+>
+> filling in missing potential outcomes using prediction-unbiased models.
+
 
 
 
@@ -1012,7 +1012,7 @@ y_{1i}, & Z_i=1,\\
 \end{cases}
 $$
 
-3. Fit another prediction model $\hat\mu_0(x)$ using only control units, where $Z_i=0$. Predict the control potential outcome \hat y_{0i} from covariates similarly
+3. Fit another prediction model $\hat\mu_0(x)$ using only control units, where $Z_i=0$. Predict the control potential outcome $\hat y_{0i}$ from covariates similarly
 
 4. Estimate the treatment effect by the average completed-data contrast:
 
@@ -1130,6 +1130,40 @@ $$
 
 
 
+
+## 7. Guo and Basse:  General Parametric Models
+
+- Why smooth parametric models can be used for covariate adjustment?
+
+The setting is a parametric model estimated by minimizing a convex empirical loss:
+
+$$
+\hat\theta_n
+\in
+\arg\min_{\theta}
+\frac{1}{n_1}
+\sum_{Z_i=1}
+\ell(\theta,x_i,y_{1i}).
+$$
+
+
+>**Theorem**: If the following conditions hold:
+>
+> 1. the loss is convex and twice differentiable;
+> 2. the population optimum exists and is locally identifiable;
+> 3. the loss is smooth near the population optimum;
+>
+>Then:
+$$
+\hat\theta_n\to_p \theta_n^*.
+$$
+>
+> And the **fitted prediction functions** are: **stable and typically simple**.
+
+
+These are the conditions needed for the generalized Oaxaca-Blinder asymptotic theory.
+
+
 ## 7. Guo and Basse:  Debiasing a General Binary Classifier
 
 - Different use of Logistic Regression:
@@ -1167,38 +1201,4 @@ $$
 
 
 > Logistic regression is not used to interpret a causal log-odds coefficient; it is used to calibrate binary predictions before imputing missing potential outcomes.
-
-
-## 7. Guo and Basse:  General Parametric Models
-
-- Why smooth parametric models can be used for covariate adjustment?
-
-The setting is a parametric model estimated by minimizing a convex empirical loss:
-
-$$
-\hat\theta_n
-\in
-\arg\min_{\theta}
-\frac{1}{n_1}
-\sum_{Z_i=1}
-\ell(\theta,x_i,y_{1i}).
-$$
-
-
->**Theorem**: If the following conditions hold:
->
-> 1. the loss is convex and twice differentiable;
-> 2. the population optimum exists and is locally identifiable;
-> 3. the loss is smooth near the population optimum;
->
->Then:
-$$
-\hat\theta_n\to_p \theta_n^*.
-$$
->
-> And the **fitted prediction functions** are: **stable and typically simple**.
-
-
-These are the conditions needed for the generalized Oaxaca-Blinder asymptotic theory.
-
 

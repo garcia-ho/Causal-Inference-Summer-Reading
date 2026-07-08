@@ -1022,15 +1022,14 @@ N\{0,V_{SR}(\beta)\}.
 \beta_1+\beta_2X_i+\beta_3Z_i.
 \]</span></p>
 <blockquote>
-<p>Can nonlinear models be used for covariate &gt;adjustment without relying on model correctness?</p>
+<p>Can nonlinear models be used for covariate adjustment without relying on model correctness?</p>
 </blockquote>
 <ul>
 <li>Guo and Basse answer yes. They extend Lin’s model-agnostic OLS adjustment to a broader class of nonlinear prediction models.</li>
 </ul>
 <blockquote>
-<p>Their key idea: <span class="math display">\[
-\text{fill in missing potential outcomes using prediction-unbiased models.}
-\]</span></p>
+<p>Their key idea:</p>
+<p>filling in missing potential outcomes using prediction-unbiased models.</p>
 </blockquote>
 </section>
 <section id="guo-and-basse-generalized-oaxaca-blinder-algorithm" class="slide level2">
@@ -1058,7 +1057,7 @@ y_{1i}, &amp; Z_i=1,\\
 \end{cases}
 \]</span></p>
 <ol start="3" type="1">
-<li><p>Fit another prediction model <span class="math inline">\(\hat\mu_0(x)\)</span> using only control units, where <span class="math inline">\(Z_i=0\)</span>. Predict the control potential outcome y_{0i} from covariates similarly</p></li>
+<li><p>Fit another prediction model <span class="math inline">\(\hat\mu_0(x)\)</span> using only control units, where <span class="math inline">\(Z_i=0\)</span>. Predict the control potential outcome <span class="math inline">\(\hat y_{0i}\)</span> from covariates similarly</p></li>
 <li><p>Estimate the treatment effect by the average completed-data contrast:</p></li>
 </ol>
 <p><span class="math display">\[
@@ -1160,6 +1159,34 @@ N(0,1).
 <li>Prediction unbiasedness gives calibration, stability gives consistency, and typical simplicity ensures the estimator have a normal large-sample distribution.</li>
 </ul>
 </section>
+<section id="guo-and-basse-general-parametric-models" class="slide level2">
+<h2>7. Guo and Basse: General Parametric Models</h2>
+<ul>
+<li>Why smooth parametric models can be used for covariate adjustment?</li>
+</ul>
+<p>The setting is a parametric model estimated by minimizing a convex empirical loss:</p>
+<p><span class="math display">\[
+\hat\theta_n
+\in
+\arg\min_{\theta}
+\frac{1}{n_1}
+\sum_{Z_i=1}
+\ell(\theta,x_i,y_{1i}).
+\]</span></p>
+<blockquote>
+<p><strong>Theorem</strong>: If the following conditions hold:</p>
+<ol type="1">
+<li>the loss is convex and twice differentiable;</li>
+<li>the population optimum exists and is locally identifiable;</li>
+<li>the loss is smooth near the population optimum;</li>
+</ol>
+<p>Then: <span class="math display">\[
+\hat\theta_n\to_p \theta_n^*.
+\]</span></p>
+<p>And the <strong>fitted prediction functions</strong> are: <strong>stable and typically simple</strong>.</p>
+</blockquote>
+<p>These are the conditions needed for the generalized Oaxaca-Blinder asymptotic theory.</p>
+</section>
 <section id="guo-and-basse-debiasing-a-general-binary-classifier" class="slide level2">
 <h2>7. Guo and Basse: Debiasing a General Binary Classifier</h2>
 <ul>
@@ -1196,34 +1223,6 @@ y_{ti}.
 <blockquote>
 <p>Logistic regression is not used to interpret a causal log-odds coefficient; it is used to calibrate binary predictions before imputing missing potential outcomes.</p>
 </blockquote>
-</section>
-<section id="guo-and-basse-general-parametric-models" class="slide level2">
-<h2>7. Guo and Basse: General Parametric Models</h2>
-<ul>
-<li>Why smooth parametric models can be used for covariate adjustment?</li>
-</ul>
-<p>The setting is a parametric model estimated by minimizing a convex empirical loss:</p>
-<p><span class="math display">\[
-\hat\theta_n
-\in
-\arg\min_{\theta}
-\frac{1}{n_1}
-\sum_{Z_i=1}
-\ell(\theta,x_i,y_{1i}).
-\]</span></p>
-<blockquote>
-<p><strong>Theorem</strong>: If the following conditions hold:</p>
-<ol type="1">
-<li>the loss is convex and twice differentiable;</li>
-<li>the population optimum exists and is locally identifiable;</li>
-<li>the loss is smooth near the population optimum;</li>
-</ol>
-<p>Then: <span class="math display">\[
-\hat\theta_n\to_p \theta_n^*.
-\]</span></p>
-<p>And the <strong>fitted prediction functions</strong> are: <strong>stable and typically simple</strong>.</p>
-</blockquote>
-<p>These are the conditions needed for the generalized Oaxaca-Blinder asymptotic theory.</p>
 
 
 </section></section>
