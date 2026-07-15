@@ -842,7 +842,7 @@ __________________
 ## 13.1. Estimating the effect of a DTR on overall survival
 :::
 
-## 13.1.1 Effect of a DTR on Overall Survival
+## 13.1.1 DTR with Censored Survival Data
 ### Survival Outcomes in a SMART
 
 1. In the usual SMART setup, we may write the regime-specific estimand as
@@ -883,7 +883,7 @@ $$
 
 
 
-## 13.1.1 Effect of a DTR on Overall Survival
+## 13.1.1 DTR with Censored Survival Data
 ### Regimes
 
 - The motivating design is a **two-stage** SMART with **overall survival** as the primary endpoint.
@@ -926,7 +926,7 @@ $$
 
 
 
-## 13.1.1 Effect of a DTR on Overall Survival
+## 13.1.1 DTR with Censored Survival Data
 ### Regimes
 
 - For a fixed embedded regime
@@ -959,7 +959,7 @@ A_2=k \text{ only if response occurs}.
 $$
 
 
-## 13.1.1 Effect of a DTR on Overall Survival
+## 13.1.1 DTR with Censored Survival Data
 ### Missing-Data Problem
 
 - Suppose the **target regime** is
@@ -980,7 +980,7 @@ $$
 > For each target DTR, only a `subset of observed paths directly contribute.
 
 
-## 13.1.1 Effect of a DTR on Overall Survival
+## 13.1.1 DTR with Censored Survival Data
 ### Counterfactual Response and Survival Variables
 
 - For each patient $i$, define the potential response under **first-stage treatment** $j$:
@@ -1016,7 +1016,7 @@ $$
 $$
 
 
-## 13.1.1 Effect of a DTR on Overall Survival
+## 13.1.1 DTR with Censored Survival Data
 ### Regime-Specific Counterfactual Survival Time
 
 - For regime $d(A_1=j,A_2=k)$, the **counterfactual survival time** is defined as
@@ -1044,7 +1044,7 @@ $$
 
 
 
-## 13.1.1 Effect of a DTR on Overall Survival
+## 13.1.1 DTR with Censored Survival Data
 ### Target Survival Estimand Under a DTR
 
 - The **regime-level estimand** is
@@ -1079,7 +1079,7 @@ E\{T_{jki}^{(L)}\}=E\{\min(L,T_{jki})\}.
 $$
 
 
-## 13.1.1 Effect of a DTR on Overall Survival
+## 13.1.1 DTR with Censored Survival Data
 ### Observed Treatment and Response Data
 
 > How to express what parts of these counterfactuals are observed?
@@ -1104,6 +1104,7 @@ D_i=
 Z^{(1)}_{1i},Z^{(1)}_{2i},
 R_i,
 T_i,
+R_iZ^{(2)}_{1i},R_iZ^{(2)}_{2i},
 R_iT_i^R,
 G_i^H(T_i)
 \right\}.
@@ -1112,14 +1113,10 @@ $$
 
 $G_i^H(t)$ denotes observed history information collected before time $t$.
 
-::: {.callout-note}
-The factors $R_iZ^{(2)}_{ki}$ and $R_iT_i^R$ encode that second-stage treatment and maintenance time are only defined for responders.
-:::
 
 
 
-
-## 13.1.1 Effect of a DTR on Overall Survival
+## 13.1.1 DTR with Censored Survival Data
 ### Consistency: Observed and Counterfactual Data
 
 - The **observed response** equals the potential response under the assigned first-stage treatment:
@@ -1152,13 +1149,13 @@ T_i
 \sum_{j=1}^2
 Z^{(1)}_{ji}
 \left[
-(1-R_i)T^{\ell}_{j0i}
+(1-R_i)T^{*}_{j0i}
 +
 R_i
 \left\{
-Z^{(2)}_{1i}T^{\ell}_{j1i}
+Z^{(2)}_{1i}T^{*}_{j1i}
 +
-Z^{(2)}_{2i}T^{\ell}_{j2i}
+Z^{(2)}_{2i}T^{*}_{j2i}
 \right\}
 \right].
 \tag{13.4}
@@ -1166,3 +1163,567 @@ $$
 
 
 > Equations (13.2)--(13.4) are the bridge from counterfactual survival variables to observed SMART data.
+
+
+## 13.1.1 DTR with Censored Survival Data
+### Right Censoring
+
+- With right censoring, the true survival time $T_i$ may not be observed.
+
+$C_i$ be the censoring time. Define the censoring survival function
+
+$$
+K(t)=P(C_i>t).
+$$
+
+The observed time is
+
+$$
+U_i=\min(T_i,C_i),
+$$
+
+and the event indicator is
+
+$$
+\Delta_i=I(T_i\le C_i).
+$$
+
+
+> The observed censored data are
+$$
+D_i^\delta=
+\left\{
+Z^{(1)}_{1i},Z^{(1)}_{2i},
+R_i,
+R_iZ^{(2)}_{1i},R_iZ^{(2)}_{2i},
+R_iT_i^R,
+U_i,\Delta_i,
+G_i^H(U_i)
+\right\}.
+\tag{13.5}
+$$
+
+
+::: {.big-title}
+## 13.1.2 Nonparametric and Semiparametric Estimation
+:::
+
+## 13.1.2. Nonparametric and Semiparametric Estimation
+
+- For $d(A_1=j,A_2=k)$, we now want to estimate the regime-level survival feature
+
+$$
+\mu_{jk}=E\{h(T_{jki})\},
+$$
+
+
+- The difficulty is that, for a fixed regime, many subjects do not reveal the survival time required by that regime.
+
+  A subject contributes directly to $d(A_1=j,A_2=k)$ if either
+
+$$
+Z^{(1)}_{ji}=1,\quad R_i=0,
+$$
+
+or
+
+$$
+Z^{(1)}_{ji}=1,\quad R_i=1,\quad Z^{(2)}_{ki}=1.
+$$
+
+
+> The nonparametric method is to weight these observed regime-consistent subjects so that they represent the whole target population.
+
+
+## 13.1.2. Nonparametric and Semiparametric Estimation
+### IPW Without Censoring
+
+
+- Only some observed paths are consistent with the target regime.
+
+The **treatment-regime weight** is
+
+$$
+W_{jki}
+=
+\frac{Z^{(1)}_{ji}}{\pi^{(1)}_j}
+\left[
+(1-R_i)
++
+\frac{R_iZ^{(2)}_{ki}}{\pi^{(2)}_k}
+\right].
+$$
+
+- Z are the observed treatment indicators, and $\pi$ is the known randomization probabilities. 
+
+<div style="height: 1em;"></div>
+
+The IPW estimator for $E\{h(T_{jki})\}$is
+
+$$
+\widehat\mu^{IPW}_{jk}
+=
+\frac{1}{n}
+\sum_{i=1}^n
+W_{jki}h(T_i).
+$$
+
+
+## 13.1.2. Nonparametric and Semiparametric Estimation
+### IPW Without Censoring
+
+The weight
+
+$$
+W_{jki}
+=
+\frac{Z^{(1)}_{ji}}{\pi^{(1)}_j}
+\left[
+(1-R_i)
++
+\frac{R_iZ^{(2)}_{ki}}{\pi^{(2)}_k}
+\right]
+$$
+
+
+
+1. For nonresponders under $A_1=j$, $R_i=0.$ So
+
+$$
+W_{jki}
+=
+\frac{Z^{(1)}_{ji}}{\pi^{(1)}_j}.
+$$
+
+2. For responders under $A_1=j$ who receive $A_2=k,\ R_i=1,\ Z^{(2)}_{ki}=1.$ So
+
+$$
+W_{jki}
+=
+\frac{Z^{(1)}_{ji}}{\pi^{(1)}_j}
+\frac{1}{\pi^{(2)}_k}.
+$$
+
+> Larger weights are assigned to subjects who follow the regime.
+
+## 13.1.2. Nonparametric and Semiparametric Estimation
+### Adding Right Censoring
+
+- With right censoring, we only observe
+
+$$
+U_i=\min(T_i,C_i),
+\qquad
+\Delta_i=I(T_i\le C_i).
+$$
+
+The censoring survival function is
+
+$$
+K(t)=P(C_i>t).
+$$
+
+- The inverse probability of censoring weight is
+
+$$
+\frac{\Delta_i}{\widehat K(U_i)}.
+$$
+
+Thus the censored IPW estimator is
+
+$$
+\widehat\mu^{IPW,cen}_{jk}
+=
+\frac{1}{n}
+\sum_{i=1}^n
+\frac{\Delta_i}{\widehat K(U_i)}
+W_{jki}h(U_i).
+$$
+
+
+> This is the same weighting idea twice: treatment-regime weighting plus censoring weighting.
+
+
+## 13.1.2. Nonparametric and Semiparametric Estimation
+### Variance Estimation: Sandwich and Influence Functions
+
+1. For the uncensored IPW estimator,
+
+$$
+\widehat\mu^{IPW}_{jk}
+=
+\frac{1}{n}
+\sum_{i=1}^n
+W_{jki}h(T_i),
+$$
+
+a simple *sandwich-type variance estimator* is based on the empirical variability of
+
+$$
+W_{jki}h(T_i)-\widehat\mu^{IPW}_{jk}.
+$$
+
+2. For censored data, a simple version treats $\widehat K(U_i)$ as known and applies the same sandwich estimator to
+
+$$
+\frac{\Delta_i}{\widehat K(U_i)}
+W_{jki}h(U_i)-\widehat\mu^{IPW,cen}_{jk}.
+$$
+
+But because $\hat{K}(U_i)$ is itself estimated, the more complete variance uses influence-function or M-estimation theory. (Formula 13.14 in the book.)
+
+
+## 13.1.2. Nonparametric and Semiparametric Estimation
+### Semiparametric Augmented IPW
+
+- IPW is valid, but it can be inefficient because it mainly uses weighted outcomes from subjects consistent with the target regime.
+
+> The semiparametric idea is to use history information to predict the final survival feature.
+
+- The target regime is $d(A_1=1,A_2=k),\ k=1,2$
+
+<div style="height: 1em;"></div>
+
+- The efficient augmentation uses the conditional mean
+
+$$
+\theta_h(T_i^R, G_i^H(T_i^R))
+=
+E\{h(T_i)\mid T_i^R, G_i^H(T_i^R),R_i=1,Z^{(2)}_{ki}=1\}.
+$$
+
+A **prediction of the mean survival** using information available around the second-stage decision.
+
+
+
+## 13.1.2. Nonparametric and Semiparametric Estimation
+### Semiparametric Augmented IPW
+
+> The augmented IPW estimator has the form
+$$
+\widehat\mu^{AIPW}_{1k}
+=
+\frac{1}{n}
+\sum_{i=1}^n
+\left[
+\left\{
+(1-R_i)
++
+\frac{R_iZ^{(2)}_{ki}}{\pi^{(2)}_k}
+\right\}
+h(T_i)
+-
+R_i
+\left\{
+\frac{Z^{(2)}_{ki}-\pi^{(2)}_k}{\pi^{(2)}_k}
+\right\}
+\widehat\theta_h(T_i^R, G_i^H(T_i^R))
+\right].
+$$
+
+- The second term is an augmentation term:
+
+$$
+\text{randomization imbalance}
+\times
+\text{predicted survival feature}.
+$$
+
+
+- With censoring, the same estimator can be multiplied by
+
+$$
+\frac{\Delta_i}{\widehat K(U_i)}.
+$$
+
+
+- The censored augmented estimator is **not necessarily the fully optimal** estimator.
+
+- Efficiency gains can occur by **replacing design probabilities with empirical values**
+
+
+
+## 13.1.2. Nonparametric and Semiparametric Estimation
+### G-Computation 
+- The regime-level estimand can be decomposed as
+
+$$
+\mu_{jk}
+=
+E\{h(T_{jki})\}
+=
+(1-\pi_j^{(R)})E\{h(T^*_{j0i})\}
++
+\pi_j^{(R)}E\{h(T^*_{jki})\},
+$$
+
+where $\pi_j^{(R)}=P(R_{ji}=1)$.
+
+- In the absence of covariates and censoring, estimate the three pieces by empirical means:
+
+$$
+\widehat\pi_j^{(R)}
+=
+\frac{\sum_{i=1}^n Z^{(1)}_{ji}R_i}
+{\sum_{i=1}^n Z^{(1)}_{ji}},
+$$
+
+$$
+\widehat E\{h(T^*_{j0i})\}
+=
+\frac{\sum_{i=1}^n Z^{(1)}_{ji}(1-R_i)h(T_i)}
+{\sum_{i=1}^n Z^{(1)}_{ji}(1-R_i)}, \quad
+\widehat E\{h(T^*_{jki})\}
+=
+\frac{\sum_{i=1}^n Z^{(1)}_{ji}R_iZ^{(2)}_{ki}h(T_i)}
+{\sum_{i=1}^n Z^{(1)}_{ji}R_iZ^{(2)}_{ki}}.
+$$
+
+
+> Plugging these into the decomposition gives
+$$
+\widehat\mu^{gcomp}_{jk}
+=
+(1-\widehat\pi_j^{(R)})
+\widehat E\{h(T^*_{j0i})\}
++
+\widehat\pi_j^{(R)}
+\widehat E\{h(T^*_{jki})\}.
+$$
+
+
+## 13.1.2. Nonparametric and Semiparametric Estimation
+### G-Computation 
+
+- With censoring, replace each observed outcome contribution by an inverse-censoring-weighted contribution:
+
+$$
+h(T_i)
+\quad \leadsto \quad
+\frac{\Delta_i}{\widehat K(U_i)}h(U_i).
+$$
+
+Then
+$$
+\widehat\mu^{gcomp,cen}_{jk}
+=
+\frac{1}{n}
+\sum_{i=1}^n
+\frac{\Delta_i}{\widehat K(U_i)}
+\frac{Z^{(1)}_{ji}}{\widehat\pi^{(1)}_j}
+\left[
+(1-R_i)
++
+\frac{R_iZ^{(2)}_{ki}}{\widehat\pi^{(2)}_k}
+\right]
+h(U_i).
+$$
+
+> Comparison: **Equivelent under this simple setting**.
+>
+> 1. IPW upweights the regime-followers.
+>
+> 2. G-computation starts from the response-path decomposition and estimates each component.
+
+::: {.big-title}
+## 13.1.3 Parametric Approaches
+:::
+
+## 13.1.3 Parametric Approaches
+
+> The parametric approach assumes a probability model for the counterfactual survival times.
+
+For each first-stage treatment $j$ and survival path $k$,
+
+$$
+T^*_{jki}\sim f_{jk}(\cdot;\theta_{jk}),
+\qquad j=1,2,\quad k=0,1,2.
+$$
+  $k=0$ denotes the nonresponder path after $A_1=j$.
+
+  $k=1,2$ denote responder paths followed by maintenance treatment $A_2=k$.
+
+
+- The **regime mean** is
+
+$$
+\mu_{jk}
+=
+(1-\pi_j^{(R)})\gamma_{j0}
++
+\pi_j^{(R)}\gamma_{jk}, 
+$$
+
+where $\gamma_{jk}(\theta_{jk})=E_{\theta_{jk}}\{h(T^*_{jki})\}.$
+
+
+## 13.1.3 Parametric Approaches
+### Observed Likelihood Without Censoring
+
+
+> The likelihood contribution can be written as:
+$$
+L_i
+=
+\prod_{j=1}^2
+\left[
+\pi_j^{(1)}
+\left\{
+\pi_j^{(R)}
+\prod_{k=1}^2
+\left(\pi_k^{(2)}f_{jk}(T_i;\theta_{jk})\right)^{Z^{(2)}_{ki}}
+\right\}^{R_i}
+\left\{
+(1-\pi_j^{(R)})f_{j0}(T_i;\theta_{j0})
+\right\}^{1-R_i}
+\right]^{Z^{(1)}_{ji}}.
+$$
+
+<div style="height: 1em;"></div>
+
+- The likelihood separates into two conceptual parts:
+
+$$
+L(\pi,\theta)
+=
+L_\pi(\pi)
+\times
+L_\theta(\theta).
+$$
+
+We can separately estimated:
+
+1. The randomization/response probabilities $\pi$.
+
+2. The path-specific survival parameters $\theta$.
+
+
+
+## 13.1.3 Parametric Approaches
+### MLE
+
+- From the factorized likelihood, the probability parameters are estimated by empirical proportions:
+
+$$
+\widehat\pi_j^{(1)}
+=
+\frac{\sum_{i=1}^n Z^{(1)}_{ji}}{n}, \quad 
+\widehat\pi_j^{(R)}
+=
+\frac{\sum_{i=1}^n Z^{(1)}_{ji}R_i}
+{\sum_{i=1}^n Z^{(1)}_{ji}}, \quad
+\widehat\pi_k^{(2)}
+=
+\frac{\sum_{i=1}^n R_iZ^{(2)}_{ki}}
+{\sum_{i=1}^n R_i}.
+$$
+
+
+- The survival model parameters are **estimated path by path**.
+
+  1. For nonresponders after $A_1=j$, estimate $\theta_{j0}$
+using only subjects with
+
+  2. For responders following $A_1=j$ and $A_2=k$, estimate $\theta_{jk}$
+
+
+Then, by the invariance property of MLE,
+
+$$
+\widehat\mu_{jk}
+=
+(1-\widehat\pi_j^{(R)})\widehat\gamma_{j0}
++
+\widehat\pi_j^{(R)}\widehat\gamma_{jk}.
+$$
+
+
+> The parametric estimator is equivelent to IPW and G-computation when marginal distribution of counterfactual survival time is exponential,
+
+
+## 13.1.3 Parametric Approaches
+### Parametric Likelihood With Right Censoring
+
+- The survival contribution for a path-specific model becomes
+
+$$
+f_{jk}(U_i;\theta_{jk})^{\Delta_i}
+S_{jk}(U_i;\theta_{jk})^{1-\Delta_i},
+$$
+
+where
+
+$$
+S_{jk}(u;\theta_{jk})
+=
+P_{\theta_{jk}}(T^*_{jki}>u).
+$$
+
+
+- For the exponential model, the censored MLEs are
+
+$$
+\widehat\theta^\delta_{j0}
+=
+\frac{\sum_{i=1}^n Z^{(1)}_{ji}(1-R_i)U_i}
+{\sum_{i=1}^n \Delta_i Z^{(1)}_{ji}(1-R_i)},\qquad
+\widehat\theta^\delta_{jk}
+=
+\frac{\sum_{i=1}^n Z^{(1)}_{ji}R_iZ^{(2)}_{ki}U_i}
+{\sum_{i=1}^n \Delta_i Z^{(1)}_{ji}R_iZ^{(2)}_{ki}}.
+$$
+
+Then
+
+$$
+\widehat\mu_{jk}
+=
+(1-\widehat\pi_j^{(R)})\widehat\theta^\delta_{j0}
++
+\widehat\pi_j^{(R)}\widehat\theta^\delta_{jk}.
+$$
+
+
+> The censored likelihood estimator does not reduce to the semiparametric estimators because censoring is handled through the survival likelihood.
+
+
+
+## 13.1.3 Parametric Approaches
+### Inference: Covariance and Wald Tests
+
+- The regime mean estimator is
+
+$$
+\widehat\mu_{jk}
+=
+(1-\widehat\pi_j^{(R)})\widehat\gamma_{j0}
++
+\widehat\pi_j^{(R)}\widehat\gamma_{jk}.
+$$
+
+  A first-order Taylor expansion gives the **approximate variance**
+
+$$
+\operatorname{var}(\widehat\mu_{jk})
+\approx
+\sigma^2_{nr,j}(\gamma_{jk}-\gamma_{j0})^2
++
+\sigma^2_{nj0}(1-\pi_j^{(R)})^2
++
+\sigma^2_{njk}(\pi_j^{(R)})^2.
+$$
+
+- For **comparing regimes**, the covariance matters because two regimes may share a common path. For example, $\widehat\mu_{j1}$ and $\widehat\mu_{j2}$ share the same nonresponder component after $A_1=j$.
+
+ *Wald-type tests* can be used for testing induction treatment means:
+
+$$
+H_0:
+\frac{\mu_{11}+\mu_{12}}{2}
+-
+\frac{\mu_{21}+\mu_{22}}{2}
+=0.
+$$
+
+
+
