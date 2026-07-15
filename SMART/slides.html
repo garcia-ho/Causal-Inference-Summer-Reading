@@ -1712,6 +1712,379 @@ H_0:
 \frac{\mu_{21}+\mu_{22}}{2}
 =0.
 \]</span></p>
+</section>
+<section id="testing-survival-probabilities-across-dtrs" class="slide level2 big-title">
+<h2>13.2. Testing survival probabilities across DTRs</h2>
+</section>
+<section id="weighted-log-rank-test" class="slide level2">
+<h2>13.2.1 Weighted Log-rank Test</h2>
+<ul>
+<li>So far, the target was a scalar regime-level survival feature:</li>
+</ul>
+<p><span class="math display">\[
+\mu_{jk}=E\{h(T_{jki})\}.
+\]</span></p>
+<ul>
+<li>The log-rank setting moves from a single summary to the whole survival experience under a DTR:</li>
+</ul>
+<p><span class="math display">\[
+S_{jk}(t)=P(T_{jki}&gt;t), \quad
+\lambda(t)
+=
+\lim_{\Delta t\to 0}
+\frac{
+P(t\le T&lt;t+\Delta t \mid T\ge t)
+}{
+\Delta t
+}, \quad
+\Lambda_{jk}(t)=\int_0^t \lambda_{jk}(s)\,ds
+\]</span></p>
+<p>we test equality of survival distributions, usually through cumulative hazards:</p>
+<p><span class="math display">\[
+H_0:\Lambda_{jk}(t)=\Lambda_{j'k'}(t),
+\qquad 0\le t\le L.
+\]</span></p>
+<blockquote>
+<p>The weighted log-rank test replaces ordinary risk sets and event counts with inverse-randomization-weighted risk sets and event counts.</p>
+</blockquote>
+</section>
+<section id="weighted-log-rank-test-1" class="slide level2">
+<h2>13.2.1 Weighted Log-rank Test</h2>
+<h3 id="weighted-risk-sets-and-event-counts">Weighted Risk Sets and Event Counts</h3>
+<p>For each subject, define the usual survival counting-process quantities:</p>
+<p><span class="math display">\[
+N_i(t)=I(U_i\le t,\Delta_i=1),
+\qquad
+Y_i(t)=I(U_i\ge t).
+\]</span></p>
+<ul>
+<li><p><span class="math inline">\(N_i(t)\)</span> event indicator</p></li>
+<li><p><span class="math inline">\(Y_i(t)\)</span>: whether the subject is still at risk just before time <span class="math inline">\(t\)</span>.</p></li>
+</ul>
+<p>For regime <span class="math inline">\(d(A_1=j,A_2=k)\)</span>, define a regime-consistency weight:</p>
+<p><span class="math display">\[
+W_{jki}(t)
+=
+\frac{Z^{(1)}_{ji}}{\pi^{(1)}_j}
+\left[
+1-R_i(t)
++
+\frac{R_i(t)Z^{(2)}_{ki}}{\pi^{(2)}_k}
+\right].
+\]</span></p>
+<p>Then the <strong>weighted risk set</strong> and <strong>weighted event process</strong> are</p>
+<p><span class="math display">\[
+\bar Y_{jk}(t)
+=
+\sum_{i=1}^n W_{jki}(t)Y_i(t), \qquad
+d\bar N_{jk}(t)
+=
+\sum_{i=1}^n W_{jki}(t)dN_i(t).
+\]</span></p>
+</section>
+<section id="weighted-log-rank-test-2" class="slide level2">
+<h2>13.2.1 Weighted Log-rank Test</h2>
+<h3 id="weighted-risk-sets-and-event-counts-1">Weighted Risk Sets and Event Counts</h3>
+<blockquote>
+<p><span class="math display">\[
+W_{jki}(t)=
+\frac{Z^{(1)}_{ji}}{\pi^{(1)}_j}
+\left[
+1-R_i(t)
++
+\frac{R_i(t)Z^{(2)}_{ki}}{\pi^{(2)}_k}
+\right].
+\]</span></p>
+</blockquote>
+<ul>
+<li>Response indicator <span class="math inline">\(R_i(t)\)</span> allows the subject’s contribution to change over time.</li>
+</ul>
+<ol type="1">
+<li><p>Before response occurs <span class="math inline">\(R_i(t)=0,\)</span> the subject contributes to both regimes with the same <span class="math inline">\(A_1=j\)</span>: <span class="math display">\[
+W_{jki}(t)
+=
+\frac{Z^{(1)}_{ji}}{\pi^{(1)}_j}.
+\]</span></p></li>
+<li><p>After response occurs <span class="math inline">\(R_i(t)=1,\)</span> it contributes only to the regime matching the assigned maintenance treatment:</p></li>
+</ol>
+<p><span class="math display">\[
+W_{jki}(t)
+=
+\frac{Z^{(1)}_{ji}}{\pi^{(1)}_j}
+\frac{Z^{(2)}_{ki}}{\pi^{(2)}_k}.
+\]</span></p>
+</section>
+<section id="weighted-log-rank-test-3" class="slide level2">
+<h2>13.2.1 Weighted Log-rank Test</h2>
+<h3 id="weighted-log-rank-statistic-for-two-regimes">Weighted Log-Rank Statistic for Two Regimes</h3>
+<p>Compare two DTRs: <span class="math inline">\(d(A_1=j,A_2=k)\ \text{and}\ d(A_1=j',A_2=k')\)</span>.</p>
+<p>The <strong>weighted log-rank statistic</strong> has the same structure as the ordinary log-rank statistic:</p>
+<p><span class="math display">\[
+Z^{W}_{jk,j'k'}(L)
+=
+\int_0^L
+\frac{
+\bar Y_{jk}(s)\bar Y_{j'k'}(s)
+}{
+\bar Y_{jk}(s)+\bar Y_{j'k'}(s)
+}
+\left[
+\frac{d\bar N_{jk}(s)}{\bar Y_{jk}(s)}
+-
+\frac{d\bar N_{j'k'}(s)}{\bar Y_{j'k'}(s)}
+\right].
+\]</span></p>
+<ul>
+<li>The two terms inside the brackets estimate instantaneous event rates:</li>
+</ul>
+<p><span class="math display">\[
+\frac{d\bar N_{jk}(s)}{\bar Y_{jk}(s)}
+\approx
+d\Lambda_{jk}(s), \quad
+\frac{d\bar N_{j'k'}(s)}{\bar Y_{j'k'}(s)}
+\approx
+d\Lambda_{j'k'}(s).
+\]</span></p>
+<ul>
+<li>The factor put high weight on time points where both weighted risk sets are large:</li>
+</ul>
+<p><span class="math display">\[
+\frac{
+\bar Y_{jk}(s)\bar Y_{j'k'}(s)
+}{
+\bar Y_{jk}(s)+\bar Y_{j'k'}(s)
+}
+\]</span></p>
+</section>
+<section id="weighted-log-rank-test-4" class="slide level2">
+<h2>13.2.1 Weighted Log-rank Test</h2>
+<h3 id="covariance-adjustment">Covariance Adjustment</h3>
+<p><span class="math display">\[
+H_0:\Lambda_{jk}(t)=\Lambda_{j'k'}(t),
+\qquad 0\le t\le L,
+\]</span></p>
+<p>the weighted log-rank statistic has mean zero asymptotically.</p>
+<ul>
+<li>A standardized two-sided level-<span class="math inline">\(\alpha\)</span> test can be written as</li>
+</ul>
+<p><span class="math display">\[
+T^W_{jk,j'k'}(L)
+=
+\frac{n^{-1/2}Z^W_{jk,j'k'}(L)}
+{\widehat\sigma_{jk,j'k'}(L)}, \quad
+|T^W_{jk,j'k'}(L)|&gt;z_{1-\alpha/2}.
+\]</span></p>
+<ul>
+<li><strong>Covariance</strong>: embedded DTRs can share subjects and treatment paths.</li>
+</ul>
+<p>For example, <span class="math inline">\(d(A_1=1,A_2=1)\)</span> and <span class="math inline">\(d(A_1=1,A_2=2)\)</span> share <span class="math inline">\((A_1=1,R=0).\)</span></p>
+<blockquote>
+<p>The variance must account for overlap between regimes.</p>
+</blockquote>
+</section>
+<section id="weighted-log-rank-test-5" class="slide level2">
+<h2>13.2.1 Weighted Log-rank Test</h2>
+<h3 id="comparing-all-four-embedded-regimes">Comparing All Four Embedded Regimes</h3>
+<ul>
+<li>The global null for comparing four embedded regimes is equality of all cumulative hazards:</li>
+</ul>
+<p><span class="math display">\[
+H_0:
+\Lambda_{11}(t)=\Lambda_{12}(t)=\Lambda_{21}(t)=\Lambda_{22}(t),
+\qquad 0\le t\le L.
+\]</span></p>
+<ul>
+<li>Define contrast vector then calculate the weighted log-rank statistics for pairwise comparisons:</li>
+</ul>
+<p><span class="math display">\[
+\zeta(t)
+=
+\begin{pmatrix}
+\Lambda_{11}(t)-\Lambda_{12}(t)\\
+\Lambda_{11}(t)-\Lambda_{21}(t)\\
+\Lambda_{11}(t)-\Lambda_{22}(t)
+\end{pmatrix} \quad \longrightarrow \quad
+Z^{MW}_n(L)
+=
+\begin{pmatrix}
+Z^W_{11,12}(L)\\
+Z^W_{11,21}(L)\\
+Z^W_{11,22}(L)
+\end{pmatrix}.
+\]</span></p>
+<p>Under the global null, with estimated covariance matrix <span class="math inline">\(\widehat\Sigma(L),\)</span> the global test statistic is</p>
+<p><span class="math display">\[
+T^{MW}_n(L)
+=
+n^{-1}
+Z^{MW}_n(L)^\top
+\widehat\Sigma(L)^{-1}
+Z^{MW}_n(L)\overset{approx}{\sim}
+\chi^2_3.
+\]</span></p>
+</section>
+<section id="adjusting-for-patient-information" class="slide level2 big-title">
+<h2>13.2.2 Adjusting for Patient Information</h2>
+</section>
+<section id="adjusting-for-patient-information-1" class="slide level2">
+<h2>13.2.2 Adjusting for Patient Information</h2>
+<h3 id="covariate-adjusted-survival-modeling">Covariate-Adjusted Survival Modeling</h3>
+<p>The weighted log-rank test compares survival curves across embedded DTRs。</p>
+<p><span class="math display">\[
+H_0:
+\Lambda_{jk}(t)=\Lambda_{lm}(t),
+\qquad 0\le t\le L.
+\]</span></p>
+<p>But it does not directly adjust for baseline prognostic information (covariates <span class="math inline">\(X_i\)</span>)</p>
+<div style="height: 1em;">
+
+</div>
+<blockquote>
+<p>Can auxiliary patient information improve efficiency in survival hazards comparison?</p>
+</blockquote>
+<p>This section is about <strong>weighted proportional hazards regression.</strong></p>
+</section>
+<section id="adjusting-for-patient-information-2" class="slide level2">
+<h2>13.2.2 Adjusting for Patient Information</h2>
+<h3 id="separate-path-regimes-with-a-cox-model">Separate-Path Regimes With a Cox Model</h3>
+<p>Consider comparing two regimes that do not share treatment paths:</p>
+<p><span class="math display">\[
+d(A_1=1,A_2=k)
+\quad \text{vs.} \quad
+d(A_1=2,A_2=k).
+\]</span></p>
+<ul>
+<li><strong>A Cox proportional hazards model:</strong></li>
+</ul>
+<p><span class="math display">\[
+\lambda(t\mid Z^{(1)}_{1i},X_i)
+=
+\lambda_0(t)\exp\{Z^{(1)}_{1i}\beta+X_i^\top\alpha\}.
+\]</span></p>
+<p><span class="math inline">\(Z^{(1)}_{1i}=1\)</span> indicates the regime beginning with <span class="math inline">\(A_1=1\)</span>.</p>
+<ul>
+<li>The weighted pseudo-score equation is</li>
+</ul>
+<p><span class="math display">\[
+U_n^w(\beta)
+=
+\sum_{i=1}^n
+\int_0^t
+W_i
+\left[
+Z^{(1)}_{1i}
+-
+\frac{
+\sum_{i=1}^n W_iZ^{(1)}_{1i}Y_i(s)\exp\{Z^{(1)}_{1i}\beta\}
+}{
+\sum_{i=1}^n W_iY_i(s)\exp\{Z^{(1)}_{1i}\beta\}
+}
+\right]
+dN_i(s) =0 .
+\]</span></p>
+<p>The weight is</p>
+<p><span class="math display">\[
+W_i
+=
+1-R_i
++
+\frac{R_iZ^{(2)}_{ki}}{\pi^{(2)}_k}.
+\]</span></p>
+</section>
+<section id="adjusting-for-patient-information-3" class="slide level2">
+<h2>13.2.2 Adjusting for Patient Information</h2>
+<h3 id="separate-path-weighted-cox-model">Separate-Path Weighted Cox Model</h3>
+<ul>
+<li>The pseudo-score <span class="math inline">\(U_n^w(\beta)\)</span> is the ordinary Cox score, but with each subject weighted by <span class="math inline">\(W_i\)</span></li>
+</ul>
+<ol type="1">
+<li><p>For nonresponders, <span class="math inline">\(R_i=0 \Rightarrow W_i=1.\)</span></p></li>
+<li><p>For responders assigned to the target maintenance treatment <span class="math inline">\(A_2=k\)</span>,</p></li>
+</ol>
+<p><span class="math display">\[
+R_i=1,\quad Z^{(2)}_{ki}=1
+\quad \Rightarrow \quad
+W_i=\frac{1}{\pi^{(2)}_k}.
+\]</span></p>
+<ol start="3" type="1">
+<li>For responders assigned to the other maintenance treatment,</li>
+</ol>
+<p><span class="math display">\[
+R_i=1,\quad Z^{(2)}_{ki}=0
+\quad \Rightarrow \quad
+W_i=0.
+\]</span></p>
+<blockquote>
+<p>In this separate-path case, the score test for <span class="math inline">\(H_0:\beta=0\)</span> from the weighted Cox model is equivalent to the weighted log-rank test with time-independent weights.</p>
+</blockquote>
+</section>
+<section id="adjusting-for-patient-information-4" class="slide level2">
+<h2>13.2.2 Adjusting for Patient Information</h2>
+<h3 id="shared-path-regimes">Shared-Path Regimes</h3>
+<p>Consider comparing:</p>
+<p><span class="math display">\[
+d(A_1=1,A_2=1)
+\quad \text{vs.} \quad
+d(A_1=1,A_2=2).
+\]</span></p>
+<p>These regimes share the nonresponder path: <span class="math inline">\((A_1=1,R=0).\)</span></p>
+<ul>
+<li>A <strong>stratified proportional hazards model</strong>:</li>
+</ul>
+<p><span class="math display">\[
+\lambda_{jk}(t\mid X)
+=
+\lambda_{0jk}(t)\exp\{X^\top\beta\},
+\qquad j,k=1,2.
+\]</span></p>
+<ol type="1">
+<li><p>Each DTR has its own baseline hazard: <span class="math inline">\(\lambda_{0jk}(t)\)</span>. So hazards across regimes do not need to be proportional.</p></li>
+<li><p>The covariate effect <span class="math inline">\(\beta\)</span> is common across regimes.:</p></li>
+</ol>
+</section>
+<section id="adjusting-for-patient-information-5" class="slide level2">
+<h2>13.2.2 Adjusting for Patient Information</h2>
+<h3 id="shared-path-regimes-1">Shared-Path Regimes</h3>
+<p>For each regime, define the time-independent regime weight</p>
+<p><span class="math display">\[
+W_{jki}
+=
+\frac{Z^{(1)}_{ji}}{\pi^{(1)}_j}
+\left[
+1-R_i
++
+\frac{R_iZ^{(2)}_{ki}}{\pi^{(2)}_k}
+\right].
+\]</span></p>
+<p>The weighted stratified Cox pseudo-score equation is</p>
+<p><span class="math display">\[
+U_n^w(\beta)
+=
+\sum_{i=1}^n
+\sum_{j=1}^2
+\sum_{k=1}^2
+\int_0^t
+W_{jki}
+\left[
+X_i
+-
+\frac{
+\sum_{i=1}^n W_{jki}X_iY_i(s)\exp\{X_i^\top\beta\}
+}{
+\sum_{i=1}^n W_{jki}Y_i(s)\exp\{X_i^\top\beta\}
+}
+\right]
+dN_i(s) = 0.
+\]</span></p>
+<p>This is equivalent to constructing regime-specific weighted counting processes:</p>
+<p><span class="math display">\[
+Y_{jki}(s)=W_{jki}Y_i(s),
+\qquad
+dN_{jki}(s)=W_{jki}dN_i(s).
+\]</span></p>
+<blockquote>
+<p>Create four copies of the data, one copy for each regime, attach the corresponding regime weight, stack the data, and fit a stratified Cox model.</p>
+</blockquote>
 
 
 </section></section>
