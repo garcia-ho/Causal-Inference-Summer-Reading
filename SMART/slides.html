@@ -885,9 +885,333 @@ P(\text{next response good})=0.4.
 <li><p>When regimes diverge before the last stage, the standard formula ignoring covariance generally achieves power close to <span class="math inline">\(0.80\)</span>.</p></li>
 <li><p>When regimes diverge only at the final stage, the required sample size is very large.</p></li>
 </ul>
-
+</section>
+<section class="slide level2">
 
 </section>
+<section>
+<section id="chapter-13" class="title-slide slide level1 big-title center">
+<h1>Chapter 13</h1>
+<p>Methods for analyzing DTRs with censored survival data</p>
+</section>
+<section id="estimating-the-effect-of-a-dtr-on-overall-survival" class="slide level2 big-title">
+<h2>13.1. Estimating the effect of a DTR on overall survival</h2>
+</section>
+<section id="effect-of-a-dtr-on-overall-survival" class="slide level2">
+<h2>13.1.1 Effect of a DTR on Overall Survival</h2>
+<h3 id="survival-outcomes-in-a-smart">Survival Outcomes in a SMART</h3>
+<ol type="1">
+<li>In the usual SMART setup, we may write the regime-specific estimand as</li>
+</ol>
+<p><span class="math display">\[
+\mu_d=E(Y_d).
+\]</span></p>
+<ol start="2" type="1">
+<li>Here the endpoint is a survival time, so the corresponding object is</li>
+</ol>
+<p><span class="math display">\[
+\mu_{jk}=E\{h(T_{jki})\},
+\]</span></p>
+<ul>
+<li><span class="math inline">\(T_{jki}\)</span> is the counterfactual survival time under the two-stage embedded regime</li>
+</ul>
+<p><span class="math display">\[
+d(A_1=j,A_2=k).
+\]</span></p>
+<ul>
+<li>The function <span class="math inline">\(h(\cdot)\)</span> allows different survival summaries, for example:</li>
+</ul>
+<p><span class="math display">\[
+h(T)=T
+\quad \Rightarrow \quad
+\mu_{jk}=E(T_{jki}),
+\]</span></p>
+<p><span class="math display">\[
+h(T)=I(T&gt;t)
+\quad \Rightarrow \quad
+\mu_{jk}=P(T_{jki}&gt;t).
+\]</span></p>
+<blockquote>
+<p><span class="math inline">\(T_{jki}\)</span> is not observed for everyone, and even the observed survival time may be censored.</p>
+</blockquote>
+</section>
+<section id="effect-of-a-dtr-on-overall-survival-1" class="slide level2">
+<h2>13.1.1 Effect of a DTR on Overall Survival</h2>
+<h3 id="regimes">Regimes</h3>
+<ul>
+<li>The motivating design is a <strong>two-stage</strong> SMART with <strong>overall survival</strong> as the primary endpoint.</li>
+</ul>
+<ol type="1">
+<li>At stage 1, each patient is randomized to one of two induction treatments:</li>
+</ol>
+<p><span class="math display">\[
+A_1=1
+\quad \text{or} \quad
+A_1=2.
+\]</span></p>
+<p>After the first-stage treatment, response is evaluated:</p>
+<p><span class="math display">\[
+R_i=
+\begin{cases}
+1, &amp; \text{response and eligibility for maintenance therapy},\\
+0, &amp; \text{no response or no eligibility for maintenance therapy}.
+\end{cases}
+\]</span></p>
+<ol start="2" type="1">
+<li><em>Only responders</em> are randomized again to maintenance treatment:</li>
+</ol>
+<p><span class="math display">\[
+A_2=1
+\quad \text{or} \quad
+A_2=2.
+\]</span></p>
+<ul>
+<li>The four embedded regimes are</li>
+</ul>
+<p><span class="math display">\[
+d(A_1=j,\ A_2=k),
+\qquad j,\ k\in\{1,\ 2\}.
+\]</span></p>
+<blockquote>
+<p>In the second stage,nonresponders remain part of the regime but do not receive <span class="math inline">\(A_2\)</span>.</p>
+</blockquote>
+</section>
+<section id="effect-of-a-dtr-on-overall-survival-2" class="slide level2">
+<h2>13.1.1 Effect of a DTR on Overall Survival</h2>
+<h3 id="regimes-1">Regimes</h3>
+<ul>
+<li>For a fixed embedded regime</li>
+</ul>
+<p><span class="math display">\[
+d(A_1=j,A_2=k),
+\]</span></p>
+<p>the intended rule is:</p>
+<p><span class="math display">\[
+\text{start with }A_1=j;
+\qquad
+\text{if }R=1,\text{ give }A_2=k.
+\]</span></p>
+<ul>
+<li><p>Hence <strong>one DTR contains two possible observed paths</strong>:</p>
+<ol type="1">
+<li><p><span class="math inline">\((A_1=j,R=0)\)</span></p></li>
+<li><p><span class="math inline">\((A_1=j,R=1,A_2=k)\)</span></p></li>
+</ol></li>
+</ul>
+<blockquote>
+<p>The target is not the survival distribution among responders but the survival distribution if the entire population were assigned to the rule: <span class="math display">\[
+A_1=j,
+\qquad
+A_2=k \text{ only if response occurs}.
+\]</span></p>
+</blockquote>
+</section>
+<section id="effect-of-a-dtr-on-overall-survival-3" class="slide level2">
+<h2>13.1.1 Effect of a DTR on Overall Survival</h2>
+<h3 id="missing-data-problem">Missing-Data Problem</h3>
+<ul>
+<li>Suppose the <strong>target regime</strong> is</li>
+</ul>
+<p><span class="math display">\[
+d(A_1=1,\ A_2=1).
+\]</span></p>
+<ol type="1">
+<li><p>A subject consistent with the regime has an observed path:</p>
+<p><span class="math inline">\((A_1=1,\ R=1,\ A_2=1)\)</span></p></li>
+</ol>
+<div style="height: 1em;">
+
+</div>
+<ol start="2" type="1">
+<li>A subject NOT consistent with the regime <em>may</em> have an observed path <span class="math inline">\((A_1=1,\ R=1,\ A_2=2)\)</span> or <span class="math inline">\((A_1=2,\ R=0)\)</span></li>
+</ol>
+<blockquote>
+<p>For each target DTR, only a `subset of observed paths directly contribute.</p>
+</blockquote>
+</section>
+<section id="effect-of-a-dtr-on-overall-survival-4" class="slide level2">
+<h2>13.1.1 Effect of a DTR on Overall Survival</h2>
+<h3 id="counterfactual-response-and-survival-variables">Counterfactual Response and Survival Variables</h3>
+<ul>
+<li>For each patient <span class="math inline">\(i\)</span>, define the potential response under <strong>first-stage treatment</strong> <span class="math inline">\(j\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+R_{ji}
+=
+\text{response status if }A_1=j.
+\]</span></p>
+<ol type="1">
+<li>Define the nonresponder survival time:</li>
+</ol>
+<p><span class="math display">\[
+T^{*}_{j0i}
+=
+\text{survival time under }A_1=j\text{ with NO maintenance}.
+\]</span></p>
+<ol start="2" type="1">
+<li>Define similarly for responder:</li>
+</ol>
+<p><span class="math display">\[
+T^{*}_{jki}
+=
+\text{survival time under }A_1=j\text{ followed by }A_2=k.
+\]</span></p>
+<ul>
+<li>The time from initial randomization to maintenance therapy (<strong>Only for responders</strong>) is <span class="math inline">\(T^R_{ji}.\)</span></li>
+</ul>
+<blockquote>
+<p>So the counterfactual data for patient <span class="math inline">\(i\)</span> contain <span class="math display">\[
+\{R_{ji},T^{*}_{j0i},T^R_{ji},T^{*}_{jki}:j=1,2;\ k=1,2\}.
+\]</span></p>
+</blockquote>
+</section>
+<section id="effect-of-a-dtr-on-overall-survival-5" class="slide level2">
+<h2>13.1.1 Effect of a DTR on Overall Survival</h2>
+<h3 id="regime-specific-counterfactual-survival-time">Regime-Specific Counterfactual Survival Time</h3>
+<ul>
+<li>For regime <span class="math inline">\(d(A_1=j,A_2=k)\)</span>, the <strong>counterfactual survival time</strong> is defined as</li>
+</ul>
+<p><span class="math display">\[
+T_{jki}
+=
+(1-R_{ji})T^{*}_{j0i}
++
+R_{ji}T^{*}_{jki}.
+\tag{13.1}
+\]</span></p>
+<div style="height: 1em;">
+
+</div>
+<p>Thus, <span class="math display">\[
+T_{jki}
+=
+\begin{cases}
+\text{survival under initial treatment }j\text{ without maintenance}, &amp; R_{ji}=0,\\
+\text{survival under initial treatment }j\text{ plus maintenance }k, &amp; R_{ji}=1.
+\end{cases}
+\]</span></p>
+</section>
+<section id="effect-of-a-dtr-on-overall-survival-6" class="slide level2">
+<h2>13.1.1 Effect of a DTR on Overall Survival</h2>
+<h3 id="target-survival-estimand-under-a-dtr">Target Survival Estimand Under a DTR</h3>
+<ul>
+<li>The <strong>regime-level estimand</strong> is</li>
+</ul>
+<p><span class="math display">\[
+\mu_{jk}=E\{h(T_{jki})\}
+=
+E\left[
+h\left\{
+(1-R_{ji})T^{\ell}_{j0i}
++
+R_{ji}T^{\ell}_{jki}
+\right\}
+\right].
+\]</span></p>
+<p>For mean survival,</p>
+<p><span class="math display">\[
+\mu_{jk}=E(T_{jki}).
+\]</span></p>
+<p>For survival probability at time <span class="math inline">\(t\)</span>,</p>
+<p><span class="math display">\[
+\mu_{jk}=P(T_{jki}&gt;t).
+\]</span></p>
+<blockquote>
+<p>Being administratively restricted to <span class="math inline">\(L\)</span>, the mean target becomes the restricted mean survival time (RMST) under a regime: <span class="math display">\[
+E\{T_{jki}^{(L)}\}=E\{\min(L,T_{jki})\}.
+\]</span></p>
+</blockquote>
+</section>
+<section id="effect-of-a-dtr-on-overall-survival-7" class="slide level2">
+<h2>13.1.1 Effect of a DTR on Overall Survival</h2>
+<h3 id="observed-treatment-and-response-data">Observed Treatment and Response Data</h3>
+<blockquote>
+<p>How to express what parts of these counterfactuals are observed?</p>
+</blockquote>
+<ul>
+<li><p>Denote the first-stage treatment indicator as <span class="math inline">\(Z^{(1)}_{ji}=I(A_{1i}=j)\)</span></p></li>
+<li><p><strong>For responders</strong>, denote the second-stage treatment indicator as <span class="math inline">\(Z^{(2)}_{ki}=I(A_{2i}=k)\)</span></p></li>
+<li><p>The observed response is <span class="math inline">\(R_i\)</span></p></li>
+<li><p>The observed time to maintenance therapy (Before stage 2) is <span class="math inline">\(T_i^R\)</span>.</p></li>
+<li><p>Without censoring, the observed overall survival time (2 stages) is <span class="math inline">\(T_i.\)</span></p></li>
+</ul>
+<p>The observed data can be summarized as</p>
+<p><span class="math display">\[
+D_i=
+\left\{
+Z^{(1)}_{1i},Z^{(1)}_{2i},
+R_i,
+T_i,
+R_iT_i^R,
+G_i^H(T_i)
+\right\}.
+\]</span></p>
+<p><span class="math inline">\(G_i^H(t)\)</span> denotes observed history information collected before time <span class="math inline">\(t\)</span>.</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>The factors <span class="math inline">\(R_iZ^{(2)}_{ki}\)</span> and <span class="math inline">\(R_iT_i^R\)</span> encode that second-stage treatment and maintenance time are only defined for responders.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="effect-of-a-dtr-on-overall-survival-8" class="slide level2">
+<h2>13.1.1 Effect of a DTR on Overall Survival</h2>
+<h3 id="consistency-observed-and-counterfactual-data">Consistency: Observed and Counterfactual Data</h3>
+<ul>
+<li>The <strong>observed response</strong> equals the potential response under the assigned first-stage treatment:</li>
+</ul>
+<p><span class="math display">\[
+R_i
+=
+Z^{(1)}_{1i}R_{1i}
++
+Z^{(1)}_{2i}R_{2i}.
+\tag{13.2}
+\]</span></p>
+<ul>
+<li>The <strong>observed time to maintenance</strong> is similarly</li>
+</ul>
+<p><span class="math display">\[
+T_i^R
+=
+Z^{(1)}_{1i}T^R_{1i}
++
+Z^{(1)}_{2i}T^R_{2i}.
+\tag{13.3}
+\]</span></p>
+<ul>
+<li>The <strong>observed survival time</strong> is the potential survival time corresponding to the realized treatment path:</li>
+</ul>
+<p><span class="math display">\[
+T_i
+=
+\sum_{j=1}^2
+Z^{(1)}_{ji}
+\left[
+(1-R_i)T^{\ell}_{j0i}
++
+R_i
+\left\{
+Z^{(2)}_{1i}T^{\ell}_{j1i}
++
+Z^{(2)}_{2i}T^{\ell}_{j2i}
+\right\}
+\right].
+\tag{13.4}
+\]</span></p>
+<blockquote>
+<p>Equations (13.2)–(13.4) are the bridge from counterfactual survival variables to observed SMART data.</p>
+</blockquote>
+
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

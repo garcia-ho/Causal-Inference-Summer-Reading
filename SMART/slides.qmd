@@ -822,3 +822,347 @@ For $K=3$:
 - When regimes diverge only at the final stage, the required sample size is very large.
 
 
+
+
+
+
+
+
+
+
+__________________
+
+::: {.big-title}
+# Chapter 13
+  Methods for analyzing DTRs with censored survival data
+
+
+
+::: {.big-title}
+## 13.1. Estimating the effect of a DTR on overall survival
+:::
+
+## 13.1.1 Effect of a DTR on Overall Survival
+### Survival Outcomes in a SMART
+
+1. In the usual SMART setup, we may write the regime-specific estimand as
+
+$$
+\mu_d=E(Y_d).
+$$
+
+2. Here the endpoint is a survival time, so the corresponding object is
+
+$$
+\mu_{jk}=E\{h(T_{jki})\},
+$$
+
+- $T_{jki}$ is the counterfactual survival time under the two-stage embedded regime
+
+$$
+d(A_1=j,A_2=k).
+$$
+
+- The function $h(\cdot)$ allows different survival summaries, for example:
+
+$$
+h(T)=T
+\quad \Rightarrow \quad
+\mu_{jk}=E(T_{jki}),
+$$
+
+$$
+h(T)=I(T>t)
+\quad \Rightarrow \quad
+\mu_{jk}=P(T_{jki}>t).
+$$
+
+
+> $T_{jki}$ is not observed for everyone, and even the observed survival time may be censored.
+
+
+
+
+## 13.1.1 Effect of a DTR on Overall Survival
+### Regimes
+
+- The motivating design is a **two-stage** SMART with **overall survival** as the primary endpoint.
+
+1. At stage 1, each patient is randomized to one of two induction treatments:
+
+$$
+A_1=1
+\quad \text{or} \quad
+A_1=2.
+$$
+  
+  After the first-stage treatment, response is evaluated:
+
+$$
+R_i=
+\begin{cases}
+1, & \text{response and eligibility for maintenance therapy},\\
+0, & \text{no response or no eligibility for maintenance therapy}.
+\end{cases}
+$$
+
+2. *Only responders* are randomized again to maintenance treatment:
+
+$$
+A_2=1
+\quad \text{or} \quad
+A_2=2.
+$$
+
+
+- The four embedded regimes are
+
+$$
+d(A_1=j,\ A_2=k),
+\qquad j,\ k\in\{1,\ 2\}.
+$$
+
+> In the second stage,nonresponders remain part of the regime but do not receive $A_2$.
+
+
+
+## 13.1.1 Effect of a DTR on Overall Survival
+### Regimes
+
+- For a fixed embedded regime
+
+$$
+d(A_1=j,A_2=k),
+$$
+
+the intended rule is:
+
+$$
+\text{start with }A_1=j;
+\qquad
+\text{if }R=1,\text{ give }A_2=k.
+$$
+
+- Hence **one DTR contains two possible observed paths**:
+
+  1. $(A_1=j,R=0)$
+
+  2. $(A_1=j,R=1,A_2=k)$
+
+
+
+> The target is not the survival distribution among responders but the survival distribution if the entire population were assigned to the rule:
+$$
+A_1=j,
+\qquad
+A_2=k \text{ only if response occurs}.
+$$
+
+
+## 13.1.1 Effect of a DTR on Overall Survival
+### Missing-Data Problem
+
+- Suppose the **target regime** is
+
+$$
+d(A_1=1,\ A_2=1).
+$$
+
+1. A subject consistent with the regime has an observed path: 
+
+    $(A_1=1,\ R=1,\ A_2=1)$
+
+<div style="height: 1em;"></div>
+
+2. A subject NOT consistent with the regime *may* have an observed path $(A_1=1,\ R=1,\ A_2=2)$ or $(A_1=2,\ R=0)$
+
+
+> For each target DTR, only a `subset of observed paths directly contribute.
+
+
+## 13.1.1 Effect of a DTR on Overall Survival
+### Counterfactual Response and Survival Variables
+
+- For each patient $i$, define the potential response under **first-stage treatment** $j$:
+
+$$
+R_{ji}
+=
+\text{response status if }A_1=j.
+$$
+
+1. Define the nonresponder survival time:
+
+$$
+T^{*}_{j0i}
+=
+\text{survival time under }A_1=j\text{ with NO maintenance}.
+$$
+
+2. Define similarly for responder:
+
+$$
+T^{*}_{jki}
+=
+\text{survival time under }A_1=j\text{ followed by }A_2=k.
+$$
+
+- The time from initial randomization to maintenance therapy (**Only for responders**) is $T^R_{ji}.$
+
+
+> So the counterfactual data for patient $i$ contain
+$$
+\{R_{ji},T^{*}_{j0i},T^R_{ji},T^{*}_{jki}:j=1,2;\ k=1,2\}.
+$$
+
+
+## 13.1.1 Effect of a DTR on Overall Survival
+### Regime-Specific Counterfactual Survival Time
+
+- For regime $d(A_1=j,A_2=k)$, the **counterfactual survival time** is defined as
+
+$$
+T_{jki}
+=
+(1-R_{ji})T^{*}_{j0i}
++
+R_{ji}T^{*}_{jki}.
+\tag{13.1}
+$$
+
+<div style="height: 1em;"></div>
+
+Thus, 
+$$
+T_{jki}
+=
+\begin{cases}
+\text{survival under initial treatment }j\text{ without maintenance}, & R_{ji}=0,\\
+\text{survival under initial treatment }j\text{ plus maintenance }k, & R_{ji}=1.
+\end{cases}
+$$
+
+
+
+## 13.1.1 Effect of a DTR on Overall Survival
+### Target Survival Estimand Under a DTR
+
+- The **regime-level estimand** is
+
+$$
+\mu_{jk}=E\{h(T_{jki})\} 
+=
+E\left[
+h\left\{
+(1-R_{ji})T^{\ell}_{j0i}
++
+R_{ji}T^{\ell}_{jki}
+\right\}
+\right].
+$$
+
+For mean survival,
+
+$$
+\mu_{jk}=E(T_{jki}).
+$$
+
+For survival probability at time $t$,
+
+$$
+\mu_{jk}=P(T_{jki}>t).
+$$
+
+> Being administratively restricted to $L$, the mean target becomes the restricted mean survival time (RMST) under a regime:
+$$
+E\{T_{jki}^{(L)}\}=E\{\min(L,T_{jki})\}.
+$$
+
+
+## 13.1.1 Effect of a DTR on Overall Survival
+### Observed Treatment and Response Data
+
+> How to express what parts of these counterfactuals are observed?
+
+- Denote the first-stage treatment indicator as $Z^{(1)}_{ji}=I(A_{1i}=j)$
+
+
+- **For responders**, denote the second-stage treatment indicator as $Z^{(2)}_{ki}=I(A_{2i}=k)$
+
+
+- The observed response is $R_i$
+
+- The observed time to maintenance therapy (Before stage 2) is $T_i^R$.
+
+- Without censoring, the observed overall survival time (2 stages) is $T_i.$
+
+The observed data can be summarized as
+
+$$
+D_i=
+\left\{
+Z^{(1)}_{1i},Z^{(1)}_{2i},
+R_i,
+T_i,
+R_iT_i^R,
+G_i^H(T_i)
+\right\}.
+$$
+
+
+$G_i^H(t)$ denotes observed history information collected before time $t$.
+
+::: {.callout-note}
+The factors $R_iZ^{(2)}_{ki}$ and $R_iT_i^R$ encode that second-stage treatment and maintenance time are only defined for responders.
+:::
+
+
+
+
+## 13.1.1 Effect of a DTR on Overall Survival
+### Consistency: Observed and Counterfactual Data
+
+- The **observed response** equals the potential response under the assigned first-stage treatment:
+
+$$
+R_i
+=
+Z^{(1)}_{1i}R_{1i}
++
+Z^{(1)}_{2i}R_{2i}.
+\tag{13.2}
+$$
+
+- The **observed time to maintenance** is similarly
+
+$$
+T_i^R
+=
+Z^{(1)}_{1i}T^R_{1i}
++
+Z^{(1)}_{2i}T^R_{2i}.
+\tag{13.3}
+$$
+
+- The **observed survival time** is the potential survival time corresponding to the realized treatment path:
+
+$$
+T_i
+=
+\sum_{j=1}^2
+Z^{(1)}_{ji}
+\left[
+(1-R_i)T^{\ell}_{j0i}
++
+R_i
+\left\{
+Z^{(2)}_{1i}T^{\ell}_{j1i}
++
+Z^{(2)}_{2i}T^{\ell}_{j2i}
+\right\}
+\right].
+\tag{13.4}
+$$
+
+
+> Equations (13.2)--(13.4) are the bridge from counterfactual survival variables to observed SMART data.
