@@ -654,7 +654,7 @@ n=
 <p>So its performance can fail when:</p>
 <ol type="1">
 <li><p>History-specific residual variances are not homogeneous</p></li>
-<li><p>Repeated randomization createsrandom zeros or near-empty SMART cells</p></li>
+<li><p>Repeated randomization createsrandom zeros or near-empty SMART *s</p></li>
 </ol>
 </blockquote>
 </section>
@@ -716,8 +716,8 @@ H_0:\mu_d=\mu_0 \quad \text{using } Z=
 </div>
 <ol type="1">
 <li><p>ML / MOM usually achieves power close to the nominal target <span class="math inline">\(0.80\)</span>.</p></li>
-<li><p>The optimal semiparametric estimator can be underpowered when SMART cells are sparse, because it relies on planned probabilities rather than realized allocation proportions.</p></li>
-<li><p>The “safe” mechanism (Subjects continue on regime <span class="math inline">\(d\)</span> if the cell <span class="math inline">\(n&lt;6\)</span>.) brings semiparametric power closer to the target.</p></li>
+<li><p>The optimal semiparametric estimator can be underpowered when SMART *s are sparse, because it relies on planned probabilities rather than realized allocation proportions.</p></li>
+<li><p>The “safe” mechanism (Subjects continue on regime <span class="math inline">\(d\)</span> if the * <span class="math inline">\(n&lt;6\)</span>.) brings semiparametric power closer to the target.</p></li>
 </ol>
 </section>
 <section id="performance-of-the-sample-size-formula-5" class="slide level2">
@@ -732,7 +732,7 @@ H_0:\mu_d=\mu_0 \quad \text{using } Z=
 </div>
 </div>
 <ul>
-<li><p>The binary-outcome cases generally require larger sample sizes, which reduces the chance of empty or near-empty cells.</p></li>
+<li><p>The binary-outcome cases generally require larger sample sizes, which reduces the chance of empty or near-empty *s.</p></li>
 <li><p>ML / MOM and semiparametric power are more similar than in the continuous-outcome table.</p></li>
 </ul>
 </section>
@@ -901,13 +901,8 @@ P(\text{next response good})=0.4.
 <h2>13.1.1 DTR with Censored Survival Data</h2>
 <h3 id="survival-outcomes-in-a-smart">Survival Outcomes in a SMART</h3>
 <ol type="1">
-<li>In the usual SMART setup, we may write the regime-specific estimand as</li>
-</ol>
-<p><span class="math display">\[
-\mu_d=E(Y_d).
-\]</span></p>
-<ol start="2" type="1">
-<li>Here the endpoint is a survival time, so the corresponding object is</li>
+<li><p>In the usual SMART setup, we may write the regime-specific estimand as <span class="math inline">\(\mu_d=E(Y_d).\)</span></p></li>
+<li><p>Now the endpoint is a survival time, so the corresponding object is</p></li>
 </ol>
 <p><span class="math display">\[
 \mu_{jk}=E\{h(T_{jki})\},
@@ -958,13 +953,8 @@ R_i=
 \end{cases}
 \]</span></p>
 <ol start="2" type="1">
-<li><em>Only responders</em> are randomized again to maintenance treatment:</li>
+<li><em>Only responders</em> are randomized again to maintenance treatment: <span class="math inline">\(A_2=1\)</span> or <span class="math inline">\(A_2=2\)</span>.</li>
 </ol>
-<p><span class="math display">\[
-A_2=1
-\quad \text{or} \quad
-A_2=2.
-\]</span></p>
 <ul>
 <li>The four embedded regimes are</li>
 </ul>
@@ -1008,29 +998,6 @@ A_2=k \text{ only if response occurs}.
 </section>
 <section id="dtr-with-censored-survival-data-3" class="slide level2">
 <h2>13.1.1 DTR with Censored Survival Data</h2>
-<h3 id="missing-data-problem">Missing-Data Problem</h3>
-<ul>
-<li>Suppose the <strong>target regime</strong> is</li>
-</ul>
-<p><span class="math display">\[
-d(A_1=1,\ A_2=1).
-\]</span></p>
-<ol type="1">
-<li><p>A subject consistent with the regime has an observed path:</p>
-<p><span class="math inline">\((A_1=1,\ R=1,\ A_2=1)\)</span></p></li>
-</ol>
-<div style="height: 1em;">
-
-</div>
-<ol start="2" type="1">
-<li>A subject NOT consistent with the regime <em>may</em> have an observed path <span class="math inline">\((A_1=1,\ R=1,\ A_2=2)\)</span> or <span class="math inline">\((A_1=2,\ R=0)\)</span></li>
-</ol>
-<blockquote>
-<p>For each target DTR, only a `subset of observed paths directly contribute.</p>
-</blockquote>
-</section>
-<section id="dtr-with-censored-survival-data-4" class="slide level2">
-<h2>13.1.1 DTR with Censored Survival Data</h2>
 <h3 id="counterfactual-response-and-survival-variables">Counterfactual Response and Survival Variables</h3>
 <ul>
 <li>For each patient <span class="math inline">\(i\)</span>, define the potential response under <strong>first-stage treatment</strong> <span class="math inline">\(j\)</span>:</li>
@@ -1065,7 +1032,7 @@ T^{*}_{jki}
 \]</span></p>
 </blockquote>
 </section>
-<section id="dtr-with-censored-survival-data-5" class="slide level2">
+<section id="dtr-with-censored-survival-data-4" class="slide level2">
 <h2>13.1.1 DTR with Censored Survival Data</h2>
 <h3 id="regime-specific-counterfactual-survival-time">Regime-Specific Counterfactual Survival Time</h3>
 <ul>
@@ -1091,7 +1058,7 @@ T_{jki}
 \end{cases}
 \]</span></p>
 </section>
-<section id="dtr-with-censored-survival-data-6" class="slide level2">
+<section id="dtr-with-censored-survival-data-5" class="slide level2">
 <h2>13.1.1 DTR with Censored Survival Data</h2>
 <h3 id="target-survival-estimand-under-a-dtr">Target Survival Estimand Under a DTR</h3>
 <ul>
@@ -1102,9 +1069,9 @@ T_{jki}
 =
 E\left[
 h\left\{
-(1-R_{ji})T^{\ell}_{j0i}
+(1-R_{ji})T^{*}_{j0i}
 +
-R_{ji}T^{\ell}_{jki}
+R_{ji}T^{*}_{jki}
 \right\}
 \right].
 \]</span></p>
@@ -1122,7 +1089,7 @@ E\{T_{jki}^{(L)}\}=E\{\min(L,T_{jki})\}.
 \]</span></p>
 </blockquote>
 </section>
-<section id="dtr-with-censored-survival-data-7" class="slide level2">
+<section id="dtr-with-censored-survival-data-6" class="slide level2">
 <h2>13.1.1 DTR with Censored Survival Data</h2>
 <h3 id="observed-treatment-and-response-data">Observed Treatment and Response Data</h3>
 <blockquote>
@@ -1149,7 +1116,7 @@ G_i^H(T_i)
 \]</span></p>
 <p><span class="math inline">\(G_i^H(t)\)</span> denotes observed history information collected before time <span class="math inline">\(t\)</span>.</p>
 </section>
-<section id="dtr-with-censored-survival-data-8" class="slide level2">
+<section id="dtr-with-censored-survival-data-7" class="slide level2">
 <h2>13.1.1 DTR with Censored Survival Data</h2>
 <h3 id="consistency-observed-and-counterfactual-data">Consistency: Observed and Counterfactual Data</h3>
 <ul>
@@ -1198,7 +1165,7 @@ Z^{(2)}_{2i}T^{*}_{j2i}
 <p>Equations (13.2)–(13.4) are the bridge from counterfactual survival variables to observed SMART data.</p>
 </blockquote>
 </section>
-<section id="dtr-with-censored-survival-data-9" class="slide level2">
+<section id="dtr-with-censored-survival-data-8" class="slide level2">
 <h2>13.1.1 DTR with Censored Survival Data</h2>
 <h3 id="right-censoring">Right Censoring</h3>
 <ul>

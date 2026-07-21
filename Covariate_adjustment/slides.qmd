@@ -3372,3 +3372,12 @@ $$
 $$
 
 
+
+---
+
+# Understanding Outcome Regression (OR), Propensity Score (PS), and Doubly Robust (DB)
+
+Tan (2022)
+
+
+

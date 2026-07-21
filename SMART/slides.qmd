@@ -581,7 +581,7 @@ The formula relies on **rewriting the nonparametric efficient variance into an $
 >
 > 1. History-specific residual variances are not homogeneous
 >
-> 2. Repeated randomization createsrandom zeros or near-empty SMART cells
+> 2. Repeated randomization createsrandom zeros or near-empty SMART *s
 
 
 ## 3.6. Performance of the sample size formula
@@ -645,9 +645,9 @@ $Y_d=X_{d,2}'g+e,\quad e\sim N(0,\sigma_e^2)$
 
 1. ML / MOM usually achieves power close to the nominal target $0.80$.
 
-2. The optimal semiparametric estimator can be underpowered when SMART cells are sparse, because it relies on planned probabilities rather than realized allocation proportions.
+2. The optimal semiparametric estimator can be underpowered when SMART *s are sparse, because it relies on planned probabilities rather than realized allocation proportions.
 
-3. The “safe” mechanism (Subjects continue on regime $d$ if the cell $n<6$.) brings semiparametric power closer to the target.
+3. The “safe” mechanism (Subjects continue on regime $d$ if the * $n<6$.) brings semiparametric power closer to the target.
 
 
 ## 3.6. Performance of the sample size formula
@@ -659,7 +659,7 @@ For binary $Y_d$, the simulation uses $Y_d\sim \mathrm{Bernoulli}(p),\quad p=\op
 ![](images/table3.2.png){width=70% fig-align="center"}
 :::
 
-- The binary-outcome cases generally require larger sample sizes, which reduces the chance of empty or near-empty cells.
+- The binary-outcome cases generally require larger sample sizes, which reduces the chance of empty or near-empty *s.
 
 - ML / MOM and semiparametric power are more similar than in the continuous-outcome table.
 
@@ -845,13 +845,9 @@ __________________
 ## 13.1.1 DTR with Censored Survival Data
 ### Survival Outcomes in a SMART
 
-1. In the usual SMART setup, we may write the regime-specific estimand as
+1. In the usual SMART setup, we may write the regime-specific estimand as $\mu_d=E(Y_d).$
 
-$$
-\mu_d=E(Y_d).
-$$
-
-2. Here the endpoint is a survival time, so the corresponding object is
+2. Now the endpoint is a survival time, so the corresponding object is
 
 $$
 \mu_{jk}=E\{h(T_{jki})\},
@@ -906,13 +902,7 @@ R_i=
 \end{cases}
 $$
 
-2. *Only responders* are randomized again to maintenance treatment:
-
-$$
-A_2=1
-\quad \text{or} \quad
-A_2=2.
-$$
+2. *Only responders* are randomized again to maintenance treatment: $A_2=1$ or $A_2=2$.
 
 
 - The four embedded regimes are
@@ -958,26 +948,6 @@ A_1=j,
 A_2=k \text{ only if response occurs}.
 $$
 
-
-## 13.1.1 DTR with Censored Survival Data
-### Missing-Data Problem
-
-- Suppose the **target regime** is
-
-$$
-d(A_1=1,\ A_2=1).
-$$
-
-1. A subject consistent with the regime has an observed path: 
-
-    $(A_1=1,\ R=1,\ A_2=1)$
-
-<div style="height: 1em;"></div>
-
-2. A subject NOT consistent with the regime *may* have an observed path $(A_1=1,\ R=1,\ A_2=2)$ or $(A_1=2,\ R=0)$
-
-
-> For each target DTR, only a `subset of observed paths directly contribute.
 
 
 ## 13.1.1 DTR with Censored Survival Data
@@ -1054,9 +1024,9 @@ $$
 =
 E\left[
 h\left\{
-(1-R_{ji})T^{\ell}_{j0i}
+(1-R_{ji})T^{*}_{j0i}
 +
-R_{ji}T^{\ell}_{jki}
+R_{ji}T^{*}_{jki}
 \right\}
 \right].
 $$
