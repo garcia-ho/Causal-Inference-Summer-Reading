@@ -3088,15 +3088,688 @@ X_i-\bar X.
 \hat B^T\hat\Sigma_X\hat B.
 \]</span></p>
 </section>
-<section class="slide level2">
-
+<section>
+<section id="understanding-outcome-regression-or-propensity-score-ps-and-doubly-robust-dr-estimators" class="title-slide slide level1 center">
+<h1>Understanding Outcome Regression (OR), Propensity Score (PS), and Doubly Robust (DR) Estimators</h1>
+<p>Tan (2007)</p>
 </section>
-<section id="understanding-outcome-regression-or-propensity-score-ps-and-doubly-robust-db" class="title-slide slide level1 center">
-<h1>Understanding Outcome Regression (OR), Propensity Score (PS), and Doubly Robust (DB)</h1>
-<p>Tan (2022)</p>
-
-
+<section id="outcome-regression-or-and-propensity-score-ps" class="slide level2 big-title">
+<h2>1. Outcome Regression (OR) and Propensity Score (PS)</h2>
 </section>
+<section id="outcome-regression-or-and-propensity-score-ps-1" class="slide level2">
+<h2>1. Outcome Regression (OR) and Propensity Score (PS)</h2>
+<ul>
+<li>In the previous covariate-adjustment slides, the central question was:</li>
+</ul>
+<p><span class="math display">\[
+\text{How can baseline covariates improve precision of ATE estimation?}
+\]</span></p>
+<ul>
+<li>For now, focus on <strong>one potential-outcome mean</strong>:</li>
+</ul>
+<p><span class="math display">\[
+\mu_1=E(Y_1).
+\]</span></p>
+<ul>
+<li>Tan reframes this question through three approaches:</li>
+</ul>
+<p><span class="math display">\[
+\text{Outcome Regression (OR)},\qquad
+\text{Propensity Score (PS)},\qquad
+\text{Doubly Robust (DR)}.
+\]</span></p>
+<blockquote>
+<p>Both OR and PS aim to use covariates to recover the same marginal target <span class="math inline">\(\mu_1\)</span>: <span class="math display">\[
+\text{OR adjusts outcomes using }X,
+\qquad
+\text{PS adjusts weights using }X.
+\]</span></p>
+</blockquote>
+</section>
+<section id="outcome-regression-or-and-propensity-score-ps-2" class="slide level2">
+<h2>1. Outcome Regression (OR) and Propensity Score (PS)</h2>
+<h3 id="efficient-influence-function">Efficient Influence Function</h3>
+<p>Define:</p>
+<p><span class="math display">\[
+m_1(X)=E(Y\mid T=1,X),
+\qquad
+\pi(X)=P(T=1\mid X).
+\]</span></p>
+<ul>
+<li>Under <span class="math inline">\(T\perp Y_1\mid X\)</span>, <strong>the efficient influence function</strong> for <span class="math inline">\(\mu_1=E(Y_1)\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\tau_1
+=
+m_1(X)-\mu_1
++
+\frac{T}{\pi(X)}
+\{Y-m_1(X)\}.
+\]</span></p>
+<p>With two parts:</p>
+<p><span class="math display">\[
+m_1(X)-\mu_1
+\quad
+\text{covariate-level mean variation},
+\]</span></p>
+<p><span class="math display">\[
+\frac{T}{\pi(X)}
+\{Y-m_1(X)\}
+\quad
+\text{weighted residual among observed treated subjects}.
+\]</span></p>
+<blockquote>
+<p>The efficient influence function defines the semiparametric variance bound for estimating <span class="math inline">\(\mu_1\)</span>.</p>
+</blockquote>
+</section>
+<section id="outcome-regression-or-and-propensity-score-ps-3" class="slide level2">
+<h2>1. Outcome Regression (OR) and Propensity Score (PS)</h2>
+<ul>
+<li>The efficient influence function contains both nuisance functions <span class="math inline">\(m_1(X)\)</span> and <span class="math inline">\(\pi(X)\)</span>:</li>
+</ul>
+<p>So there are two natural ways to estimate <span class="math inline">\(\mu_1\)</span>.</p>
+<ol type="1">
+<li><strong>Outcome Regression:</strong> directly predicts each subject’s missing <span class="math inline">\(Y_1\)</span>.</li>
+</ol>
+<p><span class="math display">\[
+\hat\mu_{OR}
+=
+\frac{1}{n}\sum_{i=1}^n \hat m_1(X_i).
+\]</span></p>
+<ol start="2" type="1">
+<li><strong>Propensity Score Weighting:</strong> recover the joint distribution of <span class="math inline">\((X, Y_1)\)</span></li>
+</ol>
+<p><span class="math display">\[
+\hat\mu_{IPW}
+=
+\frac{1}{n}\sum_{i=1}^n
+\frac{T_iY_i}{\hat\pi(X_i)}.
+\]</span></p>
+<blockquote>
+<p>Same target, different use of covariates: <span class="math display">\[
+\text{OR models }Y\mid X,
+\qquad
+\text{PS models }T\mid X.
+\]</span></p>
+</blockquote>
+</section>
+<section id="outcome-regression-or-and-propensity-score-ps-4" class="slide level2">
+<h2>1. Outcome Regression (OR) and Propensity Score (PS)</h2>
+<h3 id="or-aggressive-use-of-covariates">OR: Aggressive Use of Covariates</h3>
+<p>OR specifies a working model:</p>
+<p><span class="math display">\[
+m_1(X;\alpha)\approx E(Y\mid T=1,X),
+\qquad
+\hat\mu_{OR}
+=
+\frac{1}{n}\sum_{i=1}^n
+m_1(X_i;\hat\alpha).
+\]</span></p>
+<blockquote>
+<p>Fit the outcome surface among treated subjects, then extrapolate to everyone.</p>
+</blockquote>
+<ul>
+<li>This is close to the idea in regression adjustment:</li>
+</ul>
+<p><span class="math display">\[
+\text{using }X\text{ to explain outcome variation}.
+\]</span></p>
+<ul>
+<li>If the OR model is correct and efficiently estimated, <span class="math inline">\(\hat\mu_{OR}\)</span> can be very efficient. But the risk is model dependence:</li>
+</ul>
+<p><span class="math display">\[
+\text{wrong }m_1(X)
+\quad\Longrightarrow\quad
+\text{biased extrapolation}.
+\]</span></p>
+</section>
+<section id="outcome-regression-or-and-propensity-score-ps-5" class="slide level2">
+<h2>1. Outcome Regression (OR) and Propensity Score (PS)</h2>
+<h3 id="ps-and-aipw-conservative-use-of-covariates">PS and AIPW: Conservative Use of Covariates</h3>
+<p>PS specifies: <span class="math inline">\(\pi(X;\gamma)\approx P(T=1\mid X)\)</span></p>
+<ul>
+<li>A more general <strong>augmented IPW</strong> form is:</li>
+</ul>
+<p><span class="math display">\[
+\hat\mu_{AIPW}(h)
+=
+\frac{1}{n}\sum_{i=1}^n
+\frac{T_iY_i}{\hat\pi(X_i)}
+-
+\frac{1}{n}\sum_{i=1}^n
+\left\{
+\frac{T_i}{\hat\pi(X_i)}-1
+\right\}h(X_i).
+\]</span></p>
+<p>Here <span class="math inline">\(h(X)\)</span> is an augmentation function.</p>
+<ul>
+<li>If <span class="math inline">\(h(X)=m_1(X)\)</span>, this mimics the efficient influence function.</li>
+</ul>
+<blockquote>
+<p>PS weighting is conservative because large weights reveal lack of overlap.</p>
+</blockquote>
+</section>
+<section id="outcome-regression-or-and-propensity-score-ps-6" class="slide level2">
+<h2>1. Outcome Regression (OR) and Propensity Score (PS)</h2>
+<h3 id="the-semiparametric-bound">The Semiparametric Bound</h3>
+<ul>
+<li>OR and PS approach the efficiency bound from different sides.</li>
+</ul>
+<ol type="1">
+<li>If a <strong>correct parametric OR model</strong> is imposed:</li>
+</ol>
+<p><span class="math display">\[
+\operatorname{asy.var}(\hat\mu_{OR})
+\leq
+\text{nonparametric semiparametric bound}.
+\]</span></p>
+<ol start="2" type="1">
+<li>For AIPW under the <strong>nonparametric</strong> model:</li>
+</ol>
+<p><span class="math display">\[
+\operatorname{asy.var}(\hat\mu_{AIPW})
+\geq
+\text{semiparametric bound}.
+\]</span></p>
+<blockquote>
+<p>OR can be more efficient if correct, but riskier if wrong.</p>
+<p>PS/AIPW is more robust to outcome extrapolation, but usually less efficient.</p>
+</blockquote>
+</section>
+<section id="outcome-regression-or-and-propensity-score-ps-7" class="slide level2">
+<h2>1. Outcome Regression (OR) and Propensity Score (PS)</h2>
+<h3 id="truncated-and-full-data">Truncated and full data</h3>
+<ul>
+<li>OR and PS use different observed data structures.</li>
+</ul>
+<ol type="1">
+<li>The outcome regression model is fitted on the truncated sample:</li>
+</ol>
+<p><span class="math display">\[
+\{(X_i,Y_i):T_i=1\}.
+\]</span></p>
+<ol start="2" type="1">
+<li>The propensity score model (AIPW) is fitted on the full sample:</li>
+</ol>
+<p><span class="math display">\[
+\{(X_i,T_i):i=1,\ldots,n\}.
+\]</span></p>
+<ul>
+<li>The difficult region is <span class="math inline">\(\pi(X)\approx 0.\)</span></li>
+</ul>
+<p>There are few treated subjects there, so the OR model has little direct outcome information.</p>
+<p>But <span class="math inline">\(\hat\mu_{OR}\)</span> still needs predictions there because <span class="math inline">\(\mu_1\)</span> averages over the full covariate distribution. (<strong>Model checking issue.</strong>)</p>
+</section>
+<section id="doubly-robust-dr-aipw-mimicking-the-influence-function-score-ps" class="slide level2 big-title">
+<h2>2. Doubly Robust (DR) AIPW: Mimicking the Influence Function Score (PS)</h2>
+</section>
+<section id="dr-aipw-mimicking-the-influence-function" class="slide level2">
+<h2>2. DR AIPW: Mimicking the Influence Function</h2>
+<ul>
+<li>Recall the efficient influence function for <span class="math inline">\(\mu_1\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\tau_1
+=
+m_1(X)-\mu_1
++
+\frac{T}{\pi(X)}
+\{Y-m_1(X)\}.
+\]</span></p>
+<p>This suggests a <strong>plug-in</strong> estimator:</p>
+<p><span class="math display">\[
+\hat\mu
+=
+\frac{1}{n}\sum_{i=1}^n
+\hat m_1(X_i)
++
+\frac{1}{n}\sum_{i=1}^n
+\frac{T_i}{\hat\pi(X_i)}
+\{Y_i-\hat m_1(X_i)\}.
+\]</span></p>
+<p>This is the <strong>Doubly Robust AIPW</strong> estimator.</p>
+<p>It combines:</p>
+<p><span class="math display">\[
+\text{OR prediction: }
+\frac{1}{n}\sum_i \hat m_1(X_i) \quad and \quad \text{IPW residual correction }
+\]</span></p>
+<blockquote>
+<p>AIPW estimates the mean by predicting everyone, then correcting prediction error among observed treated subjects.</p>
+</blockquote>
+</section>
+<section id="dr-aipw-mimicking-the-influence-function-1" class="slide level2">
+<h2>2. DR AIPW: Mimicking the Influence Function</h2>
+<h3 id="equivalent-aipw-form-ipw-minus-a-control-variate">Equivalent AIPW Form: IPW Minus a Control Variate</h3>
+<p>The same estimator can be written as:</p>
+<p><span class="math display">\[
+\hat\mu_{AIPW,fix}
+=
+\frac{1}{n}\sum_{i=1}^n
+\frac{T_iY_i}{\hat\pi(X_i)}
+-
+\frac{1}{n}\sum_{i=1}^n
+\left\{
+\frac{T_i}{\hat\pi(X_i)}-1
+\right\}
+\hat m_1(X_i).
+\]</span></p>
+<ul>
+<li>The second term is an augmentation with mean zero. If the PS model is correct:</li>
+</ul>
+<p><span class="math display">\[
+E\left[
+\frac{T}{\pi(X)}-1
+\mid X
+\right]
+=
+0.
+\]</span></p>
+<ul>
+<li>Adding <span class="math inline">\(\hat m_1(X)\)</span> terms <strong>reduces variance</strong> when the PS model is correct and reduce bias when the PS is wrong but the OR is correct.</li>
+</ul>
+<blockquote>
+<p>DR estimation advances IPW by incorporating outcome regression information.</p>
+</blockquote>
+</section>
+<section id="dr-aipw-mimicking-the-influence-function-2" class="slide level2">
+<h2>2. DR AIPW: Mimicking the Influence Function</h2>
+<h3 id="connection-to-covariate-adjustment">Connection to Covariate Adjustment</h3>
+<p>AIPW has the same spirit as regression adjustment:</p>
+<p><span class="math display">\[
+Y_i
+=
+\hat m_1(X_i)
++
+\{Y_i-\hat m_1(X_i)\}.
+\]</span></p>
+<p>But because <span class="math inline">\(Y_1\)</span> is only observed when <span class="math inline">\(T=1\)</span>, the residual part must be weighted:</p>
+<p><span class="math display">\[
+\frac{T_i}{\hat\pi(X_i)}
+\{Y_i-\hat m_1(X_i)\}.
+\]</span></p>
+<div style="height: 1em;">
+
+</div>
+<ul>
+<li>So AIPW is like covariate adjustment with missing potential outcomes:</li>
+</ul>
+<p><span class="math display">\[
+\text{predicted outcome for everyone}
++
+\text{weighted residual correction among observed }.
+\]</span></p>
+<blockquote>
+<p>AIPW extends covariate adjustment from randomized complete-arm data to missing-potential-outcome data.</p>
+</blockquote>
+</section>
+<section id="dr-aipw-mimicking-the-influence-function-3" class="slide level2">
+<h2>2. DR AIPW: Mimicking the Influence Function</h2>
+<h3 id="local-efficiency-of-dr-aipw">Local Efficiency of DR AIPW</h3>
+<ul>
+<li><p>If both OR and PS models are correct,</p>
+<ol type="1">
+<li>AIPW mimics the EIF and achieves the <strong>semiparametric variance bound</strong>.</li>
+</ol>
+<p><span class="math display">\[
+m_1(X)-\mu_1+
+\frac{T}{\pi(X)}
+\{Y-m_1(X)\}.
+\]</span></p>
+<ol start="2" type="1">
+<li><span class="math inline">\(\operatorname{asy.var}(\hat\mu_{AIPW,fix})\leq\operatorname{asy.var}(\hat\mu_{IPW})\)</span></li>
+</ol></li>
+</ul>
+<div style="height: 1em;">
+
+</div>
+<ul>
+<li>If the OR model is correctly specified and efficiently estimated,</li>
+</ul>
+<p><span class="math display">\[
+\operatorname{asy.var}(\hat\mu_{AIPW,fix})
+\geq
+\operatorname{asy.var}(\hat\mu_{OR}).
+\]</span></p>
+<blockquote>
+<p>DR adjustment sacrifices some precision to protect against OR misspecification.</p>
+</blockquote>
+</section>
+<section id="doubly-robust-reg-estimators" class="slide level2 big-title">
+<h2>3. Doubly Robust REG Estimators</h2>
+</section>
+<section id="doubly-robust-reg-estimators-1" class="slide level2">
+<h2>3. Doubly Robust REG Estimators</h2>
+<ul>
+<li>AIPW fixes the coefficient of the augmentation term at <span class="math inline">\(1\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\hat\mu_{AIPW,fix}
+=
+\hat\mu_{IPW}
+-
+1\cdot
+\frac{1}{n}\sum_i
+\left\{
+\frac{T_i}{\hat\pi(X_i)}-1
+\right\}
+\hat m_1(X_i).
+\]</span></p>
+<blockquote>
+<p>Can we choose this coefficient optimally?</p>
+</blockquote>
+<p>That leads to regression estimators:</p>
+<p><span class="math display">\[
+\hat\mu_{REG}
+=
+\hat\mu_{IPW}
+-
+\hat\beta^{(1)}
+\frac{1}{n}\sum_i
+\left\{
+\frac{T_i}{\hat\pi(X_i)}-1
+\right\}
+\hat m_1(X_i).
+\]</span></p>
+<p>The key issue becomes:</p>
+<p><span class="math display">\[
+\text{How should }\hat\beta\text{ be constructed?}
+\]</span></p>
+</section>
+<section id="doubly-robust-reg-estimators-2" class="slide level2">
+<h2>3. Doubly Robust REG Estimators</h2>
+<ul>
+<li><p>Define the IPW pseudo-outcome: <span class="math display">\[
+\hat\eta_i
+=
+\frac{T_iY_i}{\hat\pi(X_i)}.
+\]</span> If the PS model is correct, <span class="math inline">\(E(\hat\eta_i)\approx \mu_1.\)</span></p></li>
+<li><p>Then define <strong>control variates</strong> <span class="math inline">\(\hat\xi_i\)</span> whose mean is approximately zero when the PS model is correct.</p></li>
+</ul>
+<p>The basic example is:</p>
+<p><span class="math display">\[
+\left\{
+\frac{T_i}{\hat\pi(X_i)}-1
+\right\}
+\hat m_1(X_i). \qquad
+E\left[
+\frac{T}{\pi(X)}-1
+\mid X
+\right]
+=
+0.
+\]</span></p>
+<ul>
+<li>Subtracting a multiple of this term does not change the target, but can reduce variance.</li>
+</ul>
+<blockquote>
+<p>In covariate adjustment: subtract a predictable zero-mean component to reduce noise.</p>
+</blockquote>
+</section>
+<section id="doubly-robust-reg-estimators-3" class="slide level2">
+<h2>3. Doubly Robust REG Estimators</h2>
+<ul>
+<li>Tan views REG as a control-variate correction:</li>
+</ul>
+<p><span class="math display">\[
+\hat\mu_{REG}
+=
+\mathbb P_n(\hat\eta)
+-
+\tilde\beta^{(1)}
+\mathbb P_n
+\left[
+\left\{
+\frac{T}{\hat\pi(X)}-1
+\right\}
+\hat m_1(X)
+\right],
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\mathbb P_n(f)
+=
+\frac{1}{n}\sum_{i=1}^n f_i.
+\]</span></p>
+<blockquote>
+<p>REG subtracts a sample average of variables that should have mean zero if the PS model is correct. Variance is reduced without changing the target.</p>
+</blockquote>
+</section>
+<section id="doubly-robust-reg-estimators-4" class="slide level2">
+<h2>3. Doubly Robust REG Estimators</h2>
+<h3 id="the-control-variate-vector-hatxi">The Control Variate Vector <span class="math inline">\(\hat\xi\)</span></h3>
+<p>Tan constructs the <strong>control variate</strong> vector:</p>
+<p><span class="math display">\[
+\hat\xi_i
+=
+\left\{
+\frac{T_i}{\hat\pi(X_i)}-1
+\right\}
+\begin{pmatrix}
+\hat m_1(X_i)\\[4pt]
+\dfrac{\partial\hat\pi(X_i)/\partial\gamma}{1-\hat\pi(X_i)}
+\end{pmatrix}.
+\]</span></p>
+<ol type="1">
+<li><p>The first component is the familiar AIPW augmentation:</p></li>
+<li><p>The second component is related to the propensity-score score equation.</p></li>
+</ol>
+<ul>
+<li>If the PS model is correct, then:</li>
+</ul>
+<p><span class="math display">\[
+E\left[
+\frac{T}{\pi(X)}-1
+\mid X
+\right]
+=
+0. \quad E(\xi)=0.
+\]</span></p>
+</section>
+<section id="doubly-robust-reg-estimators-5" class="slide level2">
+<h2>3. Doubly Robust REG Estimators</h2>
+<h3 id="why-tan-also-defines-hatzeta">Why Tan Also Defines <span class="math inline">\(\hat\zeta\)</span></h3>
+<p>Tan’s tilde construction uses another vector:</p>
+<p><span class="math display">\[
+\hat\zeta_i
+=
+\frac{T_i}{\hat\pi(X_i)}
+\begin{pmatrix}
+\hat m_1(X_i)\\[4pt]
+\dfrac{\partial\hat\pi(X_i)/\partial\gamma}{1-\hat\pi(X_i)}
+\end{pmatrix}.
+\]</span></p>
+<p>Notice the difference:</p>
+<p><span class="math display">\[
+\hat\xi_i
+=
+\left\{
+\frac{T_i}{\hat\pi(X_i)}-1
+\right\}
+\begin{pmatrix}
+\hat m_1(X_i)\\[4pt]
+\dfrac{\partial\hat\pi(X_i)/\partial\gamma}{1-\hat\pi(X_i)}
+\end{pmatrix},
+\qquad
+\hat\zeta_i
+=
+\frac{T_i}{\hat\pi(X_i)}
+\begin{pmatrix}
+\hat m_1(X_i)\\[4pt]
+\dfrac{\partial\hat\pi(X_i)/\partial\gamma}{1-\hat\pi(X_i)}
+\end{pmatrix}.
+\]</span></p>
+<blockquote>
+<p><span class="math inline">\(\hat\xi\)</span> is the zero-mean control variate.<br>
+<span class="math inline">\(\hat\zeta\)</span> is the treated weighted version used to construct a DR-preserving coefficient.</p>
+</blockquote>
+</section>
+<section id="doubly-robust-reg-estimators-6" class="slide level2">
+<h2>3. Doubly Robust REG Estimators</h2>
+<h3 id="tilde-reg-coefficient">Tilde REG Coefficient</h3>
+<ul>
+<li><span class="math inline">\(\tilde{\beta}^{(1)}\)</span> is the first component.</li>
+</ul>
+<p><span class="math display">\[
+\tilde{\beta}
+=
+\left\{
+\mathbb P_n(\hat\xi\hat\zeta^T)
+\right\}^{-1}
+\mathbb P_n(\hat\xi\hat\eta).
+\]</span></p>
+<p>The <strong>tilde REG estimator</strong> is:</p>
+<p><span class="math display">\[
+\tilde{\mu}_{REG}
+=
+\mathbb P_n(\hat\eta)
+-
+\tilde{\beta}^{(1)}
+\mathbb P_n
+\left[
+\left\{
+\frac{T}{\hat\pi(X)}-1
+\right\}
+\hat m_1(X)
+\right].
+\]</span></p>
+<ul>
+<li>Ordinary OLS-style control-variate regression would use:</li>
+</ul>
+<p><span class="math display">\[
+\left\{
+\mathbb P_n(\hat\xi\hat\xi^T)
+\right\}^{-1}
+\mathbb P_n(\hat\xi\hat\eta).
+\]</span></p>
+<blockquote>
+<p>This adjustment preserves double robustness, while ordinary OLS does not.</p>
+</blockquote>
+</section>
+<section id="doubly-robust-reg-estimators-7" class="slide level2">
+<h2>3. Doubly Robust REG Estimators</h2>
+<h3 id="doubly-robustness-of-tilde-reg">Doubly Robustness of Tilde REG</h3>
+<ol type="1">
+<li>If the PS model is correct, <span class="math inline">\(E(\xi)=0.\)</span></li>
+</ol>
+<p>So subtracting <span class="math inline">\(\tilde{\beta}^T\mathbb P_n(\hat\xi)\)</span> does not change the target asymptotically.</p>
+<ol start="2" type="1">
+<li>If the OR model is correct: <span class="math display">\[
+\tilde{\beta}^{(1)}\rightarrow 1.
+\]</span></li>
+</ol>
+<p>So the estimator degenerates to AIPW:</p>
+<p><span class="math display">\[
+\tilde{\mu}_{REG}
+\approx
+\hat\mu_{IPW}
+-
+\mathbb P_n
+\left[
+\left\{
+\frac{T}{\hat\pi(X)}-1
+\right\}
+\hat m_1(X)
+\right].
+\]</span></p>
+<p>This is consistent even if the PS model is wrong.</p>
+</section>
+<section id="average-treatment-effect-ate-combined-control-variates" class="slide level2 big-title">
+<h2>4. Average Treatment Effect (ATE): Combined Control Variates</h2>
+</section>
+<section id="ate-combined-control-variates" class="slide level2">
+<h2>4. ATE: Combined Control Variates</h2>
+<ul>
+<li>Causal inference usually targets:</li>
+</ul>
+<p><span class="math display">\[
+ATE
+=
+\mu_1-\mu_0.
+\]</span></p>
+<ul>
+<li>Tan warns that even if each estimator <span class="math inline">\(\hat{\mu}\)</span> gains efficiency individually,</li>
+</ul>
+<p><span class="math display">\[
+\hat\mu_{1,REG}\text{ vs }\hat\mu_{1,IPW}\quad and \quad
+\hat\mu_{0,REG}\text{ vs }\hat\mu_{0,IPW},
+\]</span></p>
+<p>their difference <strong>does not automatically gain efficiency</strong>.</p>
+<div style="height: 1em;">
+
+</div>
+<p>Reason:</p>
+<p><span class="math display">\[
+\operatorname{Var}(\hat\mu_1-\hat\mu_0)
+=
+\operatorname{Var}(\hat\mu_1)
++
+\operatorname{Var}(\hat\mu_0)
+-
+2\operatorname{Cov}(\hat\mu_1,\hat\mu_0).
+\]</span></p>
+<blockquote>
+<p>The control variates should be chosen to optimize the contrast directly,</p>
+</blockquote>
+</section>
+<section id="ate-combined-control-variates-1" class="slide level2">
+<h2>4. ATE: Combined Control Variates</h2>
+<p>Tan suggests using a <strong>combined control-variate</strong> vector such as:</p>
+<p><span class="math display">\[
+\left[
+\frac{T}{\pi(X)}
+-
+\frac{1-T}{1-\pi(X)}
+\right]
+\begin{pmatrix}
+\pi(X)\\
+1-\pi(X)\\
+\pi(X)m_0(X)\\
+\{1-\pi(X)\}m_1(X)
+\end{pmatrix}.
+\]</span></p>
+<p>The first bracket is a contrast weight.</p>
+<ul>
+<li>The whole vector is a valid zero-mean control variate when the PS model is correct.</li>
+</ul>
+<p><span class="math display">\[
+E\left[
+\frac{T}{\pi(X)}
+-
+\frac{1-T}{1-\pi(X)}
+\mid X
+\right]
+=
+1-1=0.
+\]</span></p>
+</section>
+<section id="connection-back-to-covariate-adjustment" class="slide level2">
+<h2>5. Connection Back to Covariate Adjustment</h2>
+<ul>
+<li>In standard covariate adjustment, we care about the contrast:</li>
+</ul>
+<p><span class="math display">\[
+\bar Y_1^{adj}-\bar Y_0^{adj}.
+\]</span></p>
+<ul>
+<li>Tan’s combined control-variate idea is the doubly robust analogue building control variates for:</li>
+</ul>
+<p><span class="math display">\[
+\hat\mu_1-\hat\mu_0.
+\]</span></p>
+<p>This preserves:</p>
+<p><span class="math display">\[
+\text{optimal use of control variates}
++
+\text{local efficiency}
++
+\text{double robustness}.
+\]</span></p>
+<blockquote>
+<p>For causal effects, the adjustment strategy should target the contrast instead of marginal means.</p>
+</blockquote>
+
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
