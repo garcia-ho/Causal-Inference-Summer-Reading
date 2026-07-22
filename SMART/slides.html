@@ -886,14 +886,11 @@ P(\text{next response good})=0.4.
 <li><p>When regimes diverge only at the final stage, the required sample size is very large.</p></li>
 </ul>
 </section>
-<section class="slide level2">
-
-</section>
-<section>
 <section id="chapter-13" class="title-slide slide level1 big-title center">
 <h1>Chapter 13</h1>
 <p>Methods for analyzing DTRs with censored survival data</p>
 </section>
+
 <section id="estimating-the-effect-of-a-dtr-on-overall-survival" class="slide level2 big-title">
 <h2>13.1. Estimating the effect of a DTR on overall survival</h2>
 </section>
@@ -2052,9 +2049,348 @@ dN_{jki}(s)=W_{jki}dN_i(s).
 <blockquote>
 <p>Create four copies of the data, one copy for each regime, attach the corresponding regime weight, stack the data, and fit a stratified Cox model.</p>
 </blockquote>
+</section>
+<section id="chapter-12" class="title-slide slide level1 big-title center">
+<h1>Chapter 12</h1>
+<p>Clinical trials for personalized dose finding</p>
+</section>
+
+<section id="introduction" class="slide level2 big-title">
+<h2>12.1. Introduction</h2>
+</section>
+<section id="introduction-1" class="slide level2">
+<h2>12.1. Introduction</h2>
+<h3 id="why-personalized-dose-finding">Why Personalized Dose Finding?</h3>
+<ul>
+<li><p>Dose finding is central in clinical trials because the dose must balance toxicity and efficacy.</p></li>
+<li><p>Traditional randomized dose trials assign patients to a <strong>limited set of fixed safe dose</strong> levels: <span class="math display">\[
+a\in\{a_1,\ldots,a_K\}.
+\]</span> Then the trial selects a single optimal dose by comparing average outcomes across dose groups: <span class="math display">\[
+\widehat a_{\text{fixed}}
+=
+\arg\max_{a\in\{a_1,\ldots,a_K\}}
+\widehat E(Y\mid A=a).
+\]</span></p>
+<p>But this is a one-size-fits-all strategy.</p></li>
+<li><p>If treatment response is heterogeneous,</p></li>
+</ul>
+<p><span class="math display">\[
+E(Y\mid A=a,X=x)
+\]</span></p>
+<blockquote>
+<p>How can we find the best dose for each patient, not just the best average dose for the population?</p>
+</blockquote>
+</section>
+<section id="introduction-2" class="slide level2">
+<h2>12.1. Introduction</h2>
+<h3 id="personalized-dose-rule">Personalized Dose Rule</h3>
+<ul>
+<li><p>Personalized medicine: mapping individual health condition and prognosis to treatment.</p></li>
+<li><p>Instead of choosing one population-level dose <span class="math inline">\(a\in\{a_1,\ldots,a_K\}.\)</span>, we want a dose rule <span class="math display">\[
+f:X\mapsto A,
+\]</span> A patient with covariates <span class="math inline">\(X=x\)</span> receives <span class="math inline">\(A=f(x).\)</span></p></li>
+<li><p>The <strong>statistical target</strong>: <span class="math display">\[
+f^*
+=
+\arg\max_f
+E\{Y^*(f(X))\},
+\]</span> where, <span class="math inline">\(Y^*(a)\)</span> is the potential reward if dose <span class="math inline">\(a\)</span> were assigned.</p></li>
+</ul>
+<blockquote>
+<p>This reframes dose finding as a prediction-and-optimization problem: <span class="math display">\[
+\text{learn }E(Y\mid A,X)
+\quad \Longrightarrow \quad
+\text{choose }A\text{ maximizing predicted reward}.
+\]</span></p>
+</blockquote>
+</section>
+<section id="introduction-3" class="slide level2">
+<h2>12.1. Introduction</h2>
+<h3 id="continuous-dose">Continuous Dose</h3>
+<ul>
+<li>In personalized dose finding, the treatment is naturally <strong>continuous over a safe dose range</strong>:</li>
+</ul>
+<p><span class="math display">\[
+A\in \mathbb{A},
+\qquad
+\mathbb{A}=[0,2]\ \text{in the chapter's example}.
+\]</span></p>
+<p>Randomizes patients to dose levels drawn from a continuous distribution:</p>
+<p><span class="math display">\[
+A_i\sim p(a\mid X_i),
+\qquad a\in\mathbb{A}.
+\]</span></p>
+<ul>
+<li>For multiple-stage SMARTs: a dose is sampled from a continuous distribution at each stage.</li>
+</ul>
+<blockquote>
+<p>Two questions:</p>
+<ol type="1">
+<li><p>What dose range is safe and clinically meaningful?}</p></li>
+<li><p>What randomization distribution should be used over that range?</p></li>
+</ol>
+</blockquote>
+</section>
+<section id="introduction-4" class="slide level2">
+<h2>12.1. Introduction</h2>
+<h3 id="main-challenges">Main Challenges</h3>
+<ul>
+<li>For binary or finite treatments, many DTR methods already exist:</li>
+</ul>
+<p><span class="math display">\[
+A\in\{0,1\}
+\quad \Rightarrow \quad
+\text{compare finite treatment rules}.
+\]</span></p>
+<ul>
+<li>But continuous dose, for any exact dose value <span class="math inline">\(a\)</span>, <span class="math display">\[
+P(A=a)\approx 0,
+\]</span> Therefore, we cannot estimate <span class="math inline">\(E(Y\mid A=a,X=x)\)</span> nonparametrically.</li>
+</ul>
+<blockquote>
+<p>Personalized dose finding requires modeling or smoothing <strong>across dose and covariates</strong>: <span class="math display">\[
+E(Y\mid A,X)
+\quad \text{must borrow information across nearby doses and similar patients}.
+\]</span></p>
+</blockquote>
+</section>
+<section id="personalized-dose-finding-in-a-single-stage-trial" class="slide level2 big-title">
+<h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
+</section>
+<section id="personalized-dose-finding-in-a-single-stage-trial-1" class="slide level2">
+<h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
+<h3 id="lasso-based-rule-two-step-strategy">Lasso-Based Rule: Two-Step Strategy</h3>
+<ul>
+<li>In the single-stage setting, the observed data are <span class="math display">\[
+X_i=\text{patient covariates},\qquad
+A_i\in\mathbb{A}=\text{continuous dose},\qquad
+Y_i=\text{reward outcome}.
+\]</span></li>
+</ul>
+<p>The <strong>lasso-based method</strong> is a two-step plug-in procedure.</p>
+<ol type="1">
+<li>Estimate the conditional mean reward:</li>
+</ol>
+<p><span class="math display">\[
+Q(x,a)=E(Y\mid X=x,A=a).
+\]</span></p>
+<ol start="2" type="1">
+<li>For each patient profile <span class="math inline">\(x\)</span>, choose the dose that maximizes the fitted reward:</li>
+</ol>
+<p><span class="math display">\[
+\widehat f(x)
+=
+\arg\max_{a\in\mathbb{A}}
+\widehat Q(x,a).
+\]</span></p>
+</section>
+<section id="personalized-dose-finding-in-a-single-stage-trial-2" class="slide level2">
+<h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
+<h3 id="lasso-based-rule-two-step-strategy-1">Lasso-Based Rule: Two-Step Strategy</h3>
+<p>Use a quadratic dose-response working model with the design matrix: <span class="math display">\[
+(X,\ A,\ X^2,\ XA,\ A^2,\ A^2X).
+\]</span></p>
+<ol type="1">
+<li>a generic parametric working model:</li>
+</ol>
+<p><span class="math display">\[
+Q(x,a;\beta)
+=
+\beta_0
++
+\beta_X^\top x
++
+\beta_A a
++
+\beta_{X^2}^\top x^2
++
+\beta_{XA}^\top(xa)
++
+\beta_{A^2}a^2
++
+\beta_{A^2X}^\top(a^2x).
+\]</span></p>
+<p>The lasso estimate is obtained by penalized least squares:</p>
+<p><span class="math display">\[
+\widehat\beta
+=
+\arg\min_\beta
+\left[
+\sum_{i=1}^n
+\{Y_i-Q(X_i,A_i;\beta)\}^2
++
+\lambda\|\beta\|_1
+\right].
+\]</span></p>
+<ol start="2" type="1">
+<li>In practice, the chapter suggests a grid search the optimal dose over candidate doses:</li>
+</ol>
+<p><span class="math display">\[
+\widehat a_{\mathrm{opt}}(x)
+=
+\arg\max_{a\in\mathbb{G}\subset\mathbb{A}}
+Q(x,a;\widehat\beta).
+\]</span></p>
+</section>
+<section id="personalized-dose-finding-in-a-single-stage-trial-3" class="slide level2">
+<h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
+<h3 id="svr-based-rule">SVR-Based Rule</h3>
+<p>Let <span class="math inline">\(Z_i=(X_i,A_i)\)</span> and <span class="math inline">\(Y_i=\text{reward}.\)</span></p>
+<ul>
+<li><p>SVR models the reward surface nonparametrically as <span class="math display">\[
+f(Z)=w^\top\Phi(Z),
+\]</span> where <span class="math inline">\(\Phi(Z)\)</span> known feature mapping and <span class="math inline">\(w\)</span> is the unknown weight vector.</p></li>
+<li><p>The <strong>objective</strong> to be minimized is <span class="math display">\[
+\sum_{i=1}^n
+|Y_i-f(Z_i)-b|_\epsilon +
+\frac{\lambda}{2}\|f\|_{\mathbb{D}}^2.
+\]</span></p></li>
+</ul>
+<ol type="1">
+<li><p>The first term is the <span class="math inline">\(\epsilon\)</span>-insensitive loss: <span class="math display">\[
+|g|_\epsilon
+=
+I(|g|&gt;\epsilon)\operatorname{sign}(g)(|g|-\epsilon).
+\]</span></p></li>
+<li><p>The second term is the Euclidean norm of <span class="math inline">\(w\)</span> to penalize complex functions <span class="math inline">\(f\)</span></p></li>
+</ol>
+</section>
+<section id="personalized-dose-finding-in-a-single-stage-trial-4" class="slide level2">
+<h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
+<h3 id="svr-based-rule-gaussian-kernel">SVR-Based Rule: Gaussian Kernel</h3>
+<ul>
+<li>Use a kernel for high dimentional feature map <span class="math inline">\(\Phi\)</span>: <span class="math inline">\(K(z_i,z_j)=\langle \Phi(z_i),\Phi(z_j)\rangle.\)</span></li>
+</ul>
+<p><strong>Gaussian kernel</strong>:</p>
+<p><span class="math display">\[
+K(z_i,z_j)
+=
+\exp\left\{
+-\gamma^{-2}\|z_i-z_j\|_2^2
+\right\},
+\qquad \gamma&gt;0.
+\]</span> <span class="math inline">\(\gamma\)</span> is the bandwidth. Large <span class="math inline">\(\gamma\)</span> makes smooth function.</p>
+<ul>
+<li>The fitted function has the kernel expansion</li>
+</ul>
+<p><span class="math display">\[
+\widehat f(z)
+=
+\sum_{i=1}^n
+(\widehat\alpha_i-\widehat{\widetilde\alpha}_i)
+K(z_i,z).
+\]</span></p>
+<blockquote>
+<p>No parametric assumption for <span class="math inline">\(\phi\)</span> and <span class="math inline">\(\hat{f}\)</span> borrows information from nearby <span class="math inline">\(z_i\)</span></p>
+</blockquote>
+</section>
+<section id="personalized-dose-finding-in-a-single-stage-trial-5" class="slide level2">
+<h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
+<h3 id="dual-problem">Dual Problem</h3>
+<ul>
+<li>The SVR optimization can be written as the <strong>dual quadratic program</strong>:</li>
+</ul>
+<p><span class="math display">\[
+\min_{\alpha,\widetilde\alpha}
+\frac{1}{2}
+\sum_{i=1}^n\sum_{j=1}^n
+(\alpha_i-\widetilde\alpha_i)
+K(z_i,z_j)
+(\alpha_j-\widetilde\alpha_j)
++
+\epsilon\sum_{i=1}^n(\alpha_i+\widetilde\alpha_i)
+-
+\sum_{i=1}^n(\alpha_i-\widetilde\alpha_i)y_i
+\]</span></p>
+<p>subject to</p>
+<p><span class="math display">\[
+\sum_{i=1}^n(\alpha_i-\widetilde\alpha_i)=0,
+\qquad
+0\le \alpha_i\le \frac{1}{\lambda},
+\qquad
+0\le \widetilde\alpha_i\le \frac{1}{\lambda}.
+\]</span></p>
+<p>The intercept <span class="math inline">\(\widehat b\)</span> is obtained from KKT conditions or an equivalent linear programming step.</p>
+<ul>
+<li>For patient <span class="math inline">\(x_j\)</span>, grid search over candidate dose</li>
+</ul>
+<p><span class="math display">\[
+\widehat a_{\mathrm{opt}}(x_j)
+=
+\arg\max_{a\in\mathbb{A}}
+\widehat f(x_j,a).
+\]</span></p>
+</section>
+<section id="personalized-dose-finding-in-a-single-stage-trial-6" class="slide level2">
+<h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
+<h3 id="numerical-example">Numerical Example</h3>
+<ul>
+<li><p>Generate covariates <span class="math inline">\(X_1,\ldots,X_{12}\overset{ind}{\sim}\mathrm{Uniform}[-1,1].\)</span></p></li>
+<li><p>Assign dose <span class="math inline">\(A\in[0,2]\)</span> independently of <span class="math inline">\(X\)</span>.</p></li>
+<li><p>The outcome is generated as <span class="math inline">\(Y\sim N\{Q_0(X,A),1\},\)</span> where the true reward surface is</p></li>
+</ul>
+<p><span class="math display">\[
+Q_0(X,A)
+=
+8+16X_4-8X_2-8X_3
+-
+25\{f_{\mathrm{opt}}(X)-A\}^2,
+\]</span></p>
+<p>with</p>
+<p><span class="math display">\[
+f_{\mathrm{opt}}(X)=1+0.5X_1+0.5X_2.
+\]</span></p>
+<p>Reward is maximized when</p>
+<p><span class="math display">\[
+A=f_{\mathrm{opt}}(X).
+\]</span></p>
+<blockquote>
+<p>The optimal dose varies with patient covariates.</p>
+</blockquote>
+</section>
+<section id="personalized-dose-finding-in-a-single-stage-trial-7" class="slide level2">
+<h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
+<h3 id="numerical-example-1">Numerical Example</h3>
+<p>The chapter compares two dose-randomization settings.</p>
+<ol type="1">
+<li>Example 1 mimics a traditional using only four dose levels in the <strong>training data</strong>:</li>
+</ol>
+<p><span class="math display">\[
+A\in\left\{0,\frac{2}{3},\frac{4}{3},2\right\}.
+\]</span></p>
+<ol start="2" type="1">
+<li>Example 2 approximates a continuous dose-finding trial using 21 dose levels:</li>
+</ol>
+<p><span class="math display">\[
+A\in\{0,0.1,0.2,\ldots,1.9,2\}.
+\]</span></p>
+<ul>
+<li><p>Two sample size settings: <span class="math inline">\(n=84\)</span> and <span class="math inline">\(n=252\)</span></p></li>
+<li><p>The evaluated rules are: Fixed dose, LASSO1/LASSO2, and SVR1/SVR2: “1” means doses can be chosen continuously over <span class="math inline">\([0,2]\)</span>, while “2” restricts future doses to the discrete levels.</p></li>
+<li><p>The performance metric: <span class="math display">\[
+V(f)=E\{Y^*(f(X))\},
+\]</span></p></li>
+</ul>
+<p>estimated over future patients across 200 simulations.</p>
+</section>
+<section id="personalized-dose-finding-in-a-single-stage-trial-8" class="slide level2">
+<h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
+<h3 id="numerical-example-2">Numerical Example</h3>
+<div class="center">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/Table12.1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<ol type="1">
+<li><p>Personalized dose rules outperform one-dose-fits-all rules.</p></li>
+<li><p>Allowing continuous future dose choices improves value, even when training doses are discrete.</p></li>
+<li><p>With model misspecification or limited data, SVR can gain robustness from richer dose-level.</p></li>
+</ol>
 
 
-</section></section>
+</section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
