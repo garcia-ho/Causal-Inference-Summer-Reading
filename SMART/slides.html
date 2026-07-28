@@ -2728,6 +2728,465 @@ Y^*(A_{\mathrm{opt}})-Y^*(A)\mid X
 =
 \mu(X,0)-\mu(X,A).
 \]</span></p>
+</section>
+<section id="basic-regression" class="slide level2 big-title">
+<h2>6.2. Basic Regression</h2>
+</section>
+<section id="basic-regression-1" class="slide level2">
+<h2>6.2. Basic Regression</h2>
+<h3 id="q-learning">Q-Learning</h3>
+<p>In the single-stage setting, the observed data are <span class="math inline">\((Y_i,X_i,A_i)\)</span></p>
+<ul>
+<li>A direct approach is to model the conditional mean outcome:</li>
+</ul>
+<p><span class="math display">\[
+Q(x,a)
+=
+E(Y\mid X=x,A=a).
+\]</span></p>
+<p>Then the estimated optimal rule compares the two predicted outcomes:</p>
+<p><span class="math display">\[
+\widehat d(x)
+=
+I\{\widehat Q(x,1)&gt;\widehat Q(x,0)\}.
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+\widehat d(x)
+=
+\arg\max_{a\in\{0,1\}}
+\widehat Q(x,a).
+\]</span></p>
+<blockquote>
+<p>Estimate a “quality” function for each treatment option and choose the treatment with the larger estimated quality.</p>
+</blockquote>
+</section>
+<section id="basic-regression-2" class="slide level2">
+<h2>6.2. Basic Regression</h2>
+<h3 id="q-learning-separating-prognostic-terms">Q-Learning: Separating Prognostic Terms</h3>
+<p>A working model separates the baseline outcome component from the treatment-effect component:</p>
+<p><span class="math display">\[
+E(Y\mid X,A)
+=
+X_\beta^\top\beta
++
+A X_\psi^\top\psi.
+\]</span></p>
+<ol type="1">
+<li><p><span class="math inline">\(X_\beta^\top\beta\)</span> describes how baseline covariates predict outcome regardless of treatment.</p></li>
+<li><p><span class="math inline">\(A X_\psi^\top\psi\)</span> describes how the treatment effect varies with patient information.</p></li>
+</ol>
+<p>For binary treatment,</p>
+<p><span class="math display">\[
+Q(x,1)-Q(x,0)
+=
+x_\psi^\top\psi.
+\]</span></p>
+<p>The decision rule only depends on treatment-interaction term:</p>
+<p><span class="math display">\[
+d^*(x)
+=
+I(x_\psi^\top\psi&gt;0).
+\]</span></p>
+<blockquote>
+<p>The baseline prognostic part can improve prediction, but it does not directly determine which treatment is better.</p>
+</blockquote>
+</section>
+<section id="basic-regression-3" class="slide level2">
+<h2>6.2. Basic Regression</h2>
+<h3 id="general-regression-models">General Regression Models</h3>
+<ul>
+<li><p>A broader class of models: <span class="math display">\[
+E(Y\mid X,A;\beta,\psi)
+=
+h\{f(X_\beta;\beta)+g(X_\psi,A;\psi)\},
+\]</span> where <strong><span class="math inline">\(h()\)</span> is monotone</strong>, and <span class="math inline">\(g()\)</span> is the treatment-interaction term.</p></li>
+<li><p>Treatment selection is still driven by the treatment-dependent contrast: <span class="math display">\[
+\widehat d(x)
+=
+\arg\max_{a\in\{0,1\}}
+g(x_\psi,a;\widehat\psi).
+\]</span> This framework can include GLMs</p></li>
+<li><p>For continuous treatments, a purely linear dose term can force the optimum to the boundary:</p></li>
+</ul>
+<p><span class="math display">\[
+A_{\mathrm{opt}}\in\{\min\mathbb{A},\max\mathbb{A}\}.
+\]</span></p>
+<p>So one often needs <strong>curvature in dose</strong> to allow an interior optimum.</p>
+</section>
+<section id="basic-regression-4" class="slide level2">
+<h2>6.2. Basic Regression</h2>
+<h3 id="example-estimating-a-linear-blip">Example: Estimating a Linear Blip</h3>
+<ul>
+<li>One covariate, one binary treatment, and a continuous outcome:</li>
+</ul>
+<p><span class="math display">\[
+X\sim N(0,1),
+\quad
+P(A=1\mid X)
+=
+\frac{1}{1+e^{-X}},
+\quad
+Y\sim N\{X+A(1+X),1\}.
+\]</span></p>
+<p>The true conditional mean and blip is</p>
+<p><span class="math display">\[
+E(Y\mid X,A)
+=
+X+A(1+X).
+\qquad
+\gamma(X,A)
+=
+A(1+X).
+\]</span></p>
+<ol type="1">
+<li>Propose a working regression model is</li>
+</ol>
+<p><span class="math display">\[
+E(Y\mid X,A)
+=
+\beta_0+\beta_1X
++
+A(\psi_0+\psi_1X).
+\]</span></p>
+<ol start="2" type="1">
+<li>Estimate the parameters by ordinary least squares:</li>
+</ol>
+<p><span class="math display">\[
+(\widehat\beta,\widehat\psi)
+=
+\arg\min_{\beta,\psi}
+\sum_{i=1}^n
+\left[
+Y_i-\beta_0-\beta_1X_i-A_i(\psi_0+\psi_1X_i)
+\right]^2.
+\]</span></p>
+<blockquote>
+<p>The estimated optimal treatment rule is <span class="math display">\[
+\widehat d(x)
+=
+I(\widehat\psi_0+\widehat\psi_1x&gt;0).
+\]</span></p>
+</blockquote>
+</section>
+<section id="g-estimation" class="slide level2 big-title">
+<h2>6.3. G-Estimation</h2>
+</section>
+<section id="g-estimation-1" class="slide level2">
+<h2>6.3. G-Estimation</h2>
+<ul>
+<li><strong>G-estimation</strong> does not estimate <span class="math inline">\(E(Y\mid X,A)\)</span>, but focus on the blip function,</li>
+</ul>
+<p><span class="math display">\[
+\gamma(X,A;\psi)
+=
+E\{Y^*(A)-Y^*(0)\mid X\}.
+\]</span></p>
+<p>The parameter of interest is <span class="math inline">\(\psi\)</span>. No more Q-learning step.</p>
+<ul>
+<li>For binary treatment,</li>
+</ul>
+<p><span class="math display">\[
+d^*(X)
+=
+I\{\gamma(X,1;\psi)&gt;0\}.
+\]</span></p>
+<p>Example: A simple linear blip model is</p>
+<p><span class="math display">\[
+\gamma(X,A;\psi)
+=
+A(\psi_0+\psi_1X).
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+d^*(X)=I(\psi_0+\psi_1X&gt;0).
+\]</span></p>
+</section>
+<section id="g-estimation-2" class="slide level2">
+<h2>6.3. G-Estimation</h2>
+<h3 id="treatment-free-pseudo-outcome">Treatment-Free Pseudo-Outcome</h3>
+<ul>
+<li>The treatment-free pseudo-outcome:</li>
+</ul>
+<p><span class="math display">\[
+G(\psi)
+=
+Y-\gamma(X,A;\psi).
+\]</span></p>
+<p>If the blip model <span class="math inline">\(\gamma(\psi_0)\)</span> is correctly specified. <span class="math inline">\(G(\psi_0)\)</span> removes the treatment effect from <span class="math inline">\(Y\)</span>.</p>
+<p><span class="math inline">\(\longrightarrow\)</span> <span class="math inline">\(G(\psi_0)\)</span> is the potential outcome under <span class="math inline">\(A=0\)</span>:</p>
+<p><span class="math display">\[
+G(\psi_0)
+\approx
+Y^*(0).
+\]</span></p>
+<ul>
+<li>For example, we can model the expected counterfactual outcome:</li>
+</ul>
+<p><span class="math display">\[
+E\{G(\psi)\mid X;\beta\}.
+=
+\beta_0+\beta_1X.
+\]</span></p>
+<blockquote>
+<p>G-estimation searches for <span class="math inline">\(\psi_0\)</span> that makes the <strong>treatment-free residual unrelated to treatment</strong> after conditioning on <span class="math inline">\(X\)</span>.</p>
+</blockquote>
+</section>
+<section id="g-estimation-3" class="slide level2">
+<h2>6.3. G-Estimation</h2>
+<h3 id="estimating-equation">Estimating Equation</h3>
+<ul>
+<li>Choose a vector-valued function <span class="math inline">\(S(A)=s(X,A)\)</span>, interaction between <span class="math inline">\(X\)</span> and <span class="math inline">\(A\)</span></li>
+</ul>
+<p>A common choice is the derivative of the blip model:</p>
+<p><span class="math display">\[
+S(A)
+=
+\frac{\partial \gamma(X,A;\psi)}{\partial \psi}.
+\]</span></p>
+<p>For example</p>
+<p><span class="math display">\[
+\gamma(X,A;\psi)=A(\psi_0+\psi_1X),
+\qquad
+S(A)=A(1,X)^\top.
+\]</span></p>
+<ul>
+<li>G-estimation solves the estimating equation</li>
+</ul>
+<p><span class="math display">\[
+E\{U(\psi,\beta(\psi),\alpha)\}=0,\\
+U(\psi,\beta(\psi),\alpha)
+=
+\left[
+G(\psi)-E\{G(\psi)\mid X;\beta(\psi)\}
+\right]
+\left[
+S(A)-E\{S(A)\mid X;\alpha\}
+\right].
+\]</span></p>
+<blockquote>
+<p>After removing outcome model prediction and treatment assignment structure, the remaining pieces should be <strong>orthogonal at the true blip parameter</strong>.</p>
+</blockquote>
+</section>
+<section id="g-estimation-4" class="slide level2">
+<h2>6.3. G-Estimation</h2>
+<h3 id="linear-blip-example">Linear Blip Example</h3>
+<p><span class="math display">\[
+X\sim N(0,1),
+\quad
+P(A=1\mid X)=\frac{1}{1+e^{-X}},
+\quad
+Y\sim N\{X+A(1+X),1\}.
+\]</span></p>
+<p>The true blip and parameters are</p>
+<p><span class="math display">\[
+\gamma(X,A)=A(1+X),
+\quad
+\psi_0=1,
+\quad
+\psi_1=1.
+\]</span></p>
+<ol type="1">
+<li><p>A G-estimation analysis proposes three models: <span class="math display">\[
+\gamma(X,A;\psi)=A(\psi_0+\psi_1X),
+\quad
+E\{Y-\gamma(X,A;\psi)\mid X\}
+=
+\beta_0+\beta_1X,
+\]</span> <span class="math display">\[
+P(A=1\mid X)
+=
+\frac{1}{1+\exp\{-(\alpha_0+\alpha_1X)\}}.
+\]</span></p></li>
+<li><p>Then solve the sample estimating equation $$ 0= _{i=1}^n [ Y_i-(X_i,A_i;)</p></li>
+</ol>
+<ul>
+<li>E{Y_i-(X_i,A_i;)X_i;()} ]. $$</li>
+</ul>
+<p>Then find the rule: <span class="math inline">\(\widehat d(X)=I(\widehat\psi_0+\widehat\psi_1X&gt;0).\)</span></p>
+</section>
+<section id="marginal-structural-modeling" class="slide level2 big-title">
+<h2>6.4. Marginal Structural Modeling</h2>
+</section>
+<section id="marginal-structural-modeling-1" class="slide level2">
+<h2>6.4. Marginal Structural Modeling</h2>
+<h3 id="estimand-for-optimal-regime">Estimand for Optimal Regime</h3>
+<ul>
+<li>G-estimation estimate a treatment contrast:</li>
+</ul>
+<p><span class="math display">\[
+\gamma(X,A)
+=
+E\{Y^*(A)-Y^*(0)\mid X\}.
+\]</span></p>
+<ul>
+<li><strong>Marginal Structural Modeling</strong>, for a regime <span class="math inline">\(d\)</span>, define its value <span class="math display">\[
+V^d
+=
+E\{Y(d)\},
+\]</span> the average outcome if everyone in the population followed regime <span class="math inline">\(d\)</span>.</li>
+</ul>
+<p>Then the optimal regime is</p>
+<p><span class="math display">\[
+d^*
+=
+\arg\max_{d\in\mathbb{D}}
+V^d.
+\]</span></p>
+<blockquote>
+<p>MSM is useful when we can parametrize a clinically interpretable class of candidate regimes</p>
+</blockquote>
+</section>
+<section id="marginal-structural-modeling-2" class="slide level2">
+<h2>6.4. Marginal Structural Modeling</h2>
+<h3 id="estimand-for-optimal-regime-1">Estimand for Optimal Regime</h3>
+<ul>
+<li>For illustration, suppose <span class="math inline">\(X\)</span> is scalar and consider threshold regimes:</li>
+</ul>
+<p><span class="math display">\[
+d_\theta(X)
+=
+I(X&gt;\theta).
+\quad
+\text{Treat if }X&gt;\theta,
+\quad
+\text{do not treat if }X\le \theta.
+\]</span></p>
+<p>The target becomes the <strong>optimal threshold</strong>:</p>
+<p><span class="math display">\[
+\theta_{\mathrm{opt}}
+=
+\arg\max_{\theta\in\Theta}
+V(\theta)
+= \arg\max_{\theta\in\Theta}
+E\{Y(d_\theta)\}
+\]</span></p>
+<p>Rather than estimating an individual-level blip, MSM models the marginal value curve:</p>
+<p><span class="math display">\[
+E(Y\mid \theta;\psi).
+\]</span></p>
+<p>For example,</p>
+<p><span class="math display">\[
+E(Y\mid \theta;\psi)
+=
+\psi_0+\psi_1\theta+\psi_2\theta^2.
+\]</span></p>
+<blockquote>
+<p>MSM treats the regime itself as the object being modeled.</p>
+</blockquote>
+</section>
+<section id="marginal-structural-modeling-3" class="slide level2">
+<h2>6.4. Marginal Structural Modeling</h2>
+<p>For each candidate threshold</p>
+<p><span class="math display">\[
+\theta\in\Theta,
+\]</span></p>
+<p>we ask whether the observed treatment <span class="math inline">\(A_i\)</span> is consistent with the rule</p>
+<p><span class="math display">\[
+d_\theta(X_i)=I(X_i&gt;\theta).
+\]</span></p>
+<p>Subject <span class="math inline">\(i\)</span> contributes to the row for threshold <span class="math inline">\(\theta\)</span> only if</p>
+<p><span class="math display">\[
+A_i=d_\theta(X_i).
+\]</span></p>
+<p>Thus the original dataset</p>
+<p><span class="math display">\[
+(Y_i,X_i,A_i),\qquad i=1,\ldots,n,
+\]</span></p>
+<p>is expanded into subject-regime rows:</p>
+<p><span class="math display">\[
+(i,\theta,Y_i,X_i,A_i).
+\]</span></p>
+<p>Example:</p>
+<p>If</p>
+<p><span class="math display">\[
+A_i=1,
+\]</span></p>
+<p>then the subject is consistent with all thresholds satisfying</p>
+<p><span class="math display">\[
+X_i&gt;\theta.
+\]</span></p>
+<p>If</p>
+<p><span class="math display">\[
+A_i=0,
+\]</span></p>
+<p>then the subject is consistent with all thresholds satisfying</p>
+<p><span class="math display">\[
+X_i\le \theta.
+\]</span></p>
+<p>So one observed subject may appear multiple times in the augmented dataset.</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>The augmented dataset turns “which regime did this subject follow?” into a regression dataset over candidate regimes.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="iptw-in-the-augmented-dataset" class="slide level2">
+<h2>IPTW in the Augmented Dataset</h2>
+<p>Because treatment assignment may depend on <span class="math inline">\(X\)</span>, subjects consistent with a regime are not necessarily representative.</p>
+<p>MSM therefore weights each consistent subject-regime row by the inverse probability of receiving the observed treatment:</p>
+<p><span class="math display">\[
+w_{d,x}
+=
+\frac{1}{P(A=a\mid X)}.
+\]</span></p>
+<p>For binary treatment,</p>
+<p><span class="math display">\[
+P(A=a_i\mid X_i)
+=
+\pi(X_i)^{A_i}
+\{1-\pi(X_i)\}^{1-A_i},
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\pi(X_i)=P(A_i=1\mid X_i).
+\]</span></p>
+<p>Then fit a weighted regression of <span class="math inline">\(Y\)</span> on the regime parameter <span class="math inline">\(\theta\)</span>:</p>
+<p><span class="math display">\[
+E(Y\mid \theta;\psi)
+=
+\psi_0+\psi_1\theta+\psi_2\theta^2.
+\]</span></p>
+<p>The estimated value curve is</p>
+<p><span class="math display">\[
+\widehat V(\theta)
+=
+\widehat\psi_0+\widehat\psi_1\theta+\widehat\psi_2\theta^2.
+\]</span></p>
+<p>The optimal threshold is selected by</p>
+<p><span class="math display">\[
+\widehat\theta_{\mathrm{opt}}
+=
+\arg\max_{\theta\in\Theta}
+\widehat V(\theta),
+\]</span></p>
+<p>or, under the quadratic model,</p>
+<p><span class="math display">\[
+\widehat\theta_{\mathrm{opt}}
+=
+-\frac{\widehat\psi_1}{2\widehat\psi_2}.
+\]</span></p>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
+<p>MSM compares regimes by estimating their marginal values. IPTW corrects for the fact that observed consistency with a regime is shaped by the treatment assignment mechanism.</p>
+</div>
+</div>
+</div>
 
 
 </section>

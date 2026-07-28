@@ -2892,22 +2892,9 @@ $$
 ## 6.2. Basic Regression
 ### Q-Learning
 
-In the single-stage setting, the data are
+In the single-stage setting, the observed data are $(Y_i,X_i,A_i)$
 
-$$
-(Y_i,X_i,A_i),
-\qquad i=1,\ldots,n,
-$$
-
-where
-
-$$
-X_i=\text{baseline patient information},\qquad
-A_i\in\{0,1\},\qquad
-Y_i=\text{outcome to maximize}.
-$$
-
-A direct approach is to model the conditional mean outcome:
+- A direct approach is to model the conditional mean outcome:
 
 $$
 Q(x,a)
@@ -2932,8 +2919,518 @@ $$
 \widehat Q(x,a).
 $$
 
-This is the single-stage version of Q-learning: estimate a “quality” function for each treatment option and choose the treatment with the larger estimated quality.
+> Estimate a “quality” function for each treatment option and choose the treatment with the larger estimated quality.
+
+
+
+## 6.2. Basic Regression
+### Q-Learning: Separating Prognostic Terms 
+
+A working model separates the baseline outcome component from the treatment-effect component:
+
+$$
+E(Y\mid X,A)
+=
+X_\beta^\top\beta
++
+A X_\psi^\top\psi.
+$$
+
+1. $X_\beta^\top\beta$ describes how baseline covariates predict outcome regardless of treatment.
+
+2. $A X_\psi^\top\psi$ describes how the treatment effect varies with patient information.
+
+For binary treatment,
+
+$$
+Q(x,1)-Q(x,0)
+=
+x_\psi^\top\psi.
+$$
+
+The decision rule only depends on treatment-interaction term:
+
+$$
+d^*(x)
+=
+I(x_\psi^\top\psi>0).
+$$
+
+> The baseline prognostic part can improve prediction, but it does not directly determine which treatment is better.
+
+
+
+
+
+## 6.2. Basic Regression
+### General Regression Models
+
+- A broader class of models:
+$$
+E(Y\mid X,A;\beta,\psi)
+=
+h\{f(X_\beta;\beta)+g(X_\psi,A;\psi)\},
+$$
+  where **$h()$ is monotone**, and $g()$ is the treatment-interaction term.
+
+- Treatment selection is still driven by the treatment-dependent contrast:
+$$
+\widehat d(x)
+=
+\arg\max_{a\in\{0,1\}}
+g(x_\psi,a;\widehat\psi).
+$$
+  This framework can include GLMs
+
+- For continuous treatments, a purely linear dose term can force the optimum to the boundary:
+
+$$
+A_{\mathrm{opt}}\in\{\min\mathbb{A},\max\mathbb{A}\}.
+$$
+
+So one often needs **curvature in dose** to allow an interior optimum.
+
+
+## 6.2. Basic Regression
+### Example: Estimating a Linear Blip
+
+- One covariate, one binary treatment, and a continuous outcome:
+
+$$
+X\sim N(0,1), 
+\quad 
+P(A=1\mid X)
+=
+\frac{1}{1+e^{-X}},
+\quad
+Y\sim N\{X+A(1+X),1\}.
+$$
+
+
+The true conditional mean and blip is
+
+$$
+E(Y\mid X,A)
+=
+X+A(1+X).
+\qquad
+\gamma(X,A)
+=
+A(1+X).
+$$
+
+
+1. Propose a working regression model is
+
+$$
+E(Y\mid X,A)
+=
+\beta_0+\beta_1X
++
+A(\psi_0+\psi_1X).
+$$
+
+2. Estimate the parameters by ordinary least squares:
+
+$$
+(\widehat\beta,\widehat\psi)
+=
+\arg\min_{\beta,\psi}
+\sum_{i=1}^n
+\left[
+Y_i-\beta_0-\beta_1X_i-A_i(\psi_0+\psi_1X_i)
+\right]^2.
+$$
+
+> The estimated optimal treatment rule is
+$$
+\widehat d(x)
+=
+I(\widehat\psi_0+\widehat\psi_1x>0).
+$$
+
+
+
+::: {.big-title}
+## 6.3. G-Estimation
+:::
+
+
+## 6.3. G-Estimation
+
+- **G-estimation** does not estimate $E(Y\mid X,A)$, but focus on the blip function,
+
+$$
+\gamma(X,A;\psi)
+=
+E\{Y^*(A)-Y^*(0)\mid X\}.
+$$
+
+The parameter of interest is $\psi$. No more Q-learning step.
+
+
+- For binary treatment,
+
+$$
+d^*(X)
+=
+I\{\gamma(X,1;\psi)>0\}.
+$$
+
+Example: A simple linear blip model is
+
+$$
+\gamma(X,A;\psi)
+=
+A(\psi_0+\psi_1X).
+$$
+
+Then
+
+$$
+d^*(X)=I(\psi_0+\psi_1X>0).
+$$
+
+
+
+## 6.3. G-Estimation
+### Treatment-Free Pseudo-Outcome
+
+- The treatment-free pseudo-outcome:
+
+$$
+G(\psi)
+=
+Y-\gamma(X,A;\psi).
+$$
+
+If the blip model $\gamma(\psi_0)$ is correctly specified.  $G(\psi_0)$ removes the treatment effect from $Y$.
+
+$\longrightarrow$ $G(\psi_0)$ is the potential outcome under $A=0$:
+
+$$
+G(\psi_0)
+\approx
+Y^*(0).
+$$
+
+
+- For example, we can model the expected counterfactual outcome:
+
+$$
+E\{G(\psi)\mid X;\beta\}.
+=
+\beta_0+\beta_1X.
+$$
+
+
+> G-estimation searches for $\psi_0$ that makes the **treatment-free residual unrelated to treatment** after conditioning on $X$.
+
+
+
+## 6.3. G-Estimation
+### Estimating Equation
+
+- Choose a vector-valued function $S(A)=s(X,A)$, interaction between $X$ and $A$
+
+A common choice is the derivative of the blip model:
+
+$$
+S(A)
+=
+\frac{\partial \gamma(X,A;\psi)}{\partial \psi}.
+$$
+
+For example
+
+$$
+\gamma(X,A;\psi)=A(\psi_0+\psi_1X),
+\qquad
+S(A)=A(1,X)^\top.
+$$
+
+- G-estimation solves the estimating equation
+
+$$
+E\{U(\psi,\beta(\psi),\alpha)\}=0,\\
+U(\psi,\beta(\psi),\alpha)
+=
+\left[
+G(\psi)-E\{G(\psi)\mid X;\beta(\psi)\}
+\right]
+\left[
+S(A)-E\{S(A)\mid X;\alpha\}
+\right].
+$$
+
+
+> After removing outcome model prediction and treatment assignment structure, the remaining pieces should be **orthogonal at the true blip parameter**.
+
+
+## 6.3. G-Estimation
+### Linear Blip Example
+
+$$
+X\sim N(0,1),
+\quad
+P(A=1\mid X)=\frac{1}{1+e^{-X}},
+\quad
+Y\sim N\{X+A(1+X),1\}.
+$$
+
+The true blip and parameters are
+
+$$
+\gamma(X,A)=A(1+X),
+\quad
+\psi_0=1,
+\quad
+\psi_1=1.
+$$
+
+
+
+1. A G-estimation analysis proposes three models:
+$$
+\gamma(X,A;\psi)=A(\psi_0+\psi_1X),
+\quad
+E\{Y-\gamma(X,A;\psi)\mid X\}
+=
+\beta_0+\beta_1X,
+$$
+$$
+P(A=1\mid X)
+=
+\frac{1}{1+\exp\{-(\alpha_0+\alpha_1X)\}}.
+$$
+
+2. Then solve the sample estimating equation
+$$
+0=
+\sum_{i=1}^n
+\left[
+S(A_i)-E\{S(A_i)\mid X_i;\widehat\alpha\}
+\right]
+\left[
+Y_i-\gamma(X_i,A_i;\psi)
+-
+E\{Y_i-\gamma(X_i,A_i;\psi)\mid X_i;\widehat\beta(\psi)\}
+\right].
+$$
+
+Then find the rule:  $\widehat d(X)=I(\widehat\psi_0+\widehat\psi_1X>0).$
+
+
+
+
+::: {.big-title}
+## 6.4. Marginal Structural  Modeling
+:::
+
+## 6.4. Marginal Structural  Modeling
+### Estimand for Optimal Regime
+
+- G-estimation estimate a treatment contrast:
+
+$$
+\gamma(X,A)
+=
+E\{Y^*(A)-Y^*(0)\mid X\}.
+$$
+
+- **Marginal Structural Modeling**, for a regime $d$, define its value 
+$$
+V^d
+=
+E\{Y(d)\},
+$$
+  the average outcome if everyone in the population followed regime $d$.
+
+Then the optimal regime is
+
+$$
+d^*
+=
+\arg\max_{d\in\mathbb{D}}
+V^d.
+$$
+
+
+> MSM is useful when we can parametrize a clinically interpretable class of candidate regimes
+
+
+## 6.4. Marginal Structural  Modeling
+### Estimand for Optimal Regime
+
+- For illustration, suppose $X$ is scalar and consider threshold regimes:
+
+$$
+d_\theta(X)
+=
+I(X>\theta).
+\quad
+\text{Treat if }X>\theta,
+\quad
+\text{do not treat if }X\le \theta.
+$$
+
+The target becomes the **optimal threshold**:
+
+$$
+\theta_{\mathrm{opt}}
+=
+\arg\max_{\theta\in\Theta}
+V(\theta)
+= \arg\max_{\theta\in\Theta}
+E\{Y(d_\theta)\}
+$$
+
+Rather than estimating an individual-level blip, MSM models the marginal value curve:
+
+$$
+E(Y\mid \theta;\psi).
+$$
+
+For example,
+
+$$
+E(Y\mid \theta;\psi)
+=
+\psi_0+\psi_1\theta+\psi_2\theta^2.
+$$
+
+
+> MSM treats the regime itself as the object being modeled.
+
+
+
+## 6.4. Marginal Structural  Modeling
+
+For each candidate threshold
+
+$$
+\theta\in\Theta,
+$$
+
+we ask whether the observed treatment $A_i$ is consistent with the rule
+
+$$
+d_\theta(X_i)=I(X_i>\theta).
+$$
+
+Subject $i$ contributes to the row for threshold $\theta$ only if
+
+$$
+A_i=d_\theta(X_i).
+$$
+
+Thus the original dataset
+
+$$
+(Y_i,X_i,A_i),\qquad i=1,\ldots,n,
+$$
+
+is expanded into subject-regime rows:
+
+$$
+(i,\theta,Y_i,X_i,A_i).
+$$
+
+Example:
+
+If
+
+$$
+A_i=1,
+$$
+
+then the subject is consistent with all thresholds satisfying
+
+$$
+X_i>\theta.
+$$
+
+If
+
+$$
+A_i=0,
+$$
+
+then the subject is consistent with all thresholds satisfying
+
+$$
+X_i\le \theta.
+$$
+
+So one observed subject may appear multiple times in the augmented dataset.
 
 ::: {.callout-note}
-The method is simple because there is no future treatment stage: the optimal decision only depends on the current conditional mean comparison.
+The augmented dataset turns “which regime did this subject follow?” into a regression dataset over candidate regimes.
+:::
+
+
+
+
+## IPTW in the Augmented Dataset
+
+Because treatment assignment may depend on $X$, subjects consistent with a regime are not necessarily representative.
+
+MSM therefore weights each consistent subject-regime row by the inverse probability of receiving the observed treatment:
+
+$$
+w_{d,x}
+=
+\frac{1}{P(A=a\mid X)}.
+$$
+
+For binary treatment,
+
+$$
+P(A=a_i\mid X_i)
+=
+\pi(X_i)^{A_i}
+\{1-\pi(X_i)\}^{1-A_i},
+$$
+
+where
+
+$$
+\pi(X_i)=P(A_i=1\mid X_i).
+$$
+
+Then fit a weighted regression of $Y$ on the regime parameter $\theta$:
+
+$$
+E(Y\mid \theta;\psi)
+=
+\psi_0+\psi_1\theta+\psi_2\theta^2.
+$$
+
+The estimated value curve is
+
+$$
+\widehat V(\theta)
+=
+\widehat\psi_0+\widehat\psi_1\theta+\widehat\psi_2\theta^2.
+$$
+
+The optimal threshold is selected by
+
+$$
+\widehat\theta_{\mathrm{opt}}
+=
+\arg\max_{\theta\in\Theta}
+\widehat V(\theta),
+$$
+
+or, under the quadratic model,
+
+$$
+\widehat\theta_{\mathrm{opt}}
+=
+-\frac{\widehat\psi_1}{2\widehat\psi_2}.
+$$
+
+::: {.callout-important}
+MSM compares regimes by estimating their marginal values. IPTW corrects for the fact that observed consistency with a regime is shaped by the treatment assignment mechanism.
 :::
