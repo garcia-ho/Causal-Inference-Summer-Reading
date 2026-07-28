@@ -2326,7 +2326,7 @@ K(z_i,z_j)
 <h3 id="numerical-example">Numerical Example</h3>
 <ul>
 <li><p>Generate covariates <span class="math inline">\(X_1,\ldots,X_{12}\overset{ind}{\sim}\mathrm{Uniform}[-1,1].\)</span></p></li>
-<li><p>Assign dose <span class="math inline">\(A\in[0,2]\)</span> independently of <span class="math inline">\(X\)</span>.</p></li>
+<li><p>Assign dose <span class="math inline">\(A\in[0,2],\ A \perp\!\!\!\perp X\)</span></p></li>
 <li><p>The outcome is generated as <span class="math inline">\(Y\sim N\{Q_0(X,A),1\},\)</span> where the true reward surface is</p></li>
 </ul>
 <p><span class="math display">\[
@@ -2351,27 +2351,22 @@ A=f_{\mathrm{opt}}(X).
 <section id="personalized-dose-finding-in-a-single-stage-trial-7" class="slide level2">
 <h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
 <h3 id="numerical-example-1">Numerical Example</h3>
-<p>The chapter compares two dose-randomization settings.</p>
-<ol type="1">
-<li>Example 1 mimics a traditional using only four dose levels in the <strong>training data</strong>:</li>
-</ol>
-<p><span class="math display">\[
-A\in\left\{0,\frac{2}{3},\frac{4}{3},2\right\}.
-\]</span></p>
-<ol start="2" type="1">
-<li>Example 2 approximates a continuous dose-finding trial using 21 dose levels:</li>
-</ol>
-<p><span class="math display">\[
-A\in\{0,0.1,0.2,\ldots,1.9,2\}.
-\]</span></p>
 <ul>
-<li><p>Two sample size settings: <span class="math inline">\(n=84\)</span> and <span class="math inline">\(n=252\)</span></p></li>
-<li><p>The evaluated rules are: Fixed dose, LASSO1/LASSO2, and SVR1/SVR2: “1” means doses can be chosen continuously over <span class="math inline">\([0,2]\)</span>, while “2” restricts future doses to the discrete levels.</p></li>
-<li><p>The performance metric: <span class="math display">\[
+<li><p>The chapter compares two dose-randomization <strong>training settings</strong>.</p>
+<ol type="1">
+<li>Example 1 mimics a traditional using only four dose levels: <span class="math display">\[
+A\in\left\{0,\frac{2}{3},\frac{4}{3},2\right\}.
+\]</span></li>
+<li>Example 2 approximates a continuous dose-finding trial using 21 dose levels: <span class="math display">\[
+A\in\{0,0.1,0.2,\ldots,1.9,2\}.
+\]</span></li>
+</ol></li>
+<li><p>The evaluated rules are: Fixed dose, LASSO1/LASSO2, and SVR1/SVR2:</p>
+<p>“1” means <strong>candidate doses</strong> can be chosen continuously over <span class="math inline">\([0,2]\)</span>, while “2” restricts doses to the discrete levels in the training data.</p></li>
+<li><p>The performance metric estimated across 200 simulations: <span class="math display">\[
 V(f)=E\{Y^*(f(X))\},
 \]</span></p></li>
 </ul>
-<p>estimated over future patients across 200 simulations.</p>
 </section>
 <section id="personalized-dose-finding-in-a-single-stage-trial-8" class="slide level2">
 <h2>12.2. Personalized Dose Finding in a Single Stage Trial</h2>
@@ -2388,6 +2383,245 @@ V(f)=E\{Y^*(f(X))\},
 <li><p>Allowing continuous future dose choices improves value, even when training doses are discrete.</p></li>
 <li><p>With model misspecification or limited data, SVR can gain robustness from richer dose-level.</p></li>
 </ol>
+</section>
+<section id="personalized-dose-finding-in-a-multiple-stage-trial" class="slide level2 big-title">
+<h2>12.3. Personalized Dose Finding in a Multiple-Stage Trial</h2>
+</section>
+<section id="personalized-dose-finding-in-a-multiple-stage-trial-1" class="slide level2">
+<h2>12.3. Personalized Dose Finding in a Multiple-Stage Trial</h2>
+<ul>
+<li>In a multiple-stage dose problem, the patient receives a sequence of dose :</li>
+</ul>
+<p><span class="math display">\[
+A_1,\ A_2,\ldots,A_K,
+\]</span></p>
+<ul>
+<li><p>For the <strong>two-stage setting</strong> in the chapter, the observed data are <span class="math display">\[
+(X_1,A_1,X_2,A_2,Y),
+\]</span></p>
+<p>Larger primary outcome <span class="math inline">\(Y\)</span> is more favorable.</p></li>
+</ul>
+<div style="height: 0.5em;">
+
+</div>
+<ul>
+<li><p>The history before each decision is</p>
+<ol type="1">
+<li><p><span class="math inline">\(H_1=X_1\)</span>,</p></li>
+<li><p><span class="math inline">\(H_2=(X_1,A_1,X_2).\)</span></p></li>
+</ol></li>
+</ul>
+<div style="height: 0.5em;">
+
+</div>
+<ul>
+<li>A dynamic treatment regime is a pair of dosing rules <span class="math inline">\(d=(d_1,d_2)\)</span> that <span class="math display">\[
+d_1:H_1\mapsto \mathbb{A},
+\qquad
+d_2:H_2\mapsto \mathbb{A}.
+\]</span></li>
+</ul>
+</section>
+<section id="personalized-dose-finding-in-a-multiple-stage-trial-2" class="slide level2">
+<h2>12.3. Personalized Dose Finding in a Multiple-Stage Trial</h2>
+<h3 id="maximize-the-potential-outcome">Maximize the Potential Outcome</h3>
+<ul>
+<li>Denote the potential outcome if the patient were assigned the dose sequence <span class="math inline">\((A_1,A_2)=(a_1,a_2)\)</span> as:</li>
+</ul>
+<p><span class="math display">\[
+Y^*(a_1,a_2)
+\]</span></p>
+<ul>
+<li>The target is the <strong>optimal dynamic dose rule</strong>:</li>
+</ul>
+<p><span class="math display">\[
+d^*
+=
+\arg\max_d
+E\left[
+Y^*
+\{d_1(H_1),d_2(H_2)\}
+\right].
+\]</span></p>
+<ul>
+<li>If the total outcome is decomposed into stage-specific outcomes,<br>
+<span class="math display">\[
+Y=Y_1+Y_2,
+\]</span> then the target can be written as maximizing <span class="math display">\[
+E\left[
+Y_1^*\{d_1(H_1)\}
++
+Y_2^*\{d_1(H_1),d_2(H_2)\}
+\right].
+\]</span></li>
+</ul>
+</section>
+<section id="personalized-dose-finding-in-a-multiple-stage-trial-3" class="slide level2">
+<h2>12.3. Personalized Dose Finding in a Multiple-Stage Trial</h2>
+<h3 id="two-stage-q-learning-backward-optimization">Two-Stage Q-Learning: Backward Optimization</h3>
+<p>Q-learning solves the sequential dose problem by <strong>working backward</strong>.</p>
+<ol type="1">
+<li>At the <em>final stage</em>, define</li>
+</ol>
+<p><span class="math display">\[
+Q_2(h_2,a_2)
+=
+E(Y_2\mid H_2=h_2,A_2=a_2).
+\]</span></p>
+<p>The optimal second-stage dose is</p>
+<p><span class="math display">\[
+d_2^*(h_2)
+=
+\arg\max_{a_2\in\mathbb{A}}
+Q_2(h_2,a_2).
+\]</span></p>
+<ol start="2" type="1">
+<li>At stage 1, the value of <span class="math inline">\(a_1\)</span> must include both immediate and future optimized reward:</li>
+</ol>
+<p><span class="math display">\[
+Q_1(h_1,a_1)
+=
+Y_1
++
+E\left[
+\max_{a_2\in\mathbb{A}}
+Q_2(H_2,a_2)
+\mid H_1=h_1,A_1=a_1
+\right].
+\]</span></p>
+<p>Then the optimal first-stage dose is</p>
+<p><span class="math display">\[
+d_1^*(h_1)
+=
+\arg\max_{a_1\in\mathbb{A}}
+Q_1(h_1,a_1).
+\]</span></p>
+</section>
+<section id="personalized-dose-finding-in-a-multiple-stage-trial-4" class="slide level2">
+<h2>12.3. Personalized Dose Finding in a Multiple-Stage Trial</h2>
+<h3 id="dynamic-programming">Dynamic Programming</h3>
+<ul>
+<li>The optimal decision rule can be found by dynamic programming</li>
+</ul>
+<ol type="1">
+<li>At Stage II, fit <span class="math inline">\(Q_2\)</span> then compute the optimal stage-II value.</li>
+</ol>
+<p><span class="math display">\[
+Y_{2i}\approx Q_2(H_{2i},A_{2i}),
+\quad
+\widehat V_{2i}
+=
+\max_{a_2\in\mathbb{A}}
+\widehat Q_2(H_{2i},a_2).
+\]</span></p>
+<ol start="2" type="1">
+<li>At Stage I, construct the pseudo-outcome then fit the regression:</li>
+</ol>
+<p><span class="math display">\[
+\widetilde Y_{1i}
+=
+Y_{1i}+\widehat V_{2i},
+\quad
+\widetilde Y_{1i}
+\approx
+Q_1(H_{1i},A_{1i}).
+\]</span></p>
+<p>Finally, <span class="math display">\[
+\widehat d_1(h_1)
+=
+\arg\max_{a_1\in\mathbb{A}}
+\widehat Q_1(h_1,a_1).
+\]</span></p>
+</section>
+<section id="personalized-dose-finding-in-a-multiple-stage-trial-5" class="slide level2">
+<h2>12.3. Personalized Dose Finding in a Multiple-Stage Trial</h2>
+<h3 id="numerical-example-3">Numerical Example</h3>
+<p>The simulation studies a two-stage dynamic dosing problem with observed data</p>
+<p><span class="math display">\[
+(X_1,A_1,X_2,A_2,Y),
+\qquad
+Y=Y_1+Y_2.
+\]</span></p>
+<ul>
+<li><p>The covariates <span class="math inline">\(X\)</span> are generated by <span class="math inline">\(\mathrm{Uniform}[-1,1]\)</span>.</p></li>
+<li><p>Both treatment doses are continuous: <span class="math inline">\(A_1,A_2\in[0,2].\)</span></p></li>
+<li><p>The responses are generated from <strong>known Q-functions</strong>:</p></li>
+</ul>
+<p><span class="math display">\[
+Y_1\sim N\{Q_1(H_1,A_1),1\},
+\qquad
+Y_2\sim N\{Q_2(H_2,A_2),1\}.
+\]</span></p>
+<ul>
+<li>The training data dose level are:</li>
+</ul>
+<p><span class="math display">\[
+A\in\left\{0,\frac{2}{3},\frac{4}{3},2\right\}.
+\]</span></p>
+</section>
+<section id="personalized-dose-finding-in-a-multiple-stage-trial-6" class="slide level2">
+<h2>12.3. Personalized Dose Finding in a Multiple-Stage Trial</h2>
+<h3 id="numerical-example-4">Numerical Example</h3>
+<div class="center">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/Table12.2.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+<p>“1” allows continuous future dose choices</p>
+<p>“2” restricts future doses to the discrete training levels.</p>
+<p><strong>Findings:</strong></p>
+<ul>
+<li><p>Personalized dynamic dose rules substantially outperform one-size-fits-all dose combinations</p></li>
+<li><p>Continuous future doses improves performance even when the training trial used discrete levels.</p></li>
+</ul>
+</section>
+<section id="discussion" class="slide level2 big-title">
+<h2>12.4. Discussion</h2>
+</section>
+<section id="discussion-1" class="slide level2">
+<h2>12.4. Discussion</h2>
+<h3 id="missing-data-and-high-dimensional-predictors">Missing Data and High-Dimensional Predictors</h3>
+<ul>
+<li>Personalized dose studies can have <strong>censored outcomes</strong>.</li>
+</ul>
+<p>A standard approach is inverse probability weighting:</p>
+<p><span class="math display">\[
+\sum_{i=1}^n
+\frac{R_i}{\widehat p_i}
+\ell\{Y_i,\widehat Q(X_i,A_i)\},
+\]</span> where <span class="math inline">\(R_i\)</span> is the response indicator and <span class="math inline">\(\widehat p_i\)</span> is the estimated probability of being observed.</p>
+<p><strong>Doubly robust procedures</strong>:</p>
+<p><span class="math display">\[
+  \text{robustness to missingness model}
+  +
+  \text{efficiency from outcome modeling}.
+  \]</span></p>
+<ul>
+<li><p>High Dimentional <span class="math inline">\(X\)</span>: Hard to estimate the Q-functions with small sample sizes.</p>
+<p><strong>Variable selection and regularization</strong> are needed to avoid overfitting.</p></li>
+</ul>
+</section>
+<section id="discussion-2" class="slide level2">
+<h2>12.4. Discussion</h2>
+<h3 id="efficacy-and-toxicity-tradeoff">Efficacy and Toxicity Tradeoff</h3>
+<blockquote>
+<p>Personalized dose finding should not optimize efficacy alone.</p>
+</blockquote>
+<ul>
+<li>The dose rule should optimize a clinically meaningful reward: <span class="math display">\[
+f^*
+=
+\arg\max_f
+E\{Y^*(f(X))\},
+\]</span> where <span class="math inline">\(Y\)</span> encodes both efficacy and toxicity.</li>
+</ul>
+<p><strong>Example</strong>: International Normalized Ratio (INR). The target range for taking warfarin is:</p>
+<p><span class="math display">\[
+Y=I(2&lt;\mathrm{INR}&lt;3),
+\]</span></p>
+<p>Penalized both under-anticoagulation and excessive bleeding risk.</p>
 
 
 </section>
