@@ -2622,6 +2622,112 @@ E\{Y^*(f(X))\},
 Y=I(2&lt;\mathrm{INR}&lt;3),
 \]</span></p>
 <p>Penalized both under-anticoagulation and excessive bleeding risk.</p>
+</section>
+<section id="chapter-6" class="title-slide slide level1 big-title center">
+<h1>Chapter 6</h1>
+<p>Single Stage: Estimation Approaches for DTRs</p>
+</section>
+
+<section id="settings" class="slide level2 big-title">
+<h2>6.1. Settings</h2>
+</section>
+<section id="settings-1" class="slide level2">
+<h2>6.1. Settings</h2>
+<ul>
+<li><p><span class="math inline">\(Y_i^*(0)\)</span> is the potential outcome if subject <span class="math inline">\(i\)</span> receives the reference treatment.</p></li>
+<li><p><span class="math inline">\(Y_i^*(1)\)</span> is that for active treatment.</p></li>
+<li><p>A treatment regime assigns treatment using baseline information <span class="math inline">\(X\)</span>: <span class="math display">\[
+d(X_i)\in\{0,1\}.
+\]</span> So the potential outcome under rule <span class="math inline">\(d\)</span> is <span class="math display">\[
+Y_i^*\{d(X_i)\}
+=
+d(X_i)Y_i^*(1)
++
+\{1-d(X_i)\}Y_i^*(0).
+\]</span></p></li>
+</ul>
+<blockquote>
+<p>The estimand is the <strong>optimal regime</strong> satisfying: <span class="math display">\[
+d^*
+=
+\arg\max_d V(d)
+=
+\arg\max_d E\left[Y^*\{d(X)\}\right].
+\]</span></p>
+</blockquote>
+</section>
+<section id="settings-2" class="slide level2">
+<h2>6.1. Settings</h2>
+<ul>
+<li><p>Binary Treatment: <span class="math inline">\(A\in\{0,1\},\)</span></p></li>
+<li><p>With <span class="math inline">\(0/1\)</span> coding, a rule is written as</p></li>
+</ul>
+<p><span class="math display">\[
+d(x)=I\{\text{treat if condition on }x\text{ is satisfied}\}.
+\]</span></p>
+<p>For example, a threshold rule is</p>
+<p><span class="math display">\[
+d_\theta(x)=I(x&gt;\theta).
+\]</span></p>
+<p>With potential outcomes, this means</p>
+<p><span class="math display">\[
+Y^*\{d_\theta(X)\}
+=
+I(X&gt;\theta)Y^*(1)
++
+I(X\le \theta)Y^*(0).
+\]</span></p>
+<p>The target becomes:</p>
+<p><span class="math display">\[
+\text{learn how }X\text{ modifies treatment benefit}
+\quad \Longrightarrow \quad
+\text{choose }d(X).
+\]</span></p>
+</section>
+<section id="settings-3" class="slide level2">
+<h2>6.1. Settings</h2>
+<h3 id="blip-and-regret-function">Blip and Regret Function</h3>
+<ul>
+<li>The <strong>blip function</strong> compares treatment <span class="math inline">\(A\)</span> with the reference treatment <span class="math inline">\(A=0\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\gamma(X,A)
+=
+E\left[
+Y^*(A)-Y^*(0)\mid X
+\right].
+\]</span></p>
+<p>For binary treatment,</p>
+<p><span class="math display">\[
+\gamma(X,0)=0,
+\qquad
+\gamma(X,1)
+=
+E\left[
+Y^*(1)-Y^*(0)\mid X
+\right].
+\]</span></p>
+<ul>
+<li>The <strong>regret function</strong> compares the assigned treatment with the optimal treatment:</li>
+</ul>
+<p><span class="math display">\[
+\mu(X,A)
+=
+E\left[
+Y^*(A_{\mathrm{opt}})-Y^*(A)\mid X
+\right].
+\]</span></p>
+<p>For binary treatment, blip and regret are related by</p>
+<p><span class="math display">\[
+\mu(X,A)
+=
+\gamma(X,A_{\mathrm{opt}})
+-
+\gamma(X,A),\\
+\gamma(X,A)
+=
+\mu(X,0)-\mu(X,A).
+\]</span></p>
 
 
 </section>

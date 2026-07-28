@@ -2759,3 +2759,181 @@ $$
 
 Penalized both under-anticoagulation and excessive bleeding risk.
 
+
+
+::: {.big-title}
+# Chapter 6
+ Single Stage: Estimation Approaches for DTRs
+:::
+
+::: {.big-title}
+## 6.1. Settings
+:::
+
+## 6.1. Settings
+
+- $Y_i^*(0)$ is the potential outcome if subject $i$ receives the reference treatment.
+
+- $Y_i^*(1)$ is that for active treatment.
+
+- A treatment regime assigns treatment using baseline information $X$:
+$$
+  d(X_i)\in\{0,1\}.
+$$
+  So the potential outcome under rule $d$ is
+  $$
+  Y_i^*\{d(X_i)\}
+  =
+  d(X_i)Y_i^*(1)
+  +
+  \{1-d(X_i)\}Y_i^*(0).
+  $$
+
+> The estimand is the **optimal regime** satisfying:
+$$
+d^*
+=
+\arg\max_d V(d)
+=
+\arg\max_d E\left[Y^*\{d(X)\}\right].
+$$
+
+
+## 6.1. Settings
+
+- Binary Treatment: $A\in\{0,1\},$
+
+- With $0/1$ coding, a rule is written as
+
+$$
+d(x)=I\{\text{treat if condition on }x\text{ is satisfied}\}.
+$$
+
+For example, a threshold rule is
+
+$$
+d_\theta(x)=I(x>\theta).
+$$
+
+With potential outcomes, this means
+
+$$
+Y^*\{d_\theta(X)\}
+=
+I(X>\theta)Y^*(1)
++
+I(X\le \theta)Y^*(0).
+$$
+
+The target becomes:
+
+$$
+\text{learn how }X\text{ modifies treatment benefit}
+\quad \Longrightarrow \quad
+\text{choose }d(X).
+$$
+
+
+## 6.1. Settings
+### Blip and Regret Function
+
+- The **blip function** compares treatment $A$ with the reference treatment $A=0$:
+
+$$
+\gamma(X,A)
+=
+E\left[
+Y^*(A)-Y^*(0)\mid X
+\right].
+$$
+
+For binary treatment,
+
+$$
+\gamma(X,0)=0, 
+\qquad
+\gamma(X,1)
+=
+E\left[
+Y^*(1)-Y^*(0)\mid X
+\right].
+$$
+
+
+- The **regret function** compares the assigned treatment with the optimal treatment:
+
+$$
+\mu(X,A)
+=
+E\left[
+Y^*(A_{\mathrm{opt}})-Y^*(A)\mid X
+\right].
+$$
+
+For binary treatment, blip and regret are related by
+
+$$
+\mu(X,A)
+=
+\gamma(X,A_{\mathrm{opt}})
+-
+\gamma(X,A),\\
+\gamma(X,A)
+=
+\mu(X,0)-\mu(X,A).
+$$
+
+
+
+::: {.big-title}
+## 6.2. Basic Regression
+:::
+
+## 6.2. Basic Regression
+### Q-Learning
+
+In the single-stage setting, the data are
+
+$$
+(Y_i,X_i,A_i),
+\qquad i=1,\ldots,n,
+$$
+
+where
+
+$$
+X_i=\text{baseline patient information},\qquad
+A_i\in\{0,1\},\qquad
+Y_i=\text{outcome to maximize}.
+$$
+
+A direct approach is to model the conditional mean outcome:
+
+$$
+Q(x,a)
+=
+E(Y\mid X=x,A=a).
+$$
+
+Then the estimated optimal rule compares the two predicted outcomes:
+
+$$
+\widehat d(x)
+=
+I\{\widehat Q(x,1)>\widehat Q(x,0)\}.
+$$
+
+Equivalently,
+
+$$
+\widehat d(x)
+=
+\arg\max_{a\in\{0,1\}}
+\widehat Q(x,a).
+$$
+
+This is the single-stage version of Q-learning: estimate a “quality” function for each treatment option and choose the treatment with the larger estimated quality.
+
+::: {.callout-note}
+The method is simple because there is no future treatment stage: the optimal decision only depends on the current conditional mean comparison.
+:::
