@@ -3305,132 +3305,369 @@ $$
 
 
 ## 6.4. Marginal Structural  Modeling
+### Augmented Dataset
 
-For each candidate threshold
-
-$$
-\theta\in\Theta,
-$$
-
-we ask whether the observed treatment $A_i$ is consistent with the rule
-
-$$
-d_\theta(X_i)=I(X_i>\theta).
-$$
-
-Subject $i$ contributes to the row for threshold $\theta$ only if
+A subject contributes to candidate threshold $\theta$ only if observed treatment is consistent with the rule:
 
 $$
 A_i=d_\theta(X_i).
 $$
 
-Thus the original dataset
+- For example, we have candidate threshold $\Theta= {1,2,...,10}$. 
 
 $$
-(Y_i,X_i,A_i),\qquad i=1,\ldots,n,
+\text{Consider the rule: treat if }X_i>\theta.
 $$
 
-is expanded into subject-regime rows:
+1. If subject 1 has $X_1=2.85,\ A_1=1,$ then it only contributes to thresholds:
 
 $$
-(i,\theta,Y_i,X_i,A_i).
+\theta=1,\ 2.
 $$
 
-Example:
 
-If
 
-$$
-A_i=1,
-$$
-
-then the subject is consistent with all thresholds satisfying
+- For each $\theta$, each **consistent row** receives an inverse probability treatment weight:
 
 $$
-X_i>\theta.
-$$
-
-If
-
-$$
-A_i=0,
-$$
-
-then the subject is consistent with all thresholds satisfying
-
-$$
-X_i\le \theta.
-$$
-
-So one observed subject may appear multiple times in the augmented dataset.
-
-::: {.callout-note}
-The augmented dataset turns “which regime did this subject follow?” into a regression dataset over candidate regimes.
-:::
-
-
-
-
-## IPTW in the Augmented Dataset
-
-Because treatment assignment may depend on $X$, subjects consistent with a regime are not necessarily representative.
-
-MSM therefore weights each consistent subject-regime row by the inverse probability of receiving the observed treatment:
-
-$$
-w_{d,x}
+w_{i,\ \theta}
 =
-\frac{1}{P(A=a\mid X)}.
+\frac{I\{A_i=d_\theta(X_i)\}}
+{P(A_i\mid X_i)}.
 $$
 
-For binary treatment,
+> Reweight by the inverse probability of receiving that observed treatment so they represent the target regime population.
+
+
+
+
+## 6.4. Marginal Structural  Modeling
+### IPTW in the Augmented Dataset
+
+- Then fit a **marginal structural model** for the regime value:
 
 $$
-P(A=a_i\mid X_i)
+E\{Y(d_\theta)\mid \theta\}
 =
-\pi(X_i)^{A_i}
-\{1-\pi(X_i)\}^{1-A_i},
+m(\theta;\psi).
 $$
 
-where
+For example,
 
 $$
-\pi(X_i)=P(A_i=1\mid X_i).
-$$
-
-Then fit a weighted regression of $Y$ on the regime parameter $\theta$:
-
-$$
-E(Y\mid \theta;\psi)
+m(\theta;\psi)
 =
 \psi_0+\psi_1\theta+\psi_2\theta^2.
 $$
 
-The estimated value curve is
+The weighted OLS objective is
 
 $$
-\widehat V(\theta)
+\widehat\psi
 =
-\widehat\psi_0+\widehat\psi_1\theta+\widehat\psi_2\theta^2.
+\arg\min_\psi
+\sum_{i=1}^n
+\sum_{\theta\in\Theta}
+I\{A_i=d_\theta(X_i)\}
+\frac{
+\left[
+Y_i-
+\{\psi_0+\psi_1\theta+\psi_2\theta^2\}
+\right]^2
+}
+{P(A_i\mid X_i)}.
 $$
 
-The optimal threshold is selected by
+After estimating $\widehat\psi$, choose the threshold that maximizes the fitted value model:
 
 $$
 \widehat\theta_{\mathrm{opt}}
 =
 \arg\max_{\theta\in\Theta}
-\widehat V(\theta),
+\widehat m(\theta)
 $$
 
-or, under the quadratic model,
 
-$$
-\widehat\theta_{\mathrm{opt}}
-=
--\frac{\widehat\psi_1}{2\widehat\psi_2}.
-$$
 
-::: {.callout-important}
-MSM compares regimes by estimating their marginal values. IPTW corrects for the fact that observed consistency with a regime is shaped by the treatment assignment mechanism.
+> Each row represents one subject under one candidate regime that their observed treatment actually followed.
+
+
+
+::: {.big-title}
+## 6.5. Augmented Inverse Probability of Treatment Weighting (AIPTW)
 :::
+
+## 6.5. AIPTW
+
+- The IPTW estimates this value $E\{Y(d)\}$ using subjects whose observed treatment matches the regime:
+
+$$
+\widehat V^d_{\mathrm{IPTW}}
+=
+\mathbb P_n
+\left[
+\frac{I\{A=d(X)\}Y}
+{P(A\mid X)}
+\right].
+$$
+
+- A stabilized version is
+
+$$
+\widehat V^d_{\mathrm{IPTW}}
+=
+\frac{
+\mathbb P_n\{w_{d,X}Y\}
+}{
+\mathbb P_n\{w_{d,X}\}
+},
+\qquad
+w_{d,X}
+=
+\frac{I\{A=d(X)\}}{P(A\mid X)}.
+$$
+
+AIPTW augments this weighting estimator with an **outcome regression model**:
+
+$$
+m(a,x)=E(Y\mid A=a,X=x).
+$$
+
+> IPTW adds outcome modeling to improve robustness and efficiency.
+
+
+## 6.5. AIPTW
+
+- Denote the **propensiiy score model** as $\pi(A\mid X;\widehat\alpha)$
+
+- Denote the **outcome regression model** as $m(A,X;\widehat\beta,\widehat\psi)$
+
+
+For a candidate regime $d(X;\eta)$, define
+
+$$
+m\{d(X;\eta),X;\widehat\beta,\widehat\psi\}
+=
+m(1,X;\widehat\beta,\widehat\psi)I\{d(X;\eta)=1\}
++
+m(0,X;\widehat\beta,\widehat\psi)I\{d(X;\eta)=0\}.
+$$
+
+The AIPTW estimator is
+
+$$
+\widehat V_{\mathrm{AIPTW}}^{d(\eta)}
+=
+\mathbb P_n
+\left[
+\frac{I\{A=d(X;\eta)\}Y}
+{\pi(A\mid X;\widehat\alpha)}
+-
+\frac{
+I\{A=d(X;\eta)\}
+-
+\pi(A\mid X;\widehat\alpha)
+}
+{\pi(A\mid X;\widehat\alpha)}
+m\{d(X;\eta),X;\widehat\beta,\widehat\psi\}
+\right].
+$$
+
+Then choose the rule with maximal estimated value:
+
+$$
+\widehat\eta_{\mathrm{opt}}
+=
+\arg\max_{\eta\in\Theta}
+\widehat V_{\mathrm{AIPTW}}^{d(\eta)}.
+$$
+
+> Estimate value $V$ for each candidate rule then select the rule with the largest estimated value.
+
+
+
+
+## 6.5. AIPTW
+
+> AIPTW
+$$
+\widehat V_{\mathrm{AIPTW}}^{d(\eta)}
+=
+\mathbb P_n
+\left[
+\frac{I\{A=d(X;\eta)\}Y}
+{\pi(A\mid X;\widehat\alpha)}
+-
+\frac{
+I\{A=d(X;\eta)\}
+-
+\pi(A\mid X;\widehat\alpha)
+}
+{\pi(A\mid X;\widehat\alpha)}
+m\{d(X;\eta),X;\widehat\beta,\widehat\psi\}
+\right].
+$$
+
+
+- The first term is the IPTW 
+
+- The second term is the augmentation corrects the IPTW using the outcome model.
+
+**Double robustness**: the AIPTW estimator is consistent if:
+$$
+either \quad
+\pi(A\mid X)
+\ \text{is correctly specified}\quad
+or
+\quad
+m(A,X)\ \text{is correctly specified}.
+$$
+
+<div style="height: 1em;"></div>
+
+- AIPTW is useful when we are more comfortable comparing some regimes than specifying the exact blip function (G-estimation).
+
+
+
+::: {.big-title}
+## 6.6. Outcome Weighted Learning
+:::
+
+## 6.6. Outcome Weighted Learning
+
+- The optimal rule maximizes the weighted value:
+
+$$
+d_{\mathrm{opt}}
+=
+\arg\max_d
+V^d_{\mathrm{IPTW}}.
+\qquad
+V^d_{\mathrm{IPTW}}
+=
+\mathbb P_n
+\left[
+\frac{I\{A=d(X)\}Y}
+{P(A\mid X)}
+\right].
+$$
+
+
+Equivalently, maximizing agreement with high-reward observations can be written as minimizing weighted disagreement:
+
+$$
+d_{\mathrm{opt}}
+=
+\arg\min_d
+E
+\left[
+\frac{Y}{P(A\mid X)}
+I\{A\neq d(X)\}
+\right].
+$$
+
+- DTR estimation becomes a weighted **classification** problem.
+
+Subjects have larger influence due to larger:
+
+$$
+\frac{Y}{P(A\mid X)}
+$$
+
+
+## 6.6. Outcome Weighted Learning
+### Decision Function and Hinge-Loss Surrogate
+
+- Decision function $f(X;\psi)$ 
+
+- Using 0/1 treatment coding, the rule can be written as
+
+$$
+\widehat d(X)
+=
+\frac{\operatorname{sign}\{f(X;\widehat\psi)\}+1}{2}.
+$$
+
+For example, with a linear decision boundary,
+
+$$
+f(X;\psi)=\psi_0+X\psi_1.
+$$
+
+Directly minimizing the weighted 0--1 loss is difficult because it is discontinuous and nonconvex.
+
+- OWL replaces it with a **hinge-loss surrogate**:
+
+$$
+\widehat f
+=
+\arg\min_f
+\sum_{i=1}^n
+\frac{Y_i}
+{P(A_i\mid X_i)}
+\left[
+1-(2A_i-1)f(X_i)
+\right]_+
++
+\lambda\|f\|^2.
+$$
+
+where
+
+$$
+(t)_+=\max(t,0).
+$$
+
+
+> A support-vector-machine objective with outcome-weighted observations
+
+## 6.6. Outcome Weighted Learning
+### Example
+
+- Propose a linear decision function: $f(X;\psi)=\psi_0+X\psi_1.$
+
+
+- The dual optimization problem is written as
+
+$$
+\arg\max_\alpha
+\sum_{i=1}^n\alpha_i
+-
+\frac{1}{2}
+\sum_{i=1}^n\sum_{j=1}^n
+\alpha_i\alpha_j
+(2A_i-1)(2A_j-1)
+X_iX_j,
+$$
+
+subject to
+
+$$
+0\le \alpha_i
+\le
+\kappa
+\frac{Y_i}{P(A_i=a_i\mid X_i)}, 
+\quad
+\sum_{i=1}^n
+\alpha_i(2A_i-1)=0.
+$$
+
+1. Estimate the slope by
+
+$$
+\widehat\psi_1
+=
+\sum_{i=1}^n
+I(\widehat\alpha_i>0)
+\widehat\alpha_i(2A_i-1)X_i,
+$$
+
+2. Estimate the intercept $\widehat\psi_0$ using margin points.
+
+3. The resulting rule is
+
+$$
+\widehat d(X)
+=
+I(\widehat\psi_0+\widehat\psi_1X>0).
+$$

@@ -3077,116 +3077,332 @@ E(Y\mid \theta;\psi)
 </section>
 <section id="marginal-structural-modeling-3" class="slide level2">
 <h2>6.4. Marginal Structural Modeling</h2>
-<p>For each candidate threshold</p>
-<p><span class="math display">\[
-\theta\in\Theta,
-\]</span></p>
-<p>we ask whether the observed treatment <span class="math inline">\(A_i\)</span> is consistent with the rule</p>
-<p><span class="math display">\[
-d_\theta(X_i)=I(X_i&gt;\theta).
-\]</span></p>
-<p>Subject <span class="math inline">\(i\)</span> contributes to the row for threshold <span class="math inline">\(\theta\)</span> only if</p>
+<h3 id="augmented-dataset">Augmented Dataset</h3>
+<p>A subject contributes to candidate threshold <span class="math inline">\(\theta\)</span> only if observed treatment is consistent with the rule:</p>
 <p><span class="math display">\[
 A_i=d_\theta(X_i).
 \]</span></p>
-<p>Thus the original dataset</p>
+<ul>
+<li>For example, we have candidate threshold <span class="math inline">\(\Theta= {1,2,...,10}\)</span>.</li>
+</ul>
 <p><span class="math display">\[
-(Y_i,X_i,A_i),\qquad i=1,\ldots,n,
+\text{Consider the rule: treat if }X_i&gt;\theta.
 \]</span></p>
-<p>is expanded into subject-regime rows:</p>
+<ol type="1">
+<li>If subject 1 has <span class="math inline">\(X_1=2.85,\ A_1=1,\)</span> then it only contributes to thresholds:</li>
+</ol>
 <p><span class="math display">\[
-(i,\theta,Y_i,X_i,A_i).
+\theta=1,\ 2.
 \]</span></p>
-<p>Example:</p>
-<p>If</p>
+<ul>
+<li>For each <span class="math inline">\(\theta\)</span>, each <strong>consistent row</strong> receives an inverse probability treatment weight:</li>
+</ul>
 <p><span class="math display">\[
-A_i=1,
+w_{i,\ \theta}
+=
+\frac{I\{A_i=d_\theta(X_i)\}}
+{P(A_i\mid X_i)}.
 \]</span></p>
-<p>then the subject is consistent with all thresholds satisfying</p>
-<p><span class="math display">\[
-X_i&gt;\theta.
-\]</span></p>
-<p>If</p>
-<p><span class="math display">\[
-A_i=0,
-\]</span></p>
-<p>then the subject is consistent with all thresholds satisfying</p>
-<p><span class="math display">\[
-X_i\le \theta.
-\]</span></p>
-<p>So one observed subject may appear multiple times in the augmented dataset.</p>
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Note</strong></p>
-</div>
-<div class="callout-content">
-<p>The augmented dataset turns “which regime did this subject follow?” into a regression dataset over candidate regimes.</p>
-</div>
-</div>
-</div>
+<blockquote>
+<p>Reweight by the inverse probability of receiving that observed treatment so they represent the target regime population.</p>
+</blockquote>
 </section>
-<section id="iptw-in-the-augmented-dataset" class="slide level2">
-<h2>IPTW in the Augmented Dataset</h2>
-<p>Because treatment assignment may depend on <span class="math inline">\(X\)</span>, subjects consistent with a regime are not necessarily representative.</p>
-<p>MSM therefore weights each consistent subject-regime row by the inverse probability of receiving the observed treatment:</p>
+<section id="marginal-structural-modeling-4" class="slide level2">
+<h2>6.4. Marginal Structural Modeling</h2>
+<h3 id="iptw-in-the-augmented-dataset">IPTW in the Augmented Dataset</h3>
+<ul>
+<li>Then fit a <strong>marginal structural model</strong> for the regime value:</li>
+</ul>
 <p><span class="math display">\[
-w_{d,x}
+E\{Y(d_\theta)\mid \theta\}
 =
-\frac{1}{P(A=a\mid X)}.
+m(\theta;\psi).
 \]</span></p>
-<p>For binary treatment,</p>
+<p>For example,</p>
 <p><span class="math display">\[
-P(A=a_i\mid X_i)
-=
-\pi(X_i)^{A_i}
-\{1-\pi(X_i)\}^{1-A_i},
-\]</span></p>
-<p>where</p>
-<p><span class="math display">\[
-\pi(X_i)=P(A_i=1\mid X_i).
-\]</span></p>
-<p>Then fit a weighted regression of <span class="math inline">\(Y\)</span> on the regime parameter <span class="math inline">\(\theta\)</span>:</p>
-<p><span class="math display">\[
-E(Y\mid \theta;\psi)
+m(\theta;\psi)
 =
 \psi_0+\psi_1\theta+\psi_2\theta^2.
 \]</span></p>
-<p>The estimated value curve is</p>
+<p>The weighted OLS objective is</p>
 <p><span class="math display">\[
-\widehat V(\theta)
+\widehat\psi
 =
-\widehat\psi_0+\widehat\psi_1\theta+\widehat\psi_2\theta^2.
+\arg\min_\psi
+\sum_{i=1}^n
+\sum_{\theta\in\Theta}
+I\{A_i=d_\theta(X_i)\}
+\frac{
+\left[
+Y_i-
+\{\psi_0+\psi_1\theta+\psi_2\theta^2\}
+\right]^2
+}
+{P(A_i\mid X_i)}.
 \]</span></p>
-<p>The optimal threshold is selected by</p>
+<p>After estimating <span class="math inline">\(\widehat\psi\)</span>, choose the threshold that maximizes the fitted value model:</p>
 <p><span class="math display">\[
 \widehat\theta_{\mathrm{opt}}
 =
 \arg\max_{\theta\in\Theta}
-\widehat V(\theta),
+\widehat m(\theta)
 \]</span></p>
-<p>or, under the quadratic model,</p>
+<blockquote>
+<p>Each row represents one subject under one candidate regime that their observed treatment actually followed.</p>
+</blockquote>
+</section>
+<section id="augmented-inverse-probability-of-treatment-weighting-aiptw" class="slide level2 big-title">
+<h2>6.5. Augmented Inverse Probability of Treatment Weighting (AIPTW)</h2>
+</section>
+<section id="aiptw" class="slide level2">
+<h2>6.5. AIPTW</h2>
+<ul>
+<li>The IPTW estimates this value <span class="math inline">\(E\{Y(d)\}\)</span> using subjects whose observed treatment matches the regime:</li>
+</ul>
 <p><span class="math display">\[
-\widehat\theta_{\mathrm{opt}}
+\widehat V^d_{\mathrm{IPTW}}
 =
--\frac{\widehat\psi_1}{2\widehat\psi_2}.
+\mathbb P_n
+\left[
+\frac{I\{A=d(X)\}Y}
+{P(A\mid X)}
+\right].
 \]</span></p>
-<div class="callout callout-important callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<ul>
+<li>A stabilized version is</li>
+</ul>
+<p><span class="math display">\[
+\widehat V^d_{\mathrm{IPTW}}
+=
+\frac{
+\mathbb P_n\{w_{d,X}Y\}
+}{
+\mathbb P_n\{w_{d,X}\}
+},
+\qquad
+w_{d,X}
+=
+\frac{I\{A=d(X)\}}{P(A\mid X)}.
+\]</span></p>
+<p>AIPTW augments this weighting estimator with an <strong>outcome regression model</strong>:</p>
+<p><span class="math display">\[
+m(a,x)=E(Y\mid A=a,X=x).
+\]</span></p>
+<blockquote>
+<p>IPTW adds outcome modeling to improve robustness and efficiency.</p>
+</blockquote>
+</section>
+<section id="aiptw-1" class="slide level2">
+<h2>6.5. AIPTW</h2>
+<ul>
+<li><p>Denote the <strong>propensiiy score model</strong> as <span class="math inline">\(\pi(A\mid X;\widehat\alpha)\)</span></p></li>
+<li><p>Denote the <strong>outcome regression model</strong> as <span class="math inline">\(m(A,X;\widehat\beta,\widehat\psi)\)</span></p></li>
+</ul>
+<p>For a candidate regime <span class="math inline">\(d(X;\eta)\)</span>, define</p>
+<p><span class="math display">\[
+m\{d(X;\eta),X;\widehat\beta,\widehat\psi\}
+=
+m(1,X;\widehat\beta,\widehat\psi)I\{d(X;\eta)=1\}
++
+m(0,X;\widehat\beta,\widehat\psi)I\{d(X;\eta)=0\}.
+\]</span></p>
+<p>The AIPTW estimator is</p>
+<p><span class="math display">\[
+\widehat V_{\mathrm{AIPTW}}^{d(\eta)}
+=
+\mathbb P_n
+\left[
+\frac{I\{A=d(X;\eta)\}Y}
+{\pi(A\mid X;\widehat\alpha)}
+-
+\frac{
+I\{A=d(X;\eta)\}
+-
+\pi(A\mid X;\widehat\alpha)
+}
+{\pi(A\mid X;\widehat\alpha)}
+m\{d(X;\eta),X;\widehat\beta,\widehat\psi\}
+\right].
+\]</span></p>
+<p>Then choose the rule with maximal estimated value:</p>
+<p><span class="math display">\[
+\widehat\eta_{\mathrm{opt}}
+=
+\arg\max_{\eta\in\Theta}
+\widehat V_{\mathrm{AIPTW}}^{d(\eta)}.
+\]</span></p>
+<blockquote>
+<p>Estimate value <span class="math inline">\(V\)</span> for each candidate rule then select the rule with the largest estimated value.</p>
+</blockquote>
+</section>
+<section id="aiptw-2" class="slide level2">
+<h2>6.5. AIPTW</h2>
+<blockquote>
+<p>AIPTW <span class="math display">\[
+\widehat V_{\mathrm{AIPTW}}^{d(\eta)}
+=
+\mathbb P_n
+\left[
+\frac{I\{A=d(X;\eta)\}Y}
+{\pi(A\mid X;\widehat\alpha)}
+-
+\frac{
+I\{A=d(X;\eta)\}
+-
+\pi(A\mid X;\widehat\alpha)
+}
+{\pi(A\mid X;\widehat\alpha)}
+m\{d(X;\eta),X;\widehat\beta,\widehat\psi\}
+\right].
+\]</span></p>
+</blockquote>
+<ul>
+<li><p>The first term is the IPTW</p></li>
+<li><p>The second term is the augmentation corrects the IPTW using the outcome model.</p></li>
+</ul>
+<p><strong>Double robustness</strong>: the AIPTW estimator is consistent if: <span class="math display">\[
+either \quad
+\pi(A\mid X)
+\ \text{is correctly specified}\quad
+or
+\quad
+m(A,X)\ \text{is correctly specified}.
+\]</span></p>
+<div style="height: 1em;">
+
 </div>
-<p><strong>Important</strong></p>
-</div>
-<div class="callout-content">
-<p>MSM compares regimes by estimating their marginal values. IPTW corrects for the fact that observed consistency with a regime is shaped by the treatment assignment mechanism.</p>
-</div>
-</div>
-</div>
+<ul>
+<li>AIPTW is useful when we are more comfortable comparing some regimes than specifying the exact blip function (G-estimation).</li>
+</ul>
+</section>
+<section id="outcome-weighted-learning" class="slide level2 big-title">
+<h2>6.6. Outcome Weighted Learning</h2>
+</section>
+<section id="outcome-weighted-learning-1" class="slide level2">
+<h2>6.6. Outcome Weighted Learning</h2>
+<ul>
+<li>The optimal rule maximizes the weighted value:</li>
+</ul>
+<p><span class="math display">\[
+d_{\mathrm{opt}}
+=
+\arg\max_d
+V^d_{\mathrm{IPTW}}.
+\qquad
+V^d_{\mathrm{IPTW}}
+=
+\mathbb P_n
+\left[
+\frac{I\{A=d(X)\}Y}
+{P(A\mid X)}
+\right].
+\]</span></p>
+<p>Equivalently, maximizing agreement with high-reward observations can be written as minimizing weighted disagreement:</p>
+<p><span class="math display">\[
+d_{\mathrm{opt}}
+=
+\arg\min_d
+E
+\left[
+\frac{Y}{P(A\mid X)}
+I\{A\neq d(X)\}
+\right].
+\]</span></p>
+<ul>
+<li>DTR estimation becomes a weighted <strong>classification</strong> problem.</li>
+</ul>
+<p>Subjects have larger influence due to larger:</p>
+<p><span class="math display">\[
+\frac{Y}{P(A\mid X)}
+\]</span></p>
+</section>
+<section id="outcome-weighted-learning-2" class="slide level2">
+<h2>6.6. Outcome Weighted Learning</h2>
+<h3 id="decision-function-and-hinge-loss-surrogate">Decision Function and Hinge-Loss Surrogate</h3>
+<ul>
+<li><p>Decision function <span class="math inline">\(f(X;\psi)\)</span></p></li>
+<li><p>Using 0/1 treatment coding, the rule can be written as</p></li>
+</ul>
+<p><span class="math display">\[
+\widehat d(X)
+=
+\frac{\operatorname{sign}\{f(X;\widehat\psi)\}+1}{2}.
+\]</span></p>
+<p>For example, with a linear decision boundary,</p>
+<p><span class="math display">\[
+f(X;\psi)=\psi_0+X\psi_1.
+\]</span></p>
+<p>Directly minimizing the weighted 0–1 loss is difficult because it is discontinuous and nonconvex.</p>
+<ul>
+<li>OWL replaces it with a <strong>hinge-loss surrogate</strong>:</li>
+</ul>
+<p><span class="math display">\[
+\widehat f
+=
+\arg\min_f
+\sum_{i=1}^n
+\frac{Y_i}
+{P(A_i\mid X_i)}
+\left[
+1-(2A_i-1)f(X_i)
+\right]_+
++
+\lambda\|f\|^2.
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+(t)_+=\max(t,0).
+\]</span></p>
+<blockquote>
+<p>A support-vector-machine objective with outcome-weighted observations</p>
+</blockquote>
+</section>
+<section id="outcome-weighted-learning-3" class="slide level2">
+<h2>6.6. Outcome Weighted Learning</h2>
+<h3 id="example">Example</h3>
+<ul>
+<li><p>Propose a linear decision function: <span class="math inline">\(f(X;\psi)=\psi_0+X\psi_1.\)</span></p></li>
+<li><p>The dual optimization problem is written as</p></li>
+</ul>
+<p><span class="math display">\[
+\arg\max_\alpha
+\sum_{i=1}^n\alpha_i
+-
+\frac{1}{2}
+\sum_{i=1}^n\sum_{j=1}^n
+\alpha_i\alpha_j
+(2A_i-1)(2A_j-1)
+X_iX_j,
+\]</span></p>
+<p>subject to</p>
+<p><span class="math display">\[
+0\le \alpha_i
+\le
+\kappa
+\frac{Y_i}{P(A_i=a_i\mid X_i)},
+\quad
+\sum_{i=1}^n
+\alpha_i(2A_i-1)=0.
+\]</span></p>
+<ol type="1">
+<li>Estimate the slope by</li>
+</ol>
+<p><span class="math display">\[
+\widehat\psi_1
+=
+\sum_{i=1}^n
+I(\widehat\alpha_i&gt;0)
+\widehat\alpha_i(2A_i-1)X_i,
+\]</span></p>
+<ol start="2" type="1">
+<li><p>Estimate the intercept <span class="math inline">\(\widehat\psi_0\)</span> using margin points.</p></li>
+<li><p>The resulting rule is</p></li>
+</ol>
+<p><span class="math display">\[
+\widehat d(X)
+=
+I(\widehat\psi_0+\widehat\psi_1X&gt;0).
+\]</span></p>
 
 
 </section>
