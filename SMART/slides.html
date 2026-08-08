@@ -3520,6 +3520,150 @@ R(\bar x_t,\bar a_t,x_{t+1}).
 <blockquote>
 <p>Decision rule can depend on the entire observed history, so the setup need not initially assume a stationary Markov policy.</p>
 </blockquote>
+</section>
+<section id="reinforcement-learning-and-q-learning-4" class="slide level2">
+<h2>17.1. Reinforcement learning and Q-learning</h2>
+<h3 id="policies-and-the-discounted-return">Policies and the Discounted Return</h3>
+<ul>
+<li><strong>Policy</strong>: How actions are chosen given the available history.
+<ol type="1">
+<li><p><strong>Stochastic policy</strong>: <span class="math display">\[
+p_t(a\mid \bar x_t,\bar a_{t-1})
+=
+P(A_t=a\mid \bar X_t=\bar x_t,\bar A_{t-1}=\bar a_{t-1}).
+\]</span></p></li>
+<li><p><strong>Deterministic policy</strong>: <span class="math inline">\(d_t(\bar x_t,\bar a_{t-1})=a_t.\)</span></p></li>
+</ol></li>
+<li>The accumulated discounted return from time <span class="math inline">\(t\)</span> is</li>
+</ul>
+<p><span class="math display">\[
+R_t
+=
+r_t+\gamma r_{t+1}
++\gamma^2r_{t+2}
++\cdots,
+\qquad
+0\le\gamma\le1.
+\]</span></p>
+<p>The discount parameter <span class="math inline">\(\gamma\)</span> controls the relative importance of future rewards:</p>
+<p><span class="math display">\[
+\gamma=0
+\Rightarrow
+\text{optimize immediate reward only},
+\]</span></p>
+<ul>
+<li>The statistical target is</li>
+</ul>
+<p><span class="math display">\[
+d^{\mathrm{opt}}
+=
+\arg\max_{d\in\mathbb{D}}
+E_d(R_t).
+\]</span></p>
+</section>
+<section id="reinforcement-learning-and-q-learning-5" class="slide level2">
+<h2>17.1. Reinforcement learning and Q-learning</h2>
+<h3 id="value-functions-and-the-bellman-recursion">Value Functions and the Bellman Recursion</h3>
+<ul>
+<li>For a fixed policy <span class="math inline">\(d\)</span>, the <strong>value function</strong> is the expected future return.</li>
+</ul>
+<p><span class="math display">\[
+V(x)
+=
+E_d(R_t\mid X_t=x).
+\]</span></p>
+<p>Using all observed history,</p>
+<p><span class="math display">\[
+V_t(\bar x_t,\bar a_{t-1})
+=
+E_d
+\left[
+\sum_{k\ge0}\gamma^k r_{t+k}
+\mid
+\bar X_t=\bar x_t,
+\bar A_{t-1}=\bar a_{t-1}
+\right].
+\]</span></p>
+<ul>
+<li>The crucial property is recursive, with the <strong>Bellman equation</strong>:</li>
+</ul>
+<p><span class="math display">\[
+V_t
+=
+E_d
+\left[
+r_t
++
+\gamma
+V_{t+1}(\bar X_{t+1},\bar A_t)
+\mid
+\bar X_t,\bar A_{t-1}
+\right].
+\]</span></p>
+<p>It decomposes long-term value into</p>
+<p><span class="math display">\[
+\text{immediate reward}\ {r_t}
++
+\text{discounted expected future value}\ {\gamma V_{t+1}}.
+\]</span></p>
+<blockquote>
+<p>Solve the future problem, then propagate its value backward.</p>
+</blockquote>
+</section>
+<section id="reinforcement-learning-and-q-learning-6" class="slide level2">
+<h2>17.1. Reinforcement learning and Q-learning</h2>
+<h3 id="optimal-value-function-and-optimal-policy">Optimal Value Function and Optimal Policy</h3>
+<ul>
+<li>The optimal value function is</li>
+</ul>
+<p><span class="math display">\[
+V_t^{\mathrm{opt}}
+(\bar x_t,\bar a_{t-1})
+=
+\max_{d\in\mathbb{D}}
+V_t(\bar x_t,\bar a_{t-1}).
+\]</span></p>
+<ul>
+<li>Bellman’s optimality equation replaces the fixed-policy action with the best possible current action:</li>
+</ul>
+<p><span class="math display">\[
+V_t^{\mathrm{opt}}
+(\bar x_t,\bar a_{t-1})
+=
+\max_{a_t}
+E
+\left[
+r_t
++
+\gamma
+V_{t+1}^{\mathrm{opt}}
+(\bar X_{t+1},\bar A_t)
+\mid
+\bar X_t=\bar x_t,
+\bar A_{t-1}=\bar a_{t-1},
+A_t=a_t
+\right].
+\]</span></p>
+<p>Therefore, the optimal decision rule satisfies</p>
+<p><span class="math display">\[
+d_t^{\mathrm{opt}}
+(\bar x_t,\bar a_{t-1})
+\in
+\arg\max_{a_t}
+E
+\left[
+r_t
++
+\gamma
+V_{t+1}^{\mathrm{opt}}
+\mid
+\bar X_t,\bar A_{t-1},A_t=a_t
+\right].
+\]</span></p>
+<blockquote>
+<p>Bridge to Q-learning:</p>
+<p>Q-learning estimates the state–action value directly instead of separately modeling the transition distribution.</p>
+</blockquote>
 
 
 </section>

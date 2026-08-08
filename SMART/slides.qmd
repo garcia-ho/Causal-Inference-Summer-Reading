@@ -3786,6 +3786,174 @@ $$
 
 > Decision rule can depend on the entire observed history, so the setup need not initially assume a stationary Markov policy.
 
+## 17.1. Reinforcement learning and Q-learning
+### Policies and the Discounted Return
+
+- **Policy**: How actions are chosen given the available history.
+  1. **Stochastic policy**: 
+$$
+p_t(a\mid \bar x_t,\bar a_{t-1})
+=
+P(A_t=a\mid \bar X_t=\bar x_t,\bar A_{t-1}=\bar a_{t-1}).
+$$
+
+  2. **Deterministic policy**: $d_t(\bar x_t,\bar a_{t-1})=a_t.$
+
+- The accumulated discounted return from time $t$ is
+
+$$
+R_t
+=
+r_t+\gamma r_{t+1}
++\gamma^2r_{t+2}
++\cdots,
+\qquad
+0\le\gamma\le1.
+$$
+
+The discount parameter $\gamma$ controls the relative importance of future rewards:
+
+$$
+\gamma=0
+\Rightarrow
+\text{optimize immediate reward only},
+$$
+
+- The statistical target is
+
+$$
+d^{\mathrm{opt}}
+=
+\arg\max_{d\in\mathbb{D}}
+E_d(R_t).
+$$
+
+
+## 17.1. Reinforcement learning and Q-learning
+### Value Functions and the Bellman Recursion
+
+- For a fixed policy $d$, the **value function** is the expected future return.
+
+$$
+V(x)
+=
+E_d(R_t\mid X_t=x).
+$$
+
+Using all observed history,
+
+$$
+V_t(\bar x_t,\bar a_{t-1})
+=
+E_d
+\left[
+\sum_{k\ge0}\gamma^k r_{t+k}
+\mid
+\bar X_t=\bar x_t,
+\bar A_{t-1}=\bar a_{t-1}
+\right].
+$$
+
+- The crucial property is recursive, with the **Bellman equation**:
+
+$$
+V_t
+=
+E_d
+\left[
+r_t
++
+\gamma
+V_{t+1}(\bar X_{t+1},\bar A_t)
+\mid
+\bar X_t,\bar A_{t-1}
+\right].
+$$
+
+
+It decomposes long-term value into
+
+$$
+\text{immediate reward}\ {r_t}
++
+\text{discounted expected future value}\ {\gamma V_{t+1}}.
+$$
+
+> Solve the future problem, then propagate its value backward.
+
+
+
+## 17.1. Reinforcement learning and Q-learning
+### Optimal Value Function and Optimal Policy
+
+- The optimal value function is
+
+$$
+V_t^{\mathrm{opt}}
+(\bar x_t,\bar a_{t-1})
+=
+\max_{d\in\mathbb{D}}
+V_t(\bar x_t,\bar a_{t-1}).
+$$
+
+- Bellman's optimality equation replaces the fixed-policy action with the best possible current action:
+
+$$
+V_t^{\mathrm{opt}}
+(\bar x_t,\bar a_{t-1})
+=
+\max_{a_t}
+E
+\left[
+r_t
++
+\gamma
+V_{t+1}^{\mathrm{opt}}
+(\bar X_{t+1},\bar A_t)
+\mid
+\bar X_t=\bar x_t,
+\bar A_{t-1}=\bar a_{t-1},
+A_t=a_t
+\right].
+$$
+
+Therefore, the optimal decision rule satisfies
+
+$$
+d_t^{\mathrm{opt}}
+(\bar x_t,\bar a_{t-1})
+\in
+\arg\max_{a_t}
+E
+\left[
+r_t
++
+\gamma
+V_{t+1}^{\mathrm{opt}}
+\mid
+\bar X_t,\bar A_{t-1},A_t=a_t
+\right].
+$$
+
+
+
+> Bridge to Q-learning: 
+>
+> Q-learning estimates the state–action value directly instead of separately modeling the transition distribution.
+
+
+::: {.big-title}
+## 17.2. Q-learning and Q-Estimation
+:::
+
+## 17.2. Q-learning and Q-Estimation
+### Sequential Decisions and Reward
+
+
+
+
+
+
 
 
 
