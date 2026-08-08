@@ -3664,6 +3664,365 @@ V_{t+1}^{\mathrm{opt}}
 <p>Bridge to Q-learning:</p>
 <p>Q-learning estimates the state–action value directly instead of separately modeling the transition distribution.</p>
 </blockquote>
+</section>
+<section id="q-learning-and-q-estimation" class="slide level2 big-title">
+<h2>17.2. Q-learning and Q-Estimation</h2>
+</section>
+<section id="q-learning-and-q-estimation-1" class="slide level2">
+<h2>17.2. Q-learning and Q-Estimation</h2>
+<h3 id="temporal-difference-learning">Temporal-Difference Learning</h3>
+<ul>
+<li>Dynamic programming starts from the Bellman recursion</li>
+</ul>
+<p><span class="math display">\[
+V_t^{\mathrm{opt}}(H_t)
+=
+\max_{a_t}
+E\left[
+r_t+\gamma
+V_{t+1}^{\mathrm{opt}}(H_{t+1})
+\mid
+H_t,A_t=a_t
+\right], \quad H_t=(\bar X_t,\bar A_{t-1})
+\]</span></p>
+<p>In clinical trials, the <strong>transition models are usually unknown</strong> and potentially high-dimensional: <span class="math display">\[
+P(X_{t+1}\mid H_t,A_t)
+\]</span></p>
+<ul>
+<li>Temporal-difference learning learns value functions by updating:</li>
+</ul>
+<p><span class="math display">\[
+\text{new estimate}
+=
+\text{old estimate}
++
+\alpha
+\left(
+\text{target}
+-
+\text{old estimate}
+\right).
+\]</span></p>
+<p>Plug in the value function,</p>
+<p><span class="math display">\[
+V_t(H_t)
+\leftarrow
+V_t(H_t)
++
+\alpha
+\left[
+r_t+\gamma V_{t+1}(H_{t+1})
+-
+V_t(H_t)
+\right].
+\]</span></p>
+<blockquote>
+<p>TD learning does not require explicit modeling of the transition distribution.</p>
+</blockquote>
+</section>
+<section id="q-learning-and-q-estimation-2" class="slide level2">
+<h2>17.2. Q-learning and Q-Estimation</h2>
+<h3 id="temporal-difference-learning-1">Temporal-Difference Learning</h3>
+<p><span class="math display">\[
+\text{The Q function is defined as:}\ Q_t(H_t,a_t)
+=
+\text{expected future reward if action }a_t
+\text{ is taken now}.
+\]</span></p>
+<p><span class="math display">\[
+Q_t^{\mathrm{opt}}(H_t,a_t)
+=
+E\left[
+r_t+\gamma
+V_{t+1}^{\mathrm{opt}}(H_{t+1})
+\mid
+H_t,A_t=a_t
+\right].
+\]</span></p>
+<blockquote>
+<p>The relationship between the optimal value function and the optimal Q-function is <span class="math display">\[
+V_t^{\mathrm{opt}}(H_t)
+=
+\max_{a_t}
+Q_t^{\mathrm{opt}}(H_t,a_t),
+\]</span></p>
+</blockquote>
+<ul>
+<li>The optimal decision rule is immediately</li>
+</ul>
+<p><span class="math display">\[
+d_t^{\mathrm{opt}}(H_t)
+=
+\arg\max_{a_t}
+Q_t^{\mathrm{opt}}(H_t,a_t).
+\]</span></p>
+<ul>
+<li>The standard Q-learning update is</li>
+</ul>
+<p><span class="math display">\[
+Q_t(H_t,A_t)
+\leftarrow
+Q_t(H_t,A_t)
++
+\alpha_t
+\left[
+r_t+
+\gamma
+\max_{a_{t+1}}
+Q_{t+1}(H_{t+1},a_{t+1})
+-
+Q_t(H_t,A_t)
+\right].
+\]</span></p>
+</section>
+<section id="q-learning-and-q-estimation-3" class="slide level2">
+<h2>17.2. Q-learning and Q-Estimation</h2>
+<h3 id="q-estimation-backward-recursion">Q-Estimation: Backward Recursion</h3>
+<ol type="1">
+<li><p>For a finite horizon, initialize <span class="math inline">\(Q_{T+1}\equiv 0.\)</span></p></li>
+<li><p>Estimate backwards: <span class="math inline">\(T,\ T-1,\ldots,1,0.\)</span></p>
+<ul>
+<li><p>At the last decision, <span class="math inline">\(Q_T(H_T,A_T)\approx E(r_T\mid H_T,A_T).\)</span></p></li>
+<li><p>At an earlier stage,</p></li>
+</ul></li>
+</ol>
+<p><span class="math display">\[
+Q_t(H_t,A_t)
+\approx
+E\left[
+r_t+
+\gamma
+\max_{a_{t+1}}
+\widehat Q_{t+1}(H_{t+1},a_{t+1})
+\mid
+H_t,A_t
+\right].
+\]</span></p>
+<p><strong>Pseudo-outcome</strong> at stage <span class="math inline">\(t\)</span> is:</p>
+<p><span class="math display">\[
+\widetilde Y_{it}
+=
+r_{it}
++
+\gamma
+\max_{a_{t+1}}
+\widehat Q_{t+1}(H_{i,t+1},a_{t+1}).
+\]</span></p>
+<blockquote>
+<p>Then stage <span class="math inline">\(t\)</span> becomes a regression problem: <span class="math inline">\(\widetilde Y_{it}\sim Q_t(H_{it},A_{it}).\)</span></p>
+</blockquote>
+<p>After all <span class="math inline">\(Q\)</span>-functions are fitted, <span class="math inline">\(\widehat d_t(H_t)=\arg\max_{a_t}\widehat Q_t(H_t,a_t).\)</span></p>
+</section>
+<section id="q-learning-and-q-estimation-4" class="slide level2">
+<h2>17.2. Q-learning and Q-Estimation</h2>
+<h3 id="least-squares-value-iteration">Least-Squares Value Iteration</h3>
+<ul>
+<li>The book interprets Q-learning as approximate least-squares value iteration.</li>
+</ul>
+<p>Suppose the stage-<span class="math inline">\(t\)</span> Q-function is approximated by</p>
+<p><span class="math display">\[
+Q_t(H_t,A_t;\theta_t).
+\]</span></p>
+<p>Given an estimate of the next-stage function, psudo-outcome</p>
+<p><span class="math display">\[
+\widetilde Y_{it}
+=
+r_{it}
++
+\max_{a_{t+1}}
+Q_{t+1}
+(H_{i,t+1},a_{t+1};\widehat\theta_{t+1}).
+\]</span></p>
+<p>Then estimate <span class="math inline">\(\theta_t\)</span> by</p>
+<p><span class="math display">\[
+\widehat\theta_t
+\in
+\arg\min_{\theta}
+\sum_{i=1}^n
+\left[
+\widetilde Y_{it}
+-
+Q_t(H_{it},A_{it};\theta)
+\right]^2.
+\]</span></p>
+<p>At each stage, Q-learning solves a regression problem and <strong>estimation error propagates backward</strong> through the sequence.</p>
+</section>
+<section id="q-learning-and-q-estimation-5" class="slide level2">
+<h2>17.2. Q-learning and Q-Estimation</h2>
+<h3 id="parametric-q-function-estimation-regression">Parametric Q-Function Estimation: Regression</h3>
+<ul>
+<li>For <strong>binary treatment</strong> <span class="math inline">\(A_2\)</span>, a linear model is written as</li>
+</ul>
+<p><span class="math display">\[
+Q_2(X,A_2;\theta)
+=
+\underbrace{\beta_0+\beta_1X}_{\text{baseline prognosis}}
++
+\underbrace{A_2(\beta_2+\beta_3X)}_{\text{treatment contrast}}.
+\]</span></p>
+<p>The stage-2 rule is therefore</p>
+<p><span class="math display">\[
+\widehat d_2(X)
+=
+I(\widehat\beta_2+\widehat\beta_3X&gt;0).
+\]</span></p>
+<ul>
+<li>For continuous treatment <span class="math inline">\(A\)</span>, a proper parametric model:</li>
+</ul>
+<p><span class="math display">\[
+Q(X,A)
+=
+\beta_0+\beta_X^\top X
++
+\beta_AA
++
+\beta_{A^2}A^2
++
+A\,X^\top\beta_{AX},
+\]</span></p>
+<blockquote>
+<p>Regression Q-learning is interpretable and efficient under correct specification, but the treatment rule can be badly biased if the Q-function shape is wrong.</p>
+</blockquote>
+</section>
+<section id="q-learning-and-q-estimation-6" class="slide level2">
+<h2>17.2. Q-learning and Q-Estimation</h2>
+<h3 id="non-parametric-support-vector-regression-svr">Non-parametric: Support Vector Regression (SVR)</h3>
+<p>When the true Q-function is nonlinear or high-dimensional: <span class="math display">\[
+Q_t(H_t,A_t)\approx f_t(Z_t),
+\qquad
+Z_t=(H_t,A_t).
+\]</span></p>
+<ul>
+<li>A generic SVR estimator solves</li>
+</ul>
+<p><span class="math display">\[
+\min_{f_t,b_t}
+\left[
+\sum_{i=1}^n
+L_\epsilon
+\{
+\widetilde Y_{it}-f_t(Z_{it})-b_t
+\}
++
+\lambda\|f_t\|_{\mathbb{H}}^2
+\right],
+\]</span></p>
+<p>where the <span class="math inline">\(\epsilon\)</span>-insensitive loss is</p>
+<p><span class="math display">\[
+L_\epsilon(u)
+=
+\max(|u|-\epsilon,0).
+\]</span></p>
+<p>Using a Gaussian kernel, the fitted Q-function has the kernel expansion:</p>
+<p><span class="math display">\[
+\widehat Q_t(z)
+=
+\sum_{i=1}^n
+(\widehat\alpha_i-\widehat{\widetilde\alpha}_i)
+K(z_i,z)+\widehat b, \quad \text{where}\
+K(z,z')
+=
+\exp\left(
+-\frac{\|z-z'\|^2}{\sigma^2}
+\right)
+\]</span></p>
+</section>
+<section id="q-learning-and-q-estimation-7" class="slide level2">
+<h2>17.2. Q-learning and Q-Estimation</h2>
+<h3 id="the-nonregularity-problem">The Nonregularity Problem</h3>
+<ul>
+<li>Suppose binary <span class="math inline">\(A_2\)</span> and the true stage-2 Q-function is</li>
+</ul>
+<p><span class="math display">\[
+Q_2(H_2,A_2)
+=
+m_2(H_2)+A_2\Delta_2(H_2)\ \longrightarrow
+\Delta_2(H_2)
+=
+Q_2(H_2,1)-Q_2(H_2,0)
+\]</span></p>
+<p><span class="math display">\[
+\max_{A_2}Q_2(H_2,A_2)
+=
+m_2(H_2)+\max\{0,\Delta_2(H_2)\}.
+\]</span></p>
+<p>Therefore the stage-1 pseudo-outcome contains</p>
+<p><span class="math display">\[
+\max\{0,\widehat\Delta_2(H_2)\}.
+\]</span></p>
+<p><strong>If <span class="math inline">\(\Delta_2(H_2) = Q_2(H_2,0) - Q_2(H_2,1)=0,\)</span></strong> the treatment is futile. Then a nonregular asymptotic distribution arises:</p>
+<p><span class="math display">\[
+\sqrt n\max\{0,\widehat\Delta_2(H_2)\}
+\overset{d}{\to}
+\max(0,Z),
+\qquad
+Z\sim N(0,\sigma^2),
+\]</span></p>
+<ul>
+<li>The bootstrap procedure is not valid in this case, leading to unstable inference.</li>
+</ul>
+</section>
+<section id="virtual-clinical-reinforcement-trial" class="slide level2 big-title">
+<h2>17.3. Virtual Clinical Reinforcement Trial</h2>
+</section>
+<section id="virtual-clinical-reinforcement-trial-1" class="slide level2">
+<h2>17.3. Virtual Clinical Reinforcement Trial</h2>
+<h3 id="the-procedure">The procedure</h3>
+</section>
+<section id="clinical-reinforcement-trial-overall-procedure" class="slide level2">
+<h2>17.3 Clinical Reinforcement Trial: Overall Procedure</h2>
+<p>The chapter proposes a general framework for designing a clinical reinforcement trial.</p>
+<h3 id="step-1-identify-decision-times">Step 1: Identify decision times</h3>
+<p>Choose a finite set of clinically meaningful decision points:</p>
+<p><span class="math display">\[
+t=0,1,\ldots,T.
+\]</span></p>
+<p>These can be fixed calendar times or event-driven decision points.</p>
+<h3 id="step-2-define-available-actions">Step 2: Define available actions</h3>
+<p>At each decision time <span class="math inline">\(t\)</span>, specify an action set</p>
+<p><span class="math display">\[
+\mathcal A_t(H_t),
+\]</span></p>
+<p>which may be</p>
+<p><span class="math display">\[
+\text{finite}
+\qquad \text{or} \qquad
+\text{continuous}.
+\]</span></p>
+<p>Restrictions may depend on patient history, biomarkers, toxicity, or prior treatments.</p>
+<h3 id="step-3-define-a-reward-utility">Step 3: Define a reward / utility</h3>
+<p>Construct</p>
+<p><span class="math display">\[
+r_t=R(H_t,A_t,H_{t+1}),
+\]</span></p>
+<p>so that the cumulative reward reflects the clinical objective.</p>
+<h3 id="step-4-randomize-patients">Step 4: Randomize patients</h3>
+<p>At each decision point, patients are randomized among allowable actions.</p>
+<h3 id="step-5-learn-the-policy">Step 5: Learn the policy</h3>
+<p>Use Q-learning to estimate</p>
+<p><span class="math display">\[
+\widehat Q_t(H_t,A_t)
+\]</span></p>
+<p>backwards in time, then define</p>
+<p><span class="math display">\[
+\widehat d_t(H_t)
+=
+\arg\max_{a_t}
+\widehat Q_t(H_t,a_t).
+\]</span></p>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
+<p>The trial is used not only to compare prespecified regimens, but to discover an individualized time-varying regimen from randomized longitudinal data.</p>
+</div>
+</div>
+</div>
 
 
 </section>

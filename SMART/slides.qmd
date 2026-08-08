@@ -3947,12 +3947,403 @@ $$
 :::
 
 ## 17.2. Q-learning and Q-Estimation
-### Sequential Decisions and Reward
+### Temporal-Difference Learning
+
+- Dynamic programming starts from the Bellman recursion
+
+$$
+V_t^{\mathrm{opt}}(H_t)
+=
+\max_{a_t}
+E\left[
+r_t+\gamma
+V_{t+1}^{\mathrm{opt}}(H_{t+1})
+\mid
+H_t,A_t=a_t
+\right], \quad H_t=(\bar X_t,\bar A_{t-1})
+$$
+
+ In clinical trials, the **transition models are usually unknown** and potentially high-dimensional:
+$$
+P(X_{t+1}\mid H_t,A_t)
+$$
+
+- Temporal-difference learning learns value functions by updating:
+
+$$
+\text{new estimate}
+=
+\text{old estimate}
++
+\alpha
+\left(
+\text{target}
+-
+\text{old estimate}
+\right).
+$$
+
+Plug in the value function,
+
+$$
+V_t(H_t)
+\leftarrow
+V_t(H_t)
++
+\alpha
+\left[
+r_t+\gamma V_{t+1}(H_{t+1})
+-
+V_t(H_t)
+\right].
+$$
+
+
+> TD learning does not require explicit modeling of the transition distribution.
+
+
+## 17.2. Q-learning and Q-Estimation
+### Temporal-Difference Learning
+
+$$
+\text{The Q function is defined as:}\ Q_t(H_t,a_t)
+=
+\text{expected future reward if action }a_t
+\text{ is taken now}.
+$$
+
+$$
+Q_t^{\mathrm{opt}}(H_t,a_t)
+=
+E\left[
+r_t+\gamma
+V_{t+1}^{\mathrm{opt}}(H_{t+1})
+\mid
+H_t,A_t=a_t
+\right].
+$$
+
+> The relationship between the optimal value function and the optimal Q-function is
+$$
+V_t^{\mathrm{opt}}(H_t)
+=
+\max_{a_t}
+Q_t^{\mathrm{opt}}(H_t,a_t),
+$$
+
+- The optimal decision rule is immediately
+
+$$
+d_t^{\mathrm{opt}}(H_t)
+=
+\arg\max_{a_t}
+Q_t^{\mathrm{opt}}(H_t,a_t).
+$$
+
+- The standard Q-learning update is
+
+$$
+Q_t(H_t,A_t)
+\leftarrow
+Q_t(H_t,A_t)
++
+\alpha_t
+\left[
+r_t+
+\gamma
+\max_{a_{t+1}}
+Q_{t+1}(H_{t+1},a_{t+1})
+-
+Q_t(H_t,A_t)
+\right].
+$$
+
+
+## 17.2. Q-learning and Q-Estimation
+### Q-Estimation: Backward Recursion
+
+1. For a finite horizon, initialize $Q_{T+1}\equiv 0.$
+
+2. Estimate backwards: $T,\ T-1,\ldots,1,0.$
+
+    - At the last decision, $Q_T(H_T,A_T)\approx E(r_T\mid H_T,A_T).$
+
+    - At an earlier stage,
+
+$$
+Q_t(H_t,A_t)
+\approx
+E\left[
+r_t+
+\gamma
+\max_{a_{t+1}}
+\widehat Q_{t+1}(H_{t+1},a_{t+1})
+\mid
+H_t,A_t
+\right].
+$$
+
+**Pseudo-outcome** at stage $t$ is:
+
+$$
+\widetilde Y_{it}
+=
+r_{it}
++
+\gamma
+\max_{a_{t+1}}
+\widehat Q_{t+1}(H_{i,t+1},a_{t+1}).
+$$
+
+> Then stage $t$ becomes a regression problem: $\widetilde Y_{it}\sim Q_t(H_{it},A_{it}).$
+
+After all $Q$-functions are fitted, $\widehat d_t(H_t)=\arg\max_{a_t}\widehat Q_t(H_t,a_t).$
+
+
+## 17.2. Q-learning and Q-Estimation
+### Least-Squares Value Iteration
+
+- The book interprets Q-learning as approximate least-squares value iteration.
+
+Suppose the stage-$t$ Q-function is approximated by
+
+$$
+Q_t(H_t,A_t;\theta_t).
+$$
+
+Given an estimate of the next-stage function, psudo-outcome
+
+$$
+\widetilde Y_{it}
+=
+r_{it}
++
+\max_{a_{t+1}}
+Q_{t+1}
+(H_{i,t+1},a_{t+1};\widehat\theta_{t+1}).
+$$
+
+Then estimate $\theta_t$ by
+
+$$
+\widehat\theta_t
+\in
+\arg\min_{\theta}
+\sum_{i=1}^n
+\left[
+\widetilde Y_{it}
+-
+Q_t(H_{it},A_{it};\theta)
+\right]^2.
+$$
+
+At each stage, Q-learning solves a regression problem and **estimation error propagates backward** through the sequence.
 
 
 
+## 17.2. Q-learning and Q-Estimation
+### Parametric Q-Function Estimation: Regression
+
+- For **binary treatment** $A_2$, a linear model is written as
+
+$$
+Q_2(X,A_2;\theta)
+=
+\underbrace{\beta_0+\beta_1X}_{\text{baseline prognosis}}
++
+\underbrace{A_2(\beta_2+\beta_3X)}_{\text{treatment contrast}}.
+$$
+
+The stage-2 rule is therefore
+
+$$
+\widehat d_2(X)
+=
+I(\widehat\beta_2+\widehat\beta_3X>0).
+$$
+
+- For continuous treatment $A$, a proper parametric model:
+
+$$
+Q(X,A)
+=
+\beta_0+\beta_X^\top X
++
+\beta_AA
++
+\beta_{A^2}A^2
++
+A\,X^\top\beta_{AX},
+$$
 
 
+> Regression Q-learning is interpretable and efficient under correct specification, but the treatment rule can be badly biased if the Q-function shape is wrong.
+
+
+## 17.2. Q-learning and Q-Estimation
+### Non-parametric: Support Vector Regression (SVR)
+
+When the true Q-function is nonlinear or high-dimensional: 
+$$
+Q_t(H_t,A_t)\approx f_t(Z_t),
+\qquad
+Z_t=(H_t,A_t).
+$$
+
+- A generic SVR estimator solves
+
+$$
+\min_{f_t,b_t}
+\left[
+\sum_{i=1}^n
+L_\epsilon
+\{
+\widetilde Y_{it}-f_t(Z_{it})-b_t
+\}
++
+\lambda\|f_t\|_{\mathbb{H}}^2
+\right],
+$$
+
+where the $\epsilon$-insensitive loss is
+
+$$
+L_\epsilon(u)
+=
+\max(|u|-\epsilon,0).
+$$
+
+Using a Gaussian kernel, the fitted Q-function has the kernel expansion:
+
+$$
+\widehat Q_t(z)
+=
+\sum_{i=1}^n
+(\widehat\alpha_i-\widehat{\widetilde\alpha}_i)
+K(z_i,z)+\widehat b, \quad \text{where}\ 
+K(z,z')
+=
+\exp\left(
+-\frac{\|z-z'\|^2}{\sigma^2}
+\right)
+$$
+
+
+
+## 17.2. Q-learning and Q-Estimation
+### The Nonregularity Problem
+
+- Suppose binary $A_2$ and the true stage-2 Q-function is
+
+$$
+Q_2(H_2,A_2)
+=
+m_2(H_2)+A_2\Delta_2(H_2)\ \longrightarrow 
+\Delta_2(H_2)
+=
+Q_2(H_2,1)-Q_2(H_2,0)
+$$
+
+
+$$
+\max_{A_2}Q_2(H_2,A_2)
+=
+m_2(H_2)+\max\{0,\Delta_2(H_2)\}.
+$$
+
+Therefore the stage-1 pseudo-outcome contains
+
+$$
+\max\{0,\widehat\Delta_2(H_2)\}.
+$$
+
+**If $\Delta_2(H_2) = Q_2(H_2,0) - Q_2(H_2,1)=0,$** the treatment is futile. Then a nonregular asymptotic distribution arises:
+
+$$
+\sqrt n\max\{0,\widehat\Delta_2(H_2)\}
+\overset{d}{\to}
+\max(0,Z),
+\qquad
+Z\sim N(0,\sigma^2),
+$$
+
+- The bootstrap procedure is not valid in this case, leading to unstable inference.
+
+
+
+::: {.big-title}
+## 17.3. Virtual Clinical Reinforcement Trial
+:::
+
+## 17.3. Virtual Clinical Reinforcement Trial
+### The procedure 
+
+## 17.3 Clinical Reinforcement Trial: Overall Procedure
+
+The chapter proposes a general framework for designing a clinical reinforcement trial.
+
+### Step 1: Identify decision times
+
+Choose a finite set of clinically meaningful decision points:
+
+$$
+t=0,1,\ldots,T.
+$$
+
+These can be fixed calendar times or event-driven decision points.
+
+### Step 2: Define available actions
+
+At each decision time $t$, specify an action set
+
+$$
+\mathcal A_t(H_t),
+$$
+
+which may be
+
+$$
+\text{finite}
+\qquad \text{or} \qquad
+\text{continuous}.
+$$
+
+Restrictions may depend on patient history, biomarkers, toxicity, or prior treatments.
+
+### Step 3: Define a reward / utility
+
+Construct
+
+$$
+r_t=R(H_t,A_t,H_{t+1}),
+$$
+
+so that the cumulative reward reflects the clinical objective.
+
+### Step 4: Randomize patients
+
+At each decision point, patients are randomized among allowable actions.
+
+### Step 5: Learn the policy
+
+Use Q-learning to estimate
+
+$$
+\widehat Q_t(H_t,A_t)
+$$
+
+backwards in time, then define
+
+$$
+\widehat d_t(H_t)
+=
+\arg\max_{a_t}
+\widehat Q_t(H_t,a_t).
+$$
+
+::: {.callout-important}
+The trial is used not only to compare prespecified regimens, but to discover an individualized time-varying regimen from randomized longitudinal data.
+:::
 
 
 
