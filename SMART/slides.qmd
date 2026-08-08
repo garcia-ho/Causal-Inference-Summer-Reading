@@ -3042,12 +3042,7 @@ Y_i-\beta_0-\beta_1X_i-A_i(\psi_0+\psi_1X_i)
 \right]^2.
 $$
 
-> The estimated optimal treatment rule is
-$$
-\widehat d(x)
-=
-I(\widehat\psi_0+\widehat\psi_1x>0).
-$$
+> The estimated optimal treatment rule is $\widehat d(x)=I(\widehat\psi_0+\widehat\psi_1x>0)$
 
 
 
@@ -3191,6 +3186,7 @@ $$
 
 
 1. A G-estimation analysis proposes three models:
+
 $$
 \gamma(X,A;\psi)=A(\psi_0+\psi_1X),
 \quad
@@ -3205,16 +3201,13 @@ P(A=1\mid X)
 $$
 
 2. Then solve the sample estimating equation
+
 $$
-0=
-\sum_{i=1}^n
-\left[
+0=\sum_{i=1}^n\left[
 S(A_i)-E\{S(A_i)\mid X_i;\widehat\alpha\}
 \right]
 \left[
-Y_i-\gamma(X_i,A_i;\psi)
--
-E\{Y_i-\gamma(X_i,A_i;\psi)\mid X_i;\widehat\beta(\psi)\}
+Y_i-\gamma(X_i,A_i;\psi)-E\{Y_i-\gamma(X_i,A_i;\psi)\mid X_i;\widehat\beta(\psi)\}
 \right].
 $$
 
@@ -3609,12 +3602,9 @@ $$
 1-(2A_i-1)f(X_i)
 \right]_+
 +
-\lambda\|f\|^2.
-$$
-
-where
-
-$$
+\lambda\|f\|^2,
+\quad 
+\text{where }
 (t)_+=\max(t,0).
 $$
 
@@ -3664,10 +3654,139 @@ $$
 
 2. Estimate the intercept $\widehat\psi_0$ using margin points.
 
-3. The resulting rule is
+3. The resulting rule is $\widehat d(X)=I(\widehat\psi_0+\widehat\psi_1X>0).$
+
+
+
+::: {.big-title}
+# Chapter 17
+ Reinforcement Learning Applications in Clinical Trials
+:::
+
+::: {.big-title}
+## 17.1. Reinforcement learning and Q-learning
+:::
+
+## 17.1. Reinforcement learning and Q-learning
+### Sequential Decisions and Reward
+
+- Reinforcement learning studies stochastic sequential decision problems.
+
+At each decision time $t$, an agent:
+
+  1. observes the current state $x_t$
+  2. chooses an action $a_t$
+  3. receives a reward $r_t$ and observes the next state $x_{t+1}$
 
 $$
-\widehat d(X)
-=
-I(\widehat\psi_0+\widehat\psi_1X>0).
+x_t
+\longrightarrow
+a_t
+\longrightarrow
+(r_t,x_{t+1})
+\longrightarrow
+x_{t+1}.
 $$
+
+
+- In clinical applications,
+
+$$
+x_t
+=
+\text{patient state / covariates / biomarkers},
+$$
+
+$$
+a_t
+=
+\text{treatment or dose}, \quad 
+r_t
+=
+\text{clinical reward}.
+$$
+
+
+> Current treatment affects not only the immediate reward but also future patient states and therefore future treatment opportunities.
+
+
+## 17.1. Reinforcement learning and Q-learning
+### Motivation in Clinical Trials
+
+1. **Individualized sequential treatment**
+
+  At each time point $t$, the best treatment may depend on the patient's state:
+
+  $$
+  a_t=d_t(\bar x_t,\bar a_{t-1}).
+  $$
+
+- Treatment decisions may adapt to
+
+  $$
+  \text{baseline characteristics}
+  +
+  \text{previous treatments}
+  +
+  \text{time-varying biomarkers}.
+  $$
+  
+2. **Delayed treatment effects**
+
+A treatment may have poor short-term reward but improve long-term outcome.
+
+$$
+\max_{a_t} E(r_t\mid x_t,a_t)\ \text{for current time t is not enough.}
+$$
+
+
+
+3. **Model-free approach**
+
+Can be implemented without specifying a complete model for the patient's state evolution.
+
+
+
+## 17.1. Reinforcement learning and Q-learning
+
+- Define the accumulated histories
+
+$$
+\bar X_t=(X_1,\ldots,X_t), \qquad \bar A_t=(A_1,\ldots,A_t).
+$$
+
+Lowercase notation denotes realized values:
+
+$$
+\bar x_t=(x_1,\ldots,x_t),
+\qquad
+\bar a_t=(a_1,\ldots,a_t).
+$$
+
+- The observed longitudinal trajectory is generated according to an unknown distribution $P$, which includes the state-transition laws
+
+$$
+f_t
+\left(
+X_t
+\mid
+\bar X_{t-1},
+\bar A_{t-1}
+\right).
+$$
+
+- After action $A_t$, a **reward function** is generated:
+
+$$
+r_t
+=
+R(\bar x_t,\bar a_t,x_{t+1}).
+$$
+
+
+> Decision rule can depend on the entire observed history, so the setup need not initially assume a stationary Markov policy.
+
+
+
+
+

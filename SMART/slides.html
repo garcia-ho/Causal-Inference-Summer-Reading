@@ -2862,11 +2862,7 @@ Y_i-\beta_0-\beta_1X_i-A_i(\psi_0+\psi_1X_i)
 \right]^2.
 \]</span></p>
 <blockquote>
-<p>The estimated optimal treatment rule is <span class="math display">\[
-\widehat d(x)
-=
-I(\widehat\psi_0+\widehat\psi_1x&gt;0).
-\]</span></p>
+<p>The estimated optimal treatment rule is <span class="math inline">\(\widehat d(x)=I(\widehat\psi_0+\widehat\psi_1x&gt;0)\)</span></p>
 </blockquote>
 </section>
 <section id="g-estimation" class="slide level2 big-title">
@@ -2987,7 +2983,9 @@ Y\sim N\{X+A(1+X),1\}.
 \psi_1=1.
 \]</span></p>
 <ol type="1">
-<li><p>A G-estimation analysis proposes three models: <span class="math display">\[
+<li>A G-estimation analysis proposes three models:</li>
+</ol>
+<p><span class="math display">\[
 \gamma(X,A;\psi)=A(\psi_0+\psi_1X),
 \quad
 E\{Y-\gamma(X,A;\psi)\mid X\}
@@ -2997,12 +2995,18 @@ E\{Y-\gamma(X,A;\psi)\mid X\}
 P(A=1\mid X)
 =
 \frac{1}{1+\exp\{-(\alpha_0+\alpha_1X)\}}.
-\]</span></p></li>
-<li><p>Then solve the sample estimating equation $$ 0= _{i=1}^n [ Y_i-(X_i,A_i;)</p></li>
+\]</span></p>
+<ol start="2" type="1">
+<li>Then solve the sample estimating equation</li>
 </ol>
-<ul>
-<li>E{Y_i-(X_i,A_i;)X_i;()} ]. $$</li>
-</ul>
+<p><span class="math display">\[
+0=\sum_{i=1}^n\left[
+S(A_i)-E\{S(A_i)\mid X_i;\widehat\alpha\}
+\right]
+\left[
+Y_i-\gamma(X_i,A_i;\psi)-E\{Y_i-\gamma(X_i,A_i;\psi)\mid X_i;\widehat\beta(\psi)\}
+\right].
+\]</span></p>
 <p>Then find the rule: <span class="math inline">\(\widehat d(X)=I(\widehat\psi_0+\widehat\psi_1X&gt;0).\)</span></p>
 </section>
 <section id="marginal-structural-modeling" class="slide level2 big-title">
@@ -3347,10 +3351,9 @@ f(X;\psi)=\psi_0+X\psi_1.
 1-(2A_i-1)f(X_i)
 \right]_+
 +
-\lambda\|f\|^2.
-\]</span></p>
-<p>where</p>
-<p><span class="math display">\[
+\lambda\|f\|^2,
+\quad
+\text{where }
 (t)_+=\max(t,0).
 \]</span></p>
 <blockquote>
@@ -3396,13 +3399,127 @@ I(\widehat\alpha_i&gt;0)
 \]</span></p>
 <ol start="2" type="1">
 <li><p>Estimate the intercept <span class="math inline">\(\widehat\psi_0\)</span> using margin points.</p></li>
-<li><p>The resulting rule is</p></li>
+<li><p>The resulting rule is <span class="math inline">\(\widehat d(X)=I(\widehat\psi_0+\widehat\psi_1X&gt;0).\)</span></p></li>
+</ol>
+</section>
+<section id="chapter-17" class="title-slide slide level1 big-title center">
+<h1>Chapter 17</h1>
+<p>Reinforcement Learning Applications in Clinical Trials</p>
+</section>
+
+<section id="reinforcement-learning-and-q-learning" class="slide level2 big-title">
+<h2>17.1. Reinforcement learning and Q-learning</h2>
+</section>
+<section id="reinforcement-learning-and-q-learning-1" class="slide level2">
+<h2>17.1. Reinforcement learning and Q-learning</h2>
+<h3 id="sequential-decisions-and-reward">Sequential Decisions and Reward</h3>
+<ul>
+<li>Reinforcement learning studies stochastic sequential decision problems.</li>
+</ul>
+<p>At each decision time <span class="math inline">\(t\)</span>, an agent:</p>
+<ol type="1">
+<li>observes the current state <span class="math inline">\(x_t\)</span></li>
+<li>chooses an action <span class="math inline">\(a_t\)</span></li>
+<li>receives a reward <span class="math inline">\(r_t\)</span> and observes the next state <span class="math inline">\(x_{t+1}\)</span></li>
 </ol>
 <p><span class="math display">\[
-\widehat d(X)
-=
-I(\widehat\psi_0+\widehat\psi_1X&gt;0).
+x_t
+\longrightarrow
+a_t
+\longrightarrow
+(r_t,x_{t+1})
+\longrightarrow
+x_{t+1}.
 \]</span></p>
+<ul>
+<li>In clinical applications,</li>
+</ul>
+<p><span class="math display">\[
+x_t
+=
+\text{patient state / covariates / biomarkers},
+\]</span></p>
+<p><span class="math display">\[
+a_t
+=
+\text{treatment or dose}, \quad
+r_t
+=
+\text{clinical reward}.
+\]</span></p>
+<blockquote>
+<p>Current treatment affects not only the immediate reward but also future patient states and therefore future treatment opportunities.</p>
+</blockquote>
+</section>
+<section id="reinforcement-learning-and-q-learning-2" class="slide level2">
+<h2>17.1. Reinforcement learning and Q-learning</h2>
+<h3 id="motivation-in-clinical-trials">Motivation in Clinical Trials</h3>
+<ol type="1">
+<li><strong>Individualized sequential treatment</strong></li>
+</ol>
+<p>At each time point <span class="math inline">\(t\)</span>, the best treatment may depend on the patient’s state:</p>
+<p><span class="math display">\[
+  a_t=d_t(\bar x_t,\bar a_{t-1}).
+  \]</span></p>
+<ul>
+<li><p>Treatment decisions may adapt to</p>
+<p><span class="math display">\[
+\text{baseline characteristics}
++
+\text{previous treatments}
++
+\text{time-varying biomarkers}.
+\]</span></p></li>
+</ul>
+<ol start="2" type="1">
+<li><strong>Delayed treatment effects</strong></li>
+</ol>
+<p>A treatment may have poor short-term reward but improve long-term outcome.</p>
+<p><span class="math display">\[
+\max_{a_t} E(r_t\mid x_t,a_t)\ \text{for current time t is not enough.}
+\]</span></p>
+<ol start="3" type="1">
+<li><strong>Model-free approach</strong></li>
+</ol>
+<p>Can be implemented without specifying a complete model for the patient’s state evolution.</p>
+</section>
+<section id="reinforcement-learning-and-q-learning-3" class="slide level2">
+<h2>17.1. Reinforcement learning and Q-learning</h2>
+<ul>
+<li>Define the accumulated histories</li>
+</ul>
+<p><span class="math display">\[
+\bar X_t=(X_1,\ldots,X_t), \qquad \bar A_t=(A_1,\ldots,A_t).
+\]</span></p>
+<p>Lowercase notation denotes realized values:</p>
+<p><span class="math display">\[
+\bar x_t=(x_1,\ldots,x_t),
+\qquad
+\bar a_t=(a_1,\ldots,a_t).
+\]</span></p>
+<ul>
+<li>The observed longitudinal trajectory is generated according to an unknown distribution <span class="math inline">\(P\)</span>, which includes the state-transition laws</li>
+</ul>
+<p><span class="math display">\[
+f_t
+\left(
+X_t
+\mid
+\bar X_{t-1},
+\bar A_{t-1}
+\right).
+\]</span></p>
+<ul>
+<li>After action <span class="math inline">\(A_t\)</span>, a <strong>reward function</strong> is generated:</li>
+</ul>
+<p><span class="math display">\[
+r_t
+=
+R(\bar x_t,\bar a_t,x_{t+1}).
+\]</span></p>
+<blockquote>
+<p>Decision rule can depend on the entire observed history, so the setup need not initially assume a stationary Markov policy.</p>
+</blockquote>
 
 
 </section>
