@@ -4272,78 +4272,242 @@ $$
 
 
 ::: {.big-title}
-## 17.3. Virtual Clinical Reinforcement Trial
+## 17.3. Clinical Reinforcement Trial
 :::
 
-## 17.3. Virtual Clinical Reinforcement Trial
+## 17.3. Clinical Reinforcement Trial
 ### The procedure 
 
-## 17.3 Clinical Reinforcement Trial: Overall Procedure
+A general framework for designing a clinical reinforcement trial.
 
-The chapter proposes a general framework for designing a clinical reinforcement trial.
+1. Identify clinically meaningful decision times: $t=0,1,\ldots,T.$
 
-### Step 1: Identify decision times
+<div style="height: 0.5em;"></div>
 
-Choose a finite set of clinically meaningful decision points:
+2. Define available actions set: $\mathbb A_t(H_t).$ Can be finite or continuous.
 
-$$
-t=0,1,\ldots,T.
-$$
+<div style="height: 0.5em;"></div>
 
-These can be fixed calendar times or event-driven decision points.
+3. Specify a reward function: $r_t=R(H_t,A_t,H_{t+1}).$
 
-### Step 2: Define available actions
+    So that the cumulative reward reflects the clinical objective.
 
-At each decision time $t$, specify an action set
+<div style="height: 0.5em;"></div>
 
-$$
-\mathcal A_t(H_t),
-$$
+4. Randomize patients at each decision point among allowable actions.
 
-which may be
+<div style="height: 0.5em;"></div>
 
-$$
-\text{finite}
-\qquad \text{or} \qquad
-\text{continuous}.
-$$
+5. Learn the policy: estimate $\widehat Q_t(H_t,A_t)$ backwards in time.
 
-Restrictions may depend on patient history, biomarkers, toxicity, or prior treatments.
+  $$
+  \widehat d_t(H_t)
+  =
+  \arg\max_{a_t}
+  \widehat Q_t(H_t,a_t).
+  $$
 
-### Step 3: Define a reward / utility
 
-Construct
+> The trial is can compare prespecified regimens and discover an individualized time-varying regimen from randomized longitudinal data.
 
-$$
-r_t=R(H_t,A_t,H_{t+1}),
-$$
 
-so that the cumulative reward reflects the clinical objective.
+## 17.3. Clinical Reinforcement Trial
+### Case Study 1: Virtual Cancer Reinforcement Trial
 
-### Step 4: Randomize patients
-
-At each decision point, patients are randomized among allowable actions.
-
-### Step 5: Learn the policy
-
-Use Q-learning to estimate
+- Define six monthly treatment decisions: $t=0,1,\ldots,5.$
+- The state consists of two variables: $X_t=(W_t,M_t),$
 
 $$
-\widehat Q_t(H_t,A_t)
+W_t=\text{Toxicity}, \quad M_t=\text{tumor size}.
 $$
 
-backwards in time, then define
+- The continuous action set is chemotherapy dose: $D_t\in[0,1].$
+
+- The true patient dynamics are generated from
 
 $$
-\widehat d_t(H_t)
+\dot W_t
+=
+a_1(M_t\vee M_0)
++
+b_1(D_t-d_1),
+$$
+
+$$
+\dot M_t
+=
+\left[
+a_2(W_t\vee W_0)
+-
+b_2(D_t-d_2)
+\right]
+I(M_t>0).
+$$
+
+The discrete state transition is
+
+$$
+W_{t+1}=W_t+\dot W_t, \quad M_{t+1}=M_t+\dot M_t.
+$$
+
+
+> The optimal policy must balance shrinking tumor burden against treatment-induced toxicity.
+
+
+## 17.3. Clinical Reinforcement Trial
+### Case Study 1: Virtual Cancer Reinforcement Trial
+
+- The training sample contains $N=1000$ simulated patients.
+
+- Initial states are generated independently:
+
+$$
+W_0,M_0\sim \mathrm{Uniform}(0,2).
+$$
+
+- Treatment randomization is continuous:
+  $$
+  D_0\sim \mathrm{Uniform}(0.5,1) \quad D_t\sim \mathrm{Uniform}(0,1) \quad t=1,\ldots,5.
+  $$
+
+- The reward combines three clinical components: $R_t=R_{t,1}+R_{t,2}+R_{t,3}.$
+
+::: {.center}
+![](images/rewards_17.2.png){width=80% fig-align="center"}
+:::
+
+
+## 17.3. Clinical Reinforcement Trial
+### Case Study 1: Virtual Cancer Reinforcement Trial
+
+1. With discount rate $\gamma=1$, define the stage-$t$ regression target
+
+$$
+\widetilde R_t
+=
+R_t
++
+\max_{a_{t+1}}
+\widehat Q_{t+1}(X_{t+1},a_{t+1}).
+$$
+
+2. Initialize $\widehat Q_6\equiv 0.$ Then estimate sequentially:
+
+$$
+\widehat Q_5
+\rightarrow
+\widehat Q_4
+\rightarrow
+\cdots
+\rightarrow
+\widehat Q_0.
+$$
+
+3. At each stage, fit SVR to predict the pseudo-outcome $\widetilde R_t$ from $(X_t,A_t).$
+
+$$
+Q_t(X_t,A_t)
+=
+R_t
++
+\max_{a_{t+1}}
+\widehat Q_{t+1}(X_{t+1},a_{t+1})
++
+\varepsilon_t.
+$$
+
+4. The resulting policy is
+
+$$
+\widehat d_t(x_t)
 =
 \arg\max_{a_t}
-\widehat Q_t(H_t,a_t).
+\widehat Q_t(x_t,a_t;\widehat\theta_t).
 $$
 
-::: {.callout-important}
-The trial is used not only to compare prespecified regimens, but to discover an individualized time-varying regimen from randomized longitudinal data.
+
+
+## 17.3. Clinical Reinforcement Trial
+### Case Study 1: Virtual Cancer Reinforcement Trial
+
+- The learned dynamic regimen was compared with fixed-dose strategies in **virtual phase III trials**.
+
+  1. The comparison included 10 constant-dose regimens: $D\in\{0.1,0.2,\ldots,1.0\},$
+
+  2. Each arm contained 200 new simulated patients.
+
+- A fixed high dose may reduce tumor size effectively but increase toxicity:
+
+$$
+D\uparrow
+\Rightarrow
+M_t\downarrow
+\quad \text{but} \quad
+W_t\uparrow.
+$$
+
+So, a learned policy performs well for the combined criterion: **$W_t+M_t.$**
+
+::: {.center}
+![](images/figure_17.3.png){width=80% fig-align="center"}
 :::
+
+## 17.3. Clinical Reinforcement Trial
+### Case Study 2: Advanced NSCLC Trial
+
+The second case study considers advanced stage IIIB/IV non-small-cell lung cancer.
+
+The scientific objective is more complex:
+
+1. choose the optimal first-line treatment;
+2. choose the optimal second-line treatment;
+3. choose the optimal time to initiate second-line therapy.
+
+Let
+
+$$
+A_1\in\mathcal A_1
+$$
+
+denote first-line therapy, and
+
+$$
+A_2\in\mathcal A_2
+$$
+
+second-line therapy.
+
+The second-stage decision also includes a continuous timing variable:
+
+$$
+T_M=\text{time to initiate second-line therapy}.
+$$
+
+Thus,
+
+$$
+d_1(X_1)
+=
+\arg\max_{a_1}
+Q_1(X_1,a_1),
+$$
+
+while
+
+$$
+d_2(X_2)
+=
+\arg\max_{a_2,T_M}
+Q_2(X_2,a_2,T_M).
+$$
+
+The primary endpoint is overall survival.
+
+::: {.callout-important}
+This example combines discrete treatment choice, continuous treatment timing, patient heterogeneity, and right censoring within one Q-learning problem.
+:::
+
+
 
 
 
