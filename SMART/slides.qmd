@@ -4359,11 +4359,8 @@ $$
 
 - The training sample contains $N=1000$ simulated patients.
 
-- Initial states are generated independently:
+- Initial states are generated independently: $W_0,M_0\sim \mathrm{Uniform}(0,2).$
 
-$$
-W_0,M_0\sim \mathrm{Uniform}(0,2).
-$$
 
 - Treatment randomization is continuous:
   $$
@@ -4373,7 +4370,7 @@ $$
 - The reward combines three clinical components: $R_t=R_{t,1}+R_{t,2}+R_{t,3}.$
 
 ::: {.center}
-![](images/rewards_17.2.png){width=80% fig-align="center"}
+![](images/rewards_17.2.png){width=75% fig-align="center"}
 :::
 
 
@@ -4436,20 +4433,11 @@ $$
 
   2. Each arm contained 200 new simulated patients.
 
-- A fixed high dose may reduce tumor size effectively but increase toxicity:
+- Criteria is **$W_t+M_t.$** A high dose may reduce tumor size $M_t\downarrow$ but increase toxicity $W_t\uparrow$
 
-$$
-D\uparrow
-\Rightarrow
-M_t\downarrow
-\quad \text{but} \quad
-W_t\uparrow.
-$$
-
-So, a learned policy performs well for the combined criterion: **$W_t+M_t.$**
 
 ::: {.center}
-![](images/figure_17.3.png){width=80% fig-align="center"}
+![](images/figure_17.3.png){width=60% fig-align="center"}
 :::
 
 ## 17.3. Clinical Reinforcement Trial
@@ -4457,59 +4445,138 @@ So, a learned policy performs well for the combined criterion: **$W_t+M_t.$**
 
 The second case study considers advanced stage IIIB/IV non-small-cell lung cancer.
 
-The scientific objective is more complex:
+**Objective**:
 
 1. choose the optimal first-line treatment;
 2. choose the optimal second-line treatment;
 3. choose the optimal time to initiate second-line therapy.
 
-Let
+- Denote $A_1\in\mathbb{A_1}$ as first-line therapy, and $A_2\in\mathbb{A_2}$ as second-line therapy.
 
-$$
-A_1\in\mathcal A_1
-$$
-
-denote first-line therapy, and
-
-$$
-A_2\in\mathcal A_2
-$$
-
-second-line therapy.
-
-The second-stage decision also includes a continuous timing variable:
-
-$$
-T_M=\text{time to initiate second-line therapy}.
-$$
-
-Thus,
+- At second stage, let $T_M=\text{time to initiate second-line therapy}$.
 
 $$
 d_1(X_1)
 =
 \arg\max_{a_1}
-Q_1(X_1,a_1),
-$$
-
-while
-
-$$
+Q_1(X_1,a_1),\\
 d_2(X_2)
 =
 \arg\max_{a_2,T_M}
 Q_2(X_2,a_2,T_M).
 $$
 
-The primary endpoint is overall survival.
 
-::: {.callout-important}
-This example combines discrete treatment choice, continuous treatment timing, patient heterogeneity, and right censoring within one Q-learning problem.
+## 17.3. Clinical Reinforcement Trial
+### Case Study 2: Advanced NSCLC Trial
+
+- The prognostic variables at stage 1 and  2 are $X_1$ and $X_2$, respectively.
+
+- First-line death time $T_1$ and second-line death time $T_2$ are modeled as
+
+$$
+[T_1\mid X_1,A_1]
+\sim
+f_1(X_1,A_1;\theta_1), 
+\quad
+[T_2\mid X_2,A_1,A_2,T_M]
+\sim
+f_3(X_2,A_1,A_2,T_M;\theta_3).
+$$
+
+
+- Overall survival is
+
+$$
+T_A=
+\begin{cases}
+T_1, & \text{death before second-line therapy},\\[4pt]
+t_2+T_2, & t_2 \text{is the decision time of second-line therapy}.
+\end{cases}
+$$
+
+- With right censoring time $C$, **observed rewards** are:
+
+$$
+R_1=T_1\wedge C, \quad R_2=T_2\wedge(C-t_2).
+$$
+
+
+
+## 17.3. Clinical Reinforcement Trial
+### Case Study 2: Advanced NSCLC Trial
+
+- The observed training data: $\{X_1,A_1, T_A\wedge C\wedge t_2, X_2,A_2, T_2\wedge(C-t_2)\}.$
+
+
+1. Initialize $\widehat Q_3\equiv 0.$ Then fit  regression and find optimal decision rule at stage 2:
+
+$$
+Q_2(X_2,A_2,T_M)
+=
+T_2\wedge(C-t_2)
++
+\varepsilon_2
+\qquad
+\widehat d_2
+=
+\arg\max_{a_2,T_M}
+\widehat Q_2(X_2,a_2,T_M).
+$$
+
+2. Regress the pseudo-outcome on the covariates to estimate the stage-1 Q-function:
+
+$$
+Q_1(X_1,A_1) \sim \widetilde Y_1
+=
+T_1\wedge C\wedge t_2
++
+I(T_1=t_2)
+\max_{a_2,T_M}
+\widehat Q_2(X_2,a_2,T_M).
+$$
+
+
+$$
+\widehat d_1
+=
+\arg\max_{a_1}
+\widehat Q_1(X_1,a_1).
+$$
+
+The book uses a censoring-adapted SVR to estimate the Q-functions **for each decision point**.
+
+
+
+## 17.3. Clinical Reinforcement Trial
+### Case Study 2: Advanced NSCLC Trial
+
+- The $\widehat d$ was compared with fixed two-line treatment/timing combined trials.
+
+- $\mathbb{A}_1 = \{A_1, A_2\}$ and $\mathbb{A}_2 = \{A_3, A_4\}$ 
+
+- Treatment timing $T_m$ was reduced to three categories:
+
+   Immediate(1), Intermediate(2), and Delayed(3)
+
+
+::: {.center}
+![](images/Figure_17.5.png){width=70% fig-align="center"}
 :::
 
 
 
 
+
+
+## 17.3. Clinical Reinforcement Trial
+### Case Study 2: Advanced NSCLC Trial
+
+::: {.center}
+![](images/Figure_17.6.png){width=70% fig-align="center"}
+:::
+
+- The best fixed regimen mean survival is 11.29 months, while the Q-learning individualized regimen is 17.48 months.
 
 
 

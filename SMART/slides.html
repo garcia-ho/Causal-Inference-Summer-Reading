@@ -4051,12 +4051,7 @@ W_{t+1}=W_t+\dot W_t, \quad M_{t+1}=M_t+\dot M_t.
 <h3 id="case-study-1-virtual-cancer-reinforcement-trial-1">Case Study 1: Virtual Cancer Reinforcement Trial</h3>
 <ul>
 <li><p>The training sample contains <span class="math inline">\(N=1000\)</span> simulated patients.</p></li>
-<li><p>Initial states are generated independently:</p></li>
-</ul>
-<p><span class="math display">\[
-W_0,M_0\sim \mathrm{Uniform}(0,2).
-\]</span></p>
-<ul>
+<li><p>Initial states are generated independently: <span class="math inline">\(W_0,M_0\sim \mathrm{Uniform}(0,2).\)</span></p></li>
 <li><p>Treatment randomization is continuous: <span class="math display">\[
 D_0\sim \mathrm{Uniform}(0.5,1) \quad D_t\sim \mathrm{Uniform}(0,1) \quad t=1,\ldots,5.
 \]</span></p></li>
@@ -4065,7 +4060,7 @@ D_0\sim \mathrm{Uniform}(0.5,1) \quad D_t\sim \mathrm{Uniform}(0,1) \quad t=1,\l
 <div class="center">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/rewards_17.2.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+<p><img data-src="images/rewards_17.2.png" class="quarto-figure quarto-figure-center" style="width:75.0%"></p>
 </figure>
 </div>
 </div>
@@ -4128,20 +4123,12 @@ R_t
 <li><p>The comparison included 10 constant-dose regimens: <span class="math inline">\(D\in\{0.1,0.2,\ldots,1.0\},\)</span></p></li>
 <li><p>Each arm contained 200 new simulated patients.</p></li>
 </ol></li>
-<li><p>A fixed high dose may reduce tumor size effectively but increase toxicity:</p></li>
+<li><p>Criteria is <strong><span class="math inline">\(W_t+M_t.\)</span></strong> A high dose may reduce tumor size <span class="math inline">\(M_t\downarrow\)</span> but increase toxicity <span class="math inline">\(W_t\uparrow\)</span></p></li>
 </ul>
-<p><span class="math display">\[
-D\uparrow
-\Rightarrow
-M_t\downarrow
-\quad \text{but} \quad
-W_t\uparrow.
-\]</span></p>
-<p>So, a learned policy performs well for the combined criterion: <strong><span class="math inline">\(W_t+M_t.\)</span></strong></p>
 <div class="center">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/figure_17.3.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+<p><img data-src="images/figure_17.3.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
 </figure>
 </div>
 </div>
@@ -4150,53 +4137,131 @@ W_t\uparrow.
 <h2>17.3. Clinical Reinforcement Trial</h2>
 <h3 id="case-study-2-advanced-nsclc-trial">Case Study 2: Advanced NSCLC Trial</h3>
 <p>The second case study considers advanced stage IIIB/IV non-small-cell lung cancer.</p>
-<p>The scientific objective is more complex:</p>
+<p><strong>Objective</strong>:</p>
 <ol type="1">
 <li>choose the optimal first-line treatment;</li>
 <li>choose the optimal second-line treatment;</li>
 <li>choose the optimal time to initiate second-line therapy.</li>
 </ol>
-<p>Let</p>
-<p><span class="math display">\[
-A_1\in\mathcal A_1
-\]</span></p>
-<p>denote first-line therapy, and</p>
-<p><span class="math display">\[
-A_2\in\mathcal A_2
-\]</span></p>
-<p>second-line therapy.</p>
-<p>The second-stage decision also includes a continuous timing variable:</p>
-<p><span class="math display">\[
-T_M=\text{time to initiate second-line therapy}.
-\]</span></p>
-<p>Thus,</p>
+<ul>
+<li><p>Denote <span class="math inline">\(A_1\in\mathbb{A_1}\)</span> as first-line therapy, and <span class="math inline">\(A_2\in\mathbb{A_2}\)</span> as second-line therapy.</p></li>
+<li><p>At second stage, let <span class="math inline">\(T_M=\text{time to initiate second-line therapy}\)</span>.</p></li>
+</ul>
 <p><span class="math display">\[
 d_1(X_1)
 =
 \arg\max_{a_1}
-Q_1(X_1,a_1),
-\]</span></p>
-<p>while</p>
-<p><span class="math display">\[
+Q_1(X_1,a_1),\\
 d_2(X_2)
 =
 \arg\max_{a_2,T_M}
 Q_2(X_2,a_2,T_M).
 \]</span></p>
-<p>The primary endpoint is overall survival.</p>
-<div class="callout callout-important callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+</section>
+<section id="clinical-reinforcement-trial-7" class="slide level2">
+<h2>17.3. Clinical Reinforcement Trial</h2>
+<h3 id="case-study-2-advanced-nsclc-trial-1">Case Study 2: Advanced NSCLC Trial</h3>
+<ul>
+<li><p>The prognostic variables at stage 1 and 2 are <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span>, respectively.</p></li>
+<li><p>First-line death time <span class="math inline">\(T_1\)</span> and second-line death time <span class="math inline">\(T_2\)</span> are modeled as</p></li>
+</ul>
+<p><span class="math display">\[
+[T_1\mid X_1,A_1]
+\sim
+f_1(X_1,A_1;\theta_1),
+\quad
+[T_2\mid X_2,A_1,A_2,T_M]
+\sim
+f_3(X_2,A_1,A_2,T_M;\theta_3).
+\]</span></p>
+<ul>
+<li>Overall survival is</li>
+</ul>
+<p><span class="math display">\[
+T_A=
+\begin{cases}
+T_1, &amp; \text{death before second-line therapy},\\[4pt]
+t_2+T_2, &amp; t_2 \text{is the decision time of second-line therapy}.
+\end{cases}
+\]</span></p>
+<ul>
+<li>With right censoring time <span class="math inline">\(C\)</span>, <strong>observed rewards</strong> are:</li>
+</ul>
+<p><span class="math display">\[
+R_1=T_1\wedge C, \quad R_2=T_2\wedge(C-t_2).
+\]</span></p>
+</section>
+<section id="clinical-reinforcement-trial-8" class="slide level2">
+<h2>17.3. Clinical Reinforcement Trial</h2>
+<h3 id="case-study-2-advanced-nsclc-trial-2">Case Study 2: Advanced NSCLC Trial</h3>
+<ul>
+<li>The observed training data: <span class="math inline">\(\{X_1,A_1, T_A\wedge C\wedge t_2, X_2,A_2, T_2\wedge(C-t_2)\}.\)</span></li>
+</ul>
+<ol type="1">
+<li>Initialize <span class="math inline">\(\widehat Q_3\equiv 0.\)</span> Then fit regression and find optimal decision rule at stage 2:</li>
+</ol>
+<p><span class="math display">\[
+Q_2(X_2,A_2,T_M)
+=
+T_2\wedge(C-t_2)
++
+\varepsilon_2
+\qquad
+\widehat d_2
+=
+\arg\max_{a_2,T_M}
+\widehat Q_2(X_2,a_2,T_M).
+\]</span></p>
+<ol start="2" type="1">
+<li>Regress the pseudo-outcome on the covariates to estimate the stage-1 Q-function:</li>
+</ol>
+<p><span class="math display">\[
+Q_1(X_1,A_1) \sim \widetilde Y_1
+=
+T_1\wedge C\wedge t_2
++
+I(T_1=t_2)
+\max_{a_2,T_M}
+\widehat Q_2(X_2,a_2,T_M).
+\]</span></p>
+<p><span class="math display">\[
+\widehat d_1
+=
+\arg\max_{a_1}
+\widehat Q_1(X_1,a_1).
+\]</span></p>
+<p>The book uses a censoring-adapted SVR to estimate the Q-functions <strong>for each decision point</strong>.</p>
+</section>
+<section id="clinical-reinforcement-trial-9" class="slide level2">
+<h2>17.3. Clinical Reinforcement Trial</h2>
+<h3 id="case-study-2-advanced-nsclc-trial-3">Case Study 2: Advanced NSCLC Trial</h3>
+<ul>
+<li><p>The <span class="math inline">\(\widehat d\)</span> was compared with fixed two-line treatment/timing combined trials.</p></li>
+<li><p><span class="math inline">\(\mathbb{A}_1 = \{A_1, A_2\}\)</span> and <span class="math inline">\(\mathbb{A}_2 = \{A_3, A_4\}\)</span></p></li>
+<li><p>Treatment timing <span class="math inline">\(T_m\)</span> was reduced to three categories:</p>
+<p>Immediate(1), Intermediate(2), and Delayed(3)</p></li>
+</ul>
+<div class="center">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/Figure_17.5.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
+</figure>
 </div>
-<p><strong>Important</strong></p>
 </div>
-<div class="callout-content">
-<p>This example combines discrete treatment choice, continuous treatment timing, patient heterogeneity, and right censoring within one Q-learning problem.</p>
+</section>
+<section id="clinical-reinforcement-trial-10" class="slide level2">
+<h2>17.3. Clinical Reinforcement Trial</h2>
+<h3 id="case-study-2-advanced-nsclc-trial-4">Case Study 2: Advanced NSCLC Trial</h3>
+<div class="center">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/Figure_17.6.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
+</figure>
 </div>
 </div>
-</div>
+<ul>
+<li>The best fixed regimen mean survival is 11.29 months, while the Q-learning individualized regimen is 17.48 months.</li>
+</ul>
 
 
 </section>
