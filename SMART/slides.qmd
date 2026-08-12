@@ -3721,8 +3721,7 @@ $$
   a_t=d_t(\bar x_t,\bar a_{t-1}).
   $$
 
-- Treatment decisions may adapt to
-
+ Treatment decisions may adapt to
   $$
   \text{baseline characteristics}
   +
@@ -3730,7 +3729,7 @@ $$
   +
   \text{time-varying biomarkers}.
   $$
-  
+
 2. **Delayed treatment effects**
 
 A treatment may have poor short-term reward but improve long-term outcome.
