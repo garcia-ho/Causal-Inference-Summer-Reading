@@ -1,0 +1,416 @@
+---
+pagetitle: "PKIDS | Dose and schedule finding"
+format:
+  revealjs:
+    html-math-method: mathml
+    theme: dracula
+    slide-number: true
+    controls: true
+    progress: true
+    title-slide: false
+    transition: fade
+    css: styles.css
+    footer: "PKIDS"
+    center: false
+---
+
+## PKIDS
+
+::: {.big-title}
+Finding a cancer drug’s dose and schedule
+:::
+
+> Use blood concentrations and early patient outcomes to choose a regimen in Phase I trials.
+
+<div style="height: 1em;"></div> 
+
+- **PKIDS** · Bayesian pharmacokinetics integrated dose-schedule finding
+
+<div style="height: 1em;"></div> 
+
+::: {.subtitle}
+Mengyi Lu, Ying Yuan & Suyu Liu · *Biostatistics* 26(1), kxae034 · Published online in 2024
+:::
+
+::: {.notes}
+Open with a clinical decision. A new oncology drug can be given in larger, less frequent doses or smaller, more frequent doses. Before moving to a larger trial, investigators must choose how much to give and when. The decision is made with limited patients, while the trial is still learning about benefit and harm.
+
+Source: Lu, Yuan & Liu, *A Bayesian pharmacokinetics integrated phase I–II design to optimize dose-schedule regimes*. [Paper](https://doi.org/10.1093/biostatistics/kxae034).
+:::
+
+## What does a dose-finding trial learn?
+
+| Observation | Meaning for one patient |
+|:--|:--|
+| **Pharmacokinetics (PK)** ( Endpoint $Z$) | Repeated blood samples show how drug concentration changes over time. |
+| **Toxicity** (Binary $Y_T$) | Did a protocol-defined adverse event occur during assessment? |
+| **Efficacy** (Binary $Y_E$) | Did the patient achieve a favorable response, such as tumor shrinkage? |
+
+<div style="height: 1em;"></div> 
+
+::: {.fragment}
+> PKIDS uses all three observations to update cohort assignments. 
+
+*Goal*: Identifing the acceptable dose and schedule with the best balance of efficacy and toxicity.
+:::
+
+::: {.notes}
+A cohort is a small group enrolled and assigned at a decision point. Phase I–II here combines safety and preliminary activity. The target is the optimal dose–schedule (ODS) among acceptable regimens. Clinical benefit can level off while toxicity continues to change, so a higher dose need not be more desirable. PK measurements inform a common exposure model across the candidate regimens. Source: Introduction and §2.
+:::
+
+## A Regimen: dose–schedule pair
+
+A 24-hour example, both regimens deliver **80 mg**. The schedule changes how that dose is divided.
+<div style="height: 0.6em;"></div> 
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+- **Total dose** $d$ is the amount given over the full window. Here, $d = 80$ mg.
+
+<div style="height: 0.6em;"></div> 
+
+- **Schedule** $s = (m, \tau)$ tells us how many times to give the drug and how far apart to space the doses.
+
+<div style="height: 0.6em;"></div> 
+- **Count** $m$ is the number of administrations. Each delivers $d/m$.
+
+<div style="height: 0.6em;"></div> 
+- **Interval** $\tau$ is the time between doses on the repeating schedule. 
+
+:::
+
+::: {.column width="55%"}
+
+![](figures/02_dose_schedule_pairs.svg){width="100%" fig-alt="Three total doses crossed with two schedules give six candidate regimens. At d₂ = 80 mg, schedule s₁ = (1, 24 h) gives 80 mg at hour 0. Schedule s₂ = (2, 12 h) gives 40 mg at hours 0 and 12. Hour 24 starts the next window."}
+
+:::
+
+::::
+
+::: {.notes}
+The grid crosses three total doses with two schedules, giving six candidate regimens. In general, J doses and K schedules give J × K pairs. The subscripts j and k identify the dose level and schedule. Read down the highlighted column to hold the total dose fixed at d₂ = 80 mg. On the once-daily schedule the next dose is due at hour 24, the start of the next window. On the twice-daily schedule the second dose falls at hour 12. Doses are ordered within a schedule. The schedules have no prespecified safety or efficacy ordering. These values illustrate the notation. Source: §2–2.1.
+:::
+
+
+
+
+
+
+## Modeling skeleton: How dose and timing enter the decision
+>  PK summarizes drug exposure, then predicts outcomes and utility
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+- Assumes a biological **pathway** from dose and schdule $(d,s) \rightarrow Z (PK) \rightarrow Y_T, Y_E$.
+
+<div style="height: 0.6em;"></div> 
+
+- The concentration profile $Z$ informs a regimen’s exposure, which **predicts** the probabilities of toxicity ($Y_T=1$) and response ($Y_E=1$).
+
+<div style="height: 0.6em;"></div> 
+
+- The joint outcome probabilities and clinical preferences determine each regimen’s expected **utility***.
+
+:::
+
+::: {.column width="55%"}
+
+![](figures/01_model_map.svg){width="100%" fig-alt="Dose and schedule determine concentration and AUC. Exposure feeds toxicity and efficacy models. Their joint distribution determines utility, and decision rules assign the next cohort."}
+
+:::
+
+::::
+
+::: {.notes}
+Read the first part as the assumed biological path: (dose, schedule) → concentration → clinical outcomes. Read the last part as a trial decision. The statistical factorization is [Z | d,s] × [Y_T,Y_E | Z]. The implementation represents the effect of the concentration profile by population AUC at the regimen. Two regimens with the same modeled AUC therefore have the same fitted marginal outcome probabilities under this specification. The mediation assumption is part of the model. Source: §2, eq. 2.1, and §2.2.
+:::
+
+
+
+## PK Model: What shapes a concentration curve?
+
+For patient $i$ at time point $t_{i\ell}$, the **Bayesian PK model** links the measured concentration $Z_{i\ell}$ at time $t_{i\ell}$ to the predicted curve $f$:
+
+$$
+\log Z_{i\ell}
+= \log f(t_{i\ell}\mid\phi,\psi_i,\delta_i,d_j,s_k) + \varepsilon_{i\ell}
+$$
+
+<div style="height: 0.6em;"></div> 
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+- **Absorption** ($\phi=\log k_a$) governs drug entry into plasma. 
+
+<div style="height: 0.5em;"></div> 
+
+- **Clearance** ($\psi_i=\log CL_i$) measures the volume of plasma cleared per unit time.
+
+<div style="height: 0.5em;"></div> 
+
+- **Volume** ($\delta_i=\log V_i$) converts drug amount to concentration. The elimination rate is $CL_i/V_i$.
+
+
+:::
+
+::: {.column width="57%"}
+
+![](figures/03_pk_compartment.svg){width="100%" fig-alt="Drug enters one plasma compartment by first-order absorption and leaves by first-order elimination. Repeated samples measure plasma concentration with error."}
+
+:::
+
+::::
+
+::: {.notes}
+The one-compartment model assumes steady-state sampling and first-order absorption and elimination. First order means that the amount entering or leaving per unit time is proportional to the amount currently available in the source compartment. The observed log concentration equals the log fitted curve plus Normal measurement error. The model uses φ = log k_a, ψ_i = log CL_i and δ_i = log V_i. Individual log clearance and log volume vary around population means μ₁ and μ₂. The authors set bioavailability F to 1. Source: §2.1, eqs. 2.2–2.4.
+:::
+
+## PK Model: AUC measures cumulative exposure
+> One-number summary of the concentration curve over a dosing window
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+- For regimen $(d_j,s_k)$, evaluate the same PK curve at the population **means of log clearance $\mu_1$ and log volume $\mu_2$** :
+
+$$f_{jk}(t)=f(t\mid\phi,\mu_1,\mu_2,d_j,s_k)$$
+
+<div style="height: 1em;"></div> 
+
+- The **area under this curve (AUC)** measures cumulative exposure over the dosing window $T_k=m_k\tau_k.$ .
+
+$$\mathrm{AUC}_{jk}=\int_0^{T_k} f_{jk}(t)$$
+
+:::
+
+::: {.column width="57%"}
+
+![](figures/04_auc_area.svg){width="100%" fig-alt="A blue concentration curve over 24 hours with teal shading to the zero baseline, an AUC of 20 mg hours per liter, and point observations."}
+
+:::
+
+::::
+
+::: {.notes}
+The horizontal axis is time and the vertical axis is concentration. A high but brief peak can contribute less exposure than a lower sustained concentration. Here m=1, τ=24 h, d=80 mg, F=1, k_a=0.8/h, CL=4 L/h and V=40 L. The curve is the steady-state profile over one dosing interval. At steady state the trough is positive at hour zero. For this one-interval example, AUC = Fd/CL = 20 mg·h/L. The points illustrate sparse measurements; the shaded area is under the fitted population curve. Source: §2.1, eqs. 2.8–2.9.
+:::
+
+## PK Model: From sparse samples to an AUC for every regimen
+
+> Sample size is small in Phase I trials
+
+<div style="height: 0.6em;"></div> 
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+- At a posterior draw, use the **population PK parameters** $(\phi,\mu_1,\mu_2)$ to predict a concentration curve $f_{jk}(t)$ for each candidate pair $(d_j,s_k)$.
+
+<div style="height: 0.5em;"></div> 
+
+- Integrate each curve over its dosing window. The $\mathrm{AUC}_{jk}$ provides **one exposure predictor per regimen**.
+
+
+:::
+
+::: {.column width="57%"}
+
+![](figures/05_auc_workflow.svg){width="100%" fig-alt="Repeated concentration measurements inform the hierarchical PK fit. A population parameter draw generates a curve for each regimen. Integrating each curve yields its AUC."}
+
+:::
+
+::::
+
+::: {.notes}
+Why use a model? Each patient contributes only a few samples at selected times. Fitting the PK model uses information across patients and predicts concentration between measurements and at candidate regimens. The paper calls the result population average AUC and defines it by evaluating f at population parameters φ, μ₁, μ₂ and integrating. This is a regimen-level predictor. They center and scale the AUC input for the logistic regressions. Source: §2.1, eqs. 2.8–2.9, and §2.2.
+:::
+
+## Toxicity & Efficacy Model: Joint distribution of 2 outcomes
+
+> Our goal is balancing toxicity and efficacy to maximize expected utility
+
+:::: {.columns}
+
+::: {.column width="42%"}
+
+<div style="height: 0.5em;"></div> 
+
+$x_{jk}$ is the scaled AUC of regimen $(d_j,s_k)$.
+
+- **Toxicity** has a linear exposure effect on the log-odds scale.
+
+$$\operatorname{logit}(p_{T,jk})=\beta_0+\beta_1 x_{jk}.$$
+
+- **Efficacy** plateaus at exposure $\alpha_2$.
+
+$$\operatorname{logit}(p_{E,jk})=\alpha_0+\alpha_1\min(x_{jk},\alpha_2).$$
+
+:::
+
+::: {.column width="58%"}
+
+![](figures/06_outcome_models.svg){width="100%" fig-alt="Two illustrative marginal curves share an AUC axis. Efficacy levels off at its change point. A Gumbel association model combines the marginal probabilities into four joint cells."}
+
+:::
+
+::::
+<div style="height: -1em;"></div> 
+> **Gumbel model**: links the two rates and estimate all four joint probabilities.
+
+$$\pi_{a,b}(j,k)=\Pr(Y_{E,jk}=a,\;Y_{T,jk}=b),\qquad a,b\in\{0,1\}.$$
+
+
+::: {.notes}
+For a statistics audience, the linear predictors are β₀+β₁x and α₀+α₁min(x,α₂), where x is the scaled AUC. Increasing curves illustrate positive slopes; the fitted slopes are not constrained to be positive. The binary Gumbel association model preserves both margins. γ=0 gives independence, and γ>0 allows positive association. MCMC updates β, α including α₂, and γ jointly with the PK parameters. Source: §2.2, eqs. 2.10–2.11.
+
+In the worked utility example, the response and toxicity rates are 0.50 and 0.25. Independence would give a probability of $0.50\times0.25=0.125$ for both events. The example instead assigns 0.15 to both events, leaving $0.50-0.15=0.35$ for response without toxicity. For a fixed regimen, write the marginal probabilities as $p_E$ and $p_T$. Equation 2.11 gives
+
+$$\pi_{1,1}=p_Ep_T+p_E(1-p_E)p_T(1-p_T)\tanh(\gamma/2).$$
+:::
+
+## Gibbs sampling: updates one joint posterior
+
+> Joint model of PK and clinical outcomes gives a posterior for every regimen
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+- The likelihood combines a **PK factor** with a **joint clinical factor**.
+
+<div style="height: 0.5em;"></div> 
+
+- **ARMS** supplies adaptive rejection Metropolis sampling for the conditional draws.
+
+<div style="height: 0.5em;"></div> 
+
+- Each retained draw gives an AUC, four joint probabilities, and a **utility** for every regimen.
+
+:::
+
+::: {.column width="60%"}
+
+![](figures/07_gibbs_arms.svg){width="100%" fig-alt="One posterior combines the PK factor and a Gumbel joint clinical factor. Conditional draws update population and individual PK parameters, marginal regression parameters, and dependence."}
+
+:::
+
+::::
+
+
+
+## Clinician-assigned utility: From 4 outcomes to 1 utility score
+
+> A clinician friendly summary of the joint outcome probabilities
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+- **$\rho_{ab}$ is assigned.** Clinicians elicites a score for each outcome $(Y_E=a,Y_T=b)$ from 0 to 100.
+
+<div style="height: 0.5em;"></div> 
+
+- **$\pi_{ab}(j,k)$ is estimated.** The posterior mean of that outcome under pair $(d_j,s_k)$. 
+
+<div style="height: 0.5em;"></div> 
+
+Multiply each score by its cell probability and add. 
+
+:::
+
+::: {.column width="57%"}
+
+![](figures/08_utility_table.svg){width="100%" fig-alt="The four joint outcomes carry clinical scores 35, 0, 100 and 60, weighted by example probabilities 0.40, 0.10, 0.35 and 0.15. The expected utility is 58."}
+
+:::
+
+::::
+
+::: {.notes}
+The first index is efficacy and the second is toxicity. The anchors are response without toxicity (100) and toxicity without response (0). The trial’s clinicians valued response with toxicity at 60 and neither endpoint at 35. Those scores are fixed across regimens. The posterior mean cell probabilities shown are hypothetical for a single regimen, and sum to one. They imply a 50% response rate and a 25% toxicity rate. Thus U-hat = 35(.40) + 0(.10) + 100(.35) + 60(.15) = 14 + 0 + 35 + 9 = 58. If interim observations change the probabilities, the expected utility changes under the same preferences. Source: §2.4, eqs. 2.13–2.14.
+:::
+
+## Dose Assignment in the trial: Admissible and exploration sets
+
+> PKIDS adaptively assigns a regimen to the next cohort.
+
+ - Calculate the posterior probabilities of acceptable toxicity and efficacy for each regimen:
+
+$$S_{jk}=\Pr(p_{T,jk}<0.30\mid D), \qquad E_{jk}=\Pr(p_{E,jk}>0.30\mid D).$$
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+- **Admissible set $\mathcal A$**: 
+  
+  Regimens that pass both criteria.
+
+$$\mathcal A=\{(d_j,s_k): S_{jk}>0.05,\ E_{jk}>0.05\}.$$
+
+<div style="height: 0.8em;"></div> 
+
+
+- **Exploration set $\mathcal H$**. 
+
+  Let $h_k$ index the highest dose tried on schedule $k$.
+  
+$$\mathcal H=\{(d_{h_k},s_k): S_{h_k,k}>p_S^*,\ h_k<J\}.$$
+
+:::
+
+::: {.column width="57%"}
+
+![](figures/09_admissible_exploration.svg){width="100%" fig-alt="Illustrative grid distinguishes admissible pairs, the highest tried dose that qualifies for escalation, and the next dose targeted for exploration."}
+
+
+:::
+
+::::
+
+
+
+##  Dose Assignment in the trial:  Algorithm for adaptive allocation
+
+<div style="height: 0.8em;"></div> 
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+- **Start**:
+  
+  Randomize one cohort at the lowest dose on every schedule.
+
+<div style="height: 0.5em;"></div> 
+
+- **At each interim:**
+  
+  Stop if $\mathcal A$ is empty. 
+  
+  Otherwise prioritize one-step exploration when $\mathcal H$ is nonempty. 
+  
+  - *Within the chosen pool, randomize in proportion to posterior mean utility*.
+
+<div style="height: 0.5em;"></div> 
+
+
+:::
+
+::: {.column width="60%"}
+
+![](figures/10_trial_algorithm.svg){width="100%" fig-alt="Vertical algorithm from balanced starting allocation to posterior updating, safety and futility stopping, exploration or admissible allocation, and final selection."}
+
+:::
+
+- **Reach the sample limit**: select the admissible pair with the highest posterior mean utility.
+
+::::

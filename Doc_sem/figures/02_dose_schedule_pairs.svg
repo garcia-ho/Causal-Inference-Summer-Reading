@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="840" height="550" viewBox="0 0 840 550" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Dose levels and schedules over 24 hours</title>
+  <desc id="figure-description">Three dose levels crossed with two schedules give six regimens. At d₂ = 80 mg, s₁ gives one 80 mg dose every 24 hours. Under s₂, two 40 mg doses are given 12 hours apart.</desc>
+  <defs>
+    <marker id="head-526D7C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#526D7C"/>
+    </marker>
+    <marker id="head-174EA9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#174EA9"/>
+    </marker>
+    <marker id="head-006E62" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#006E62"/>
+    </marker>
+    <marker id="head-A83C21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#A83C21"/>
+    </marker>
+    <marker id="head-5B3B9D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5B3B9D"/>
+    </marker>
+    <marker id="head-865600" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#865600"/>
+    </marker>
+    <marker id="head-142D47" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#142D47"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="550" rx="0" fill="#FAFCFB" stroke="none" stroke-width="1.7"/>
+  <text x="25" y="39" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#142D47" text-anchor="start">Three total doses × two schedules</text>
+  <text x="320" y="90" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#174EA9" text-anchor="middle">d₁ = 40 mg</text>
+  <text x="523" y="90" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#174EA9" text-anchor="middle">d₂ = 80 mg</text>
+  <text x="726" y="90" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#174EA9" text-anchor="middle">d₃ = 120 mg</text>
+  <text x="26" y="149" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#142D47" text-anchor="start">s₁ = (1, 24 h)</text>
+  <rect x="233" y="111" width="177" height="55" rx="8" fill="#EEF3F3" stroke="none" stroke-width="1.7"/>
+  <text x="322" y="146" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#142D47" text-anchor="middle">40 mg × 1</text>
+  <rect x="436" y="111" width="177" height="55" rx="8" fill="#D9F5EB" stroke="#006E62" stroke-width="1.7"/>
+  <text x="525" y="146" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#006E62" text-anchor="middle">80 mg × 1</text>
+  <rect x="639" y="111" width="177" height="55" rx="8" fill="#EEF3F3" stroke="none" stroke-width="1.7"/>
+  <text x="728" y="146" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#142D47" text-anchor="middle">120 mg × 1</text>
+  <text x="26" y="223" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#142D47" text-anchor="start">s₂ = (2, 12 h)</text>
+  <rect x="233" y="185" width="177" height="55" rx="8" fill="#EEF3F3" stroke="none" stroke-width="1.7"/>
+  <text x="322" y="220" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#142D47" text-anchor="middle">20 mg × 2</text>
+  <rect x="436" y="185" width="177" height="55" rx="8" fill="#D9F5EB" stroke="#006E62" stroke-width="1.7"/>
+  <text x="525" y="220" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#006E62" text-anchor="middle">40 mg × 2</text>
+  <rect x="639" y="185" width="177" height="55" rx="8" fill="#EEF3F3" stroke="none" stroke-width="1.7"/>
+  <text x="728" y="220" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#142D47" text-anchor="middle">60 mg × 2</text>
+  <path d="M25 271 H815" fill="none" stroke="#CBDADB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="25" y="309" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#142D47" text-anchor="start">Two schedules at d₂ = 80 mg</text>
+  <text x="26" y="373" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#142D47" text-anchor="start">s₁   ·   m = 1</text>
+  <text x="26" y="399" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#415C70" text-anchor="start">τ = 24 h</text>
+  <path d="M240 377 H773" fill="none" stroke="#CBDADB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M240.0 372 v10" fill="none" stroke="#415C70" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M506.5 372 v10" fill="none" stroke="#415C70" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M773.0 372 v10" fill="none" stroke="#415C70" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="240.0" cy="377" r="8" fill="#006E62" stroke="none" stroke-width="2"/>
+  <text x="242.0" y="362" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#006E62" text-anchor="middle">80 mg</text>
+  <text x="26" y="466" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#142D47" text-anchor="start">s₂   ·   m = 2</text>
+  <text x="26" y="492" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#415C70" text-anchor="start">τ = 12 h</text>
+  <path d="M240 470 H773" fill="none" stroke="#CBDADB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M240.0 465 v10" fill="none" stroke="#415C70" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M506.5 465 v10" fill="none" stroke="#415C70" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M773.0 465 v10" fill="none" stroke="#415C70" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="240.0" cy="470" r="8" fill="#006E62" stroke="none" stroke-width="2"/>
+  <text x="242.0" y="455" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#006E62" text-anchor="middle">40 mg</text>
+  <circle cx="506.5" cy="470" r="8" fill="#006E62" stroke="none" stroke-width="2"/>
+  <text x="508.5" y="455" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#006E62" text-anchor="middle">40 mg</text>
+  <text x="240.0" y="515" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#415C70" text-anchor="middle">0 h</text>
+  <text x="506.5" y="515" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#415C70" text-anchor="middle">12 h</text>
+  <text x="773.0" y="515" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#415C70" text-anchor="middle">24 h</text>
+</svg>

@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="840" height="550" viewBox="0 0 840 550" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Admissibility and one-step exploration</title>
+  <desc id="figure-description">Shaded cells pass safety and efficacy screening. Schedule 1 has a qualified highest-tried dose at d2 and can explore d3. Schedule 2 has a highest-tried dose at d1 that fails the separate escalation safety cutoff.</desc>
+  <defs>
+    <marker id="head-526D7C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#526D7C"/>
+    </marker>
+    <marker id="head-174EA9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#174EA9"/>
+    </marker>
+    <marker id="head-006E62" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#006E62"/>
+    </marker>
+    <marker id="head-A83C21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#A83C21"/>
+    </marker>
+    <marker id="head-5B3B9D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5B3B9D"/>
+    </marker>
+    <marker id="head-865600" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#865600"/>
+    </marker>
+    <marker id="head-142D47" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#142D47"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="550" rx="0" fill="#FAFCFB" stroke="none" stroke-width="1.7"/>
+  <text x="26" y="43" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#142D47" text-anchor="start">An illustrative interim decision</text>
+  <text x="26" y="82" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#415C70" text-anchor="start">Green cells pass both admissibility screens (A).</text>
+  <text x="273.0" y="140" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#142D47" text-anchor="middle">Dose 1</text>
+  <text x="494.0" y="140" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#142D47" text-anchor="middle">Dose 2</text>
+  <text x="716.0" y="140" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#142D47" text-anchor="middle">Dose 3</text>
+  <text x="25" y="213" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#142D47" text-anchor="start">Schedule 1</text>
+  <text x="25" y="329" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#142D47" text-anchor="start">Schedule 2</text>
+  <rect x="181" y="165" width="184" height="81" rx="10" fill="#D9F5EB" stroke="#006E62" stroke-width="1.7"/>
+  <text x="273.0" y="200" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#006E62" text-anchor="middle">Tried</text>
+  <text x="273.0" y="226" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="450" fill="#142D47" text-anchor="middle">Admissible</text>
+  <rect x="402" y="165" width="184" height="81" rx="10" fill="#D9F5EB" stroke="#174EA9" stroke-width="3.8"/>
+  <text x="494.0" y="200" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#174EA9" text-anchor="middle">Highest tried</text>
+  <text x="494.0" y="226" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="450" fill="#142D47" text-anchor="middle">Qualifies for H</text>
+  <rect x="624" y="165" width="184" height="81" rx="10" fill="#D9F5EB" stroke="#006E62" stroke-width="1.7"/>
+  <text x="716.0" y="200" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#006E62" text-anchor="middle">Next higher</text>
+  <text x="716.0" y="226" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="450" fill="#142D47" text-anchor="middle">Explore here</text>
+  <rect x="181" y="281" width="184" height="81" rx="10" fill="#D9F5EB" stroke="#006E62" stroke-width="1.7"/>
+  <text x="273.0" y="316" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#006E62" text-anchor="middle">Highest tried</text>
+  <text x="273.0" y="342" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="450" fill="#142D47" text-anchor="middle">Hold here</text>
+  <rect x="402" y="281" width="184" height="81" rx="10" fill="#D9F5EB" stroke="#006E62" stroke-width="1.7"/>
+  <text x="494.0" y="316" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#006E62" text-anchor="middle">Untried</text>
+  <text x="494.0" y="342" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="450" fill="#142D47" text-anchor="middle">Admissible</text>
+  <rect x="624" y="281" width="184" height="81" rx="10" fill="#EEF3F3" stroke="#CBDADB" stroke-width="1.7"/>
+  <text x="716.0" y="316" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#415C70" text-anchor="middle">Untried</text>
+  <text x="716.0" y="342" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="450" fill="#142D47" text-anchor="middle">Fails a screen</text>
+  <path d="M590 205 L619 205" fill="none" stroke="#174EA9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-174EA9)"/>
+  <path d="M25 391 H812" fill="none" stroke="#CBDADB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="26" y="430" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#174EA9" text-anchor="start">Schedule 1</text>
+  <text x="185" y="430" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="450" fill="#142D47" text-anchor="start">Dose 2 clears the escalation safety cutoff → open dose 3.</text>
+  <text x="26" y="477" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#415C70" text-anchor="start">Schedule 2</text>
+  <text x="185" y="477" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="450" fill="#142D47" text-anchor="start">Dose 1 falls short of that cutoff → hold escalation.</text>
+</svg>

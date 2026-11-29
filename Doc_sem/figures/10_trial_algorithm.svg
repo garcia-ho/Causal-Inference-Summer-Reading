@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="900" height="635" viewBox="0 0 900 635" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Adaptive dose–schedule finding</title>
+  <desc id="figure-description">Start each schedule at its lowest dose. Refit after each cohort. Stop if no regimen is admissible. Select the admissible utility maximizer at the sample limit. Otherwise prioritize eligible next-higher candidates and randomize proportional to utility.</desc>
+  <defs>
+    <marker id="head-526D7C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#526D7C"/>
+    </marker>
+    <marker id="head-174EA9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#174EA9"/>
+    </marker>
+    <marker id="head-006E62" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#006E62"/>
+    </marker>
+    <marker id="head-A83C21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#A83C21"/>
+    </marker>
+    <marker id="head-5B3B9D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5B3B9D"/>
+    </marker>
+    <marker id="head-865600" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#865600"/>
+    </marker>
+    <marker id="head-142D47" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#142D47"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="635" rx="0" fill="#FAFCFB" stroke="none" stroke-width="1.7"/>
+  <g id="start">
+    <rect x="163" y="12" width="520" height="56" rx="12" fill="#E4EEFF" stroke="none" stroke-width="1.7"/>
+    <text x="423.0" y="46.72" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#174EA9" text-anchor="middle">One cohort at the lowest dose on each schedule</text>
+  </g>
+  <path d="M423 71 L423 87" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <g id="update">
+    <rect x="163" y="91" width="520" height="57" rx="12" fill="#D9F5EB" stroke="none" stroke-width="1.7"/>
+    <text x="423.0" y="126.54" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#006E62" text-anchor="middle">Update the posterior, utilities, A and H</text>
+  </g>
+  <path d="M423 151 L423 174" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <g id="screen">
+    <rect x="194" y="179" width="459" height="53" rx="12" fill="#EEF3F3" stroke="none" stroke-width="1.7"/>
+    <text x="423.5" y="212.54" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#142D47" text-anchor="middle">Is the admissible set A empty?</text>
+  </g>
+  <path d="M656 205 H695" fill="none" stroke="#A83C21" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-A83C21)"/>
+  <text x="675" y="193" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="650" fill="#A83C21" text-anchor="middle">Yes</text>
+  <g id="stop">
+    <rect x="700" y="174" width="184" height="65" rx="12" fill="#FFE9DE" stroke="none" stroke-width="1.7"/>
+    <text x="792.0" y="198.22" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#A83C21" text-anchor="middle">Stop</text>
+    <text x="792.0" y="228.22" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="450" fill="#142D47" text-anchor="middle">No optimal regimen</text>
+  </g>
+  <path d="M423 234 L423 262" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <text x="436" y="255" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="650" fill="#415C70" text-anchor="start">No</text>
+  <g id="limit">
+    <rect x="194" y="267" width="459" height="53" rx="12" fill="#EEF3F3" stroke="none" stroke-width="1.7"/>
+    <text x="423.5" y="300.54" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#142D47" text-anchor="middle">At the maximum sample size?</text>
+  </g>
+  <path d="M656 293 H695" fill="none" stroke="#006E62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-006E62)"/>
+  <text x="675" y="281" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="650" fill="#006E62" text-anchor="middle">Yes</text>
+  <g id="recommend">
+    <rect x="700" y="258" width="184" height="73" rx="12" fill="#D9F5EB" stroke="none" stroke-width="1.7"/>
+    <text x="792.0" y="285.58" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#006E62" text-anchor="middle">Recommend</text>
+    <text x="792.0" y="315.58" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="450" fill="#142D47" text-anchor="middle">Highest utility in A</text>
+  </g>
+  <path d="M423 323 L423 347" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <text x="436" y="343" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="650" fill="#415C70" text-anchor="start">No</text>
+  <g id="explore">
+    <rect x="194" y="351" width="459" height="53" rx="12" fill="#EEE8FD" stroke="none" stroke-width="1.7"/>
+    <text x="423.5" y="383.9" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#5B3B9D" text-anchor="middle">Can any schedule escalate (H nonempty)?</text>
+  </g>
+  <path d="M423 407 V426 H245 V449" fill="none" stroke="#5B3B9D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-5B3B9D)"/>
+  <path d="M423 426 H625 V449" fill="none" stroke="#5B3B9D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-5B3B9D)"/>
+  <text x="291" y="420" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="650" fill="#5B3B9D" text-anchor="start">Yes</text>
+  <text x="539" y="420" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="650" fill="#5B3B9D" text-anchor="start">No</text>
+  <g id="escalation-pool">
+    <rect x="82" y="453" width="326" height="69" rx="12" fill="#E4EEFF" stroke="none" stroke-width="1.7"/>
+    <text x="245.0" y="479.22" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#174EA9" text-anchor="middle">Use next-higher doses</text>
+    <text x="245.0" y="509.22" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="450" fill="#142D47" text-anchor="middle">on qualifying schedules</text>
+  </g>
+  <g id="admissible-pool">
+    <rect x="457" y="453" width="338" height="69" rx="12" fill="#EEF3F3" stroke="none" stroke-width="1.7"/>
+    <text x="626.0" y="478.9" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142D47" text-anchor="middle">Use admissible regimens</text>
+    <text x="626.0" y="508.9" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="450" fill="#142D47" text-anchor="middle">Respect the no-skipping rule</text>
+  </g>
+  <path d="M245 524 V541 H423 V553" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <path d="M626 524 V541 H423" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="randomize">
+    <rect x="137" y="557" width="574" height="61" rx="12" fill="#FFF0BE" stroke="none" stroke-width="1.7"/>
+    <text x="424.0" y="594.54" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#865600" text-anchor="middle">Randomize by utility and treat the next cohort</text>
+  </g>
+  <path d="M134 587 H49 V120 H158" fill="none" stroke="#006E62" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-006E62)"/>
+  <text x="33" y="366" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#006E62" text-anchor="middle" transform="rotate(-90 33 366)">Next interim</text>
+</svg>

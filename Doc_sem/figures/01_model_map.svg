@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="840" height="550" viewBox="0 0 840 550" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">From dose and timing to a trial decision</title>
+  <desc id="figure-description">The assumed pharmacologic path runs from assigned regimen through the concentration profile and AUC to two clinical outcomes. Their joint distribution and clinical scores drive decisions.</desc>
+  <defs>
+    <marker id="head-526D7C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#526D7C"/>
+    </marker>
+    <marker id="head-174EA9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#174EA9"/>
+    </marker>
+    <marker id="head-006E62" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#006E62"/>
+    </marker>
+    <marker id="head-A83C21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#A83C21"/>
+    </marker>
+    <marker id="head-5B3B9D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5B3B9D"/>
+    </marker>
+    <marker id="head-865600" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#865600"/>
+    </marker>
+    <marker id="head-142D47" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#142D47"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="550" rx="0" fill="#FAFCFB" stroke="none" stroke-width="1.7"/>
+  <g id="regimen">
+    <rect x="25" y="33" width="282" height="83" rx="12" fill="#E4EEFF" stroke="none" stroke-width="1.7"/>
+    <text x="166.0" y="67.5" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#174EA9" text-anchor="middle">Dose and schedule</text>
+    <text x="166.0" y="97.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="450" fill="#142D47" text-anchor="middle">Assigned regimen (d, s)</text>
+  </g>
+  <g id="exposure">
+    <rect x="411" y="33" width="401" height="83" rx="12" fill="#D9F5EB" stroke="none" stroke-width="1.7"/>
+    <text x="611.5" y="67.5" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#006E62" text-anchor="middle">Concentration profile Z(t)</text>
+    <text x="611.5" y="97.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="450" fill="#142D47" text-anchor="middle">Summarize exposure by AUC</text>
+  </g>
+  <path d="M310 75 L407 75" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <path d="M611 120 V146 H222 V169" fill="none" stroke="#006E62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-006E62)"/>
+  <path d="M611 145 V169" fill="none" stroke="#006E62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-006E62)"/>
+  <g id="toxicity">
+    <rect x="62" y="176" width="320" height="75" rx="12" fill="#FFE9DE" stroke="none" stroke-width="1.7"/>
+    <text x="222.0" y="206.5" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#A83C21" text-anchor="middle">Toxicity  Y<tspan dy="5.75" font-size="18.2">T</tspan><tspan dy="-5.75">​</tspan></text>
+    <text x="222.0" y="236.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="450" fill="#142D47" text-anchor="middle">Did an adverse event occur?</text>
+  </g>
+  <g id="efficacy">
+    <rect x="452" y="176" width="324" height="75" rx="12" fill="#D9F5EB" stroke="none" stroke-width="1.7"/>
+    <text x="614.0" y="206.5" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#006E62" text-anchor="middle">Efficacy  Y<tspan dy="5.75" font-size="18.2">E</tspan><tspan dy="-5.75">​</tspan></text>
+    <text x="614.0" y="236.5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="450" fill="#142D47" text-anchor="middle">Did the patient respond?</text>
+  </g>
+  <path d="M222 256 V280 H410 V302" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <path d="M614 256 V280 H410" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="joint">
+    <rect x="185" y="308" width="450" height="68" rx="12" fill="#EEE8FD" stroke="none" stroke-width="1.7"/>
+    <text x="410.0" y="349.04" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#5B3B9D" text-anchor="middle">Joint probabilities of the four outcomes</text>
+  </g>
+  <path d="M410 379 L410 402" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <g id="utility">
+    <rect x="210" y="407" width="400" height="58" rx="12" fill="#FFF0BE" stroke="none" stroke-width="1.7"/>
+    <text x="410.0" y="443.36" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#865600" text-anchor="middle">Expected utility of each regimen</text>
+  </g>
+  <path d="M410 469 V488" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <text x="410" y="521" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#142D47" text-anchor="middle">Apply eligibility rules and assign the next cohort</text>
+</svg>

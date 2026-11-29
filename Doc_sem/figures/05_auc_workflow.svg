@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="840" height="550" viewBox="0 0 840 550" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">From concentration measurements to a candidate regimen’s AUC</title>
+  <desc id="figure-description">Observed data from patients inform the joint posterior. A population PK draw generates candidate-specific predicted curves and corresponding AUCs.</desc>
+  <defs>
+    <marker id="head-526D7C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#526D7C"/>
+    </marker>
+    <marker id="head-174EA9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#174EA9"/>
+    </marker>
+    <marker id="head-006E62" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#006E62"/>
+    </marker>
+    <marker id="head-A83C21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#A83C21"/>
+    </marker>
+    <marker id="head-5B3B9D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5B3B9D"/>
+    </marker>
+    <marker id="head-865600" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#865600"/>
+    </marker>
+    <marker id="head-142D47" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#142D47"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="550" rx="0" fill="#FAFCFB" stroke="none" stroke-width="1.7"/>
+  <g id="samples">
+    <rect x="58" y="41" width="723" height="76" rx="12" fill="#E4EEFF" stroke="none" stroke-width="1.7"/>
+    <text x="419.5" y="72.32" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#174EA9" text-anchor="middle">Repeated concentration measurements</text>
+    <text x="419.5" y="102.32" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="450" fill="#142D47" text-anchor="middle">Each patient contributes a short series of blood samples.</text>
+  </g>
+  <path d="M420 121 L420 154" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <g id="params">
+    <rect x="58" y="159" width="723" height="82" rx="12" fill="#EEE8FD" stroke="none" stroke-width="1.7"/>
+    <text x="419.5" y="193.0" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#5B3B9D" text-anchor="middle">Fit the PK model and take a population draw</text>
+    <text x="419.5" y="223.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="middle">Log PK parameters describe absorption (φ), clearance (μ₁) and volume (μ₂).</text>
+  </g>
+  <path d="M420 246 V275 H222 V301" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <path d="M420 275 H616 V301" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <g id="curves1">
+    <rect x="40" y="307" width="365" height="91" rx="12" fill="#D9F5EB" stroke="none" stroke-width="1.7"/>
+    <text x="222.5" y="345.5" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#006E62" text-anchor="middle">Predict curve fⱼ₁(t)</text>
+    <text x="222.5" y="375.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="middle">Use dose dⱼ and schedule s₁.</text>
+  </g>
+  <g id="curves2">
+    <rect x="435" y="307" width="365" height="91" rx="12" fill="#D9F5EB" stroke="none" stroke-width="1.7"/>
+    <text x="617.5" y="345.5" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#006E62" text-anchor="middle">Predict curve fⱼ₂(t)</text>
+    <text x="617.5" y="375.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="middle">Use dose dⱼ and schedule s₂.</text>
+  </g>
+  <path d="M222 402 L222 439" fill="none" stroke="#006E62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-006E62)"/>
+  <path d="M617 402 L617 439" fill="none" stroke="#006E62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-006E62)"/>
+  <g id="auc1">
+    <rect x="63" y="445" width="318" height="62" rx="12" fill="#FFF0BE" stroke="none" stroke-width="1.7"/>
+    <text x="222.0" y="483.68" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#865600" text-anchor="middle">Integrate → AUCⱼ₁</text>
+  </g>
+  <g id="auc2">
+    <rect x="459" y="445" width="318" height="62" rx="12" fill="#FFF0BE" stroke="none" stroke-width="1.7"/>
+    <text x="618.0" y="483.68" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#865600" text-anchor="middle">Integrate → AUCⱼ₂</text>
+  </g>
+</svg>

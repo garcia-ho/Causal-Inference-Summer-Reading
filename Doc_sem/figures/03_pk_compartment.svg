@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="840" height="550" viewBox="0 0 840 550" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">One-compartment pharmacokinetics</title>
+  <desc id="figure-description">First-order absorption moves drug into plasma. Apparent volume converts amount to concentration. Clearance removes drug from plasma. Patient-specific clearance and volume create variation.</desc>
+  <defs>
+    <marker id="head-526D7C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#526D7C"/>
+    </marker>
+    <marker id="head-174EA9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#174EA9"/>
+    </marker>
+    <marker id="head-006E62" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#006E62"/>
+    </marker>
+    <marker id="head-A83C21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#A83C21"/>
+    </marker>
+    <marker id="head-5B3B9D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5B3B9D"/>
+    </marker>
+    <marker id="head-865600" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#865600"/>
+    </marker>
+    <marker id="head-142D47" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#142D47"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="550" rx="0" fill="#FAFCFB" stroke="none" stroke-width="1.7"/>
+  <text x="28" y="48" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#142D47" text-anchor="start">After each administration</text>
+  <g id="input">
+    <rect x="30" y="114" width="202" height="112" rx="12" fill="#E4EEFF" stroke="none" stroke-width="1.7"/>
+    <text x="131.0" y="162.68" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#174EA9" text-anchor="middle">Dose enters</text>
+    <text x="131.0" y="192.68" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="450" fill="#142D47" text-anchor="middle">absorption site</text>
+  </g>
+  <g id="plasma">
+    <rect x="344" y="100" width="266" height="141" rx="12" fill="#D9F5EB" stroke="none" stroke-width="1.7"/>
+    <text x="477.0" y="147.86" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#006E62" text-anchor="middle">Plasma compartment</text>
+    <text x="477.0" y="177.86" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="middle">Volume Vᵢ relates amount</text>
+    <text x="477.0" y="207.86" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="middle">to concentration.</text>
+  </g>
+  <g id="removed">
+    <rect x="682" y="117" width="138" height="108" rx="12" fill="#FFE9DE" stroke="none" stroke-width="1.7"/>
+    <text x="751.0" y="163.68" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#A83C21" text-anchor="middle">Drug</text>
+    <text x="751.0" y="193.68" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="450" fill="#142D47" text-anchor="middle">leaves</text>
+  </g>
+  <path d="M235 169 L340 169" fill="none" stroke="#174EA9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-174EA9)"/>
+  <path d="M614 169 L678 169" fill="none" stroke="#A83C21" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-A83C21)"/>
+  <text x="286" y="144" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#174EA9" text-anchor="middle">kₐ</text>
+  <text x="645" y="143" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#A83C21" text-anchor="middle">kₑ,ᵢ</text>
+  <path d="M478 245 V294" fill="none" stroke="#006E62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-006E62)"/>
+  <g id="samples">
+    <rect x="273" y="300" width="408" height="83" rx="12" fill="#FFFFFF" stroke="#006E62" stroke-width="1.7"/>
+    <text x="477.0" y="334.18" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#006E62" text-anchor="middle">Repeated plasma samples</text>
+    <text x="477.0" y="364.18" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="middle">Observed concentration Z at time t</text>
+  </g>
+  <path d="M30 422 H810" fill="none" stroke="#CBDADB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="30" y="460" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#174EA9" text-anchor="start">Shared absorption rate</text>
+  <text x="30" y="490" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#415C70" text-anchor="start">kₐ controls drug entry.</text>
+  <text x="346" y="460" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#006E62" text-anchor="start">Patient-level clearance and volume</text>
+  <text x="346" y="490" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#415C70" text-anchor="start">CLᵢ / Vᵢ gives the elimination rate kₑ,ᵢ.</text>
+</svg>

@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="840" height="550" viewBox="0 0 840 550" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Updating the joint model with Gibbs and ARMS</title>
+  <desc id="figure-description">Likelihood shorthand combines a PK factor and a Gumbel clinical factor. Three conceptual parameter groups are updated conditionally within a joint posterior.</desc>
+  <defs>
+    <marker id="head-526D7C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#526D7C"/>
+    </marker>
+    <marker id="head-174EA9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#174EA9"/>
+    </marker>
+    <marker id="head-006E62" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#006E62"/>
+    </marker>
+    <marker id="head-A83C21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#A83C21"/>
+    </marker>
+    <marker id="head-5B3B9D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5B3B9D"/>
+    </marker>
+    <marker id="head-865600" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#865600"/>
+    </marker>
+    <marker id="head-142D47" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#142D47"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="550" rx="0" fill="#FAFCFB" stroke="none" stroke-width="1.7"/>
+  <text x="28" y="41" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#142D47" text-anchor="start">Two data contributions</text>
+  <g id="pk-factor">
+    <rect x="28" y="67" width="285" height="77" rx="12" fill="#D9F5EB" stroke="none" stroke-width="1.7"/>
+    <text x="170.5" y="98.5" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#006E62" text-anchor="middle">f(PK data)</text>
+    <text x="170.5" y="128.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="middle">Concentration profiles</text>
+  </g>
+  <text x="347" y="115" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#415C70" text-anchor="middle">×</text>
+  <g id="clinical-factor">
+    <rect x="384" y="67" width="426" height="77" rx="12" fill="#EEE8FD" stroke="none" stroke-width="1.7"/>
+    <text x="597.0" y="98.18" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#5B3B9D" text-anchor="middle">f(paired clinical outcomes)</text>
+    <text x="597.0" y="128.18" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="middle">Gumbel link between both margins</text>
+  </g>
+  <text x="28" y="203" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#142D47" text-anchor="start">Conditional updates within one posterior</text>
+  <rect x="29" y="231" width="780" height="73" rx="9" fill="#D9F5EB" stroke="none" stroke-width="1.7"/>
+  <rect x="29" y="231" width="7" height="73" rx="3" fill="#006E62" stroke="none" stroke-width="1.7"/>
+  <text x="51" y="260" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#006E62" text-anchor="start">Pharmacokinetics</text>
+  <text x="51" y="287" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="start">Absorption, population means and variances, patient effects, residual variance.</text>
+  <rect x="29" y="319" width="780" height="73" rx="9" fill="#E4EEFF" stroke="none" stroke-width="1.7"/>
+  <rect x="29" y="319" width="7" height="73" rx="3" fill="#174EA9" stroke="none" stroke-width="1.7"/>
+  <text x="51" y="348" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#174EA9" text-anchor="start">Clinical margins</text>
+  <text x="51" y="375" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="start">Toxicity intercept and slope plus efficacy intercept, slope and plateau location.</text>
+  <rect x="29" y="407" width="780" height="73" rx="9" fill="#EEE8FD" stroke="none" stroke-width="1.7"/>
+  <rect x="29" y="407" width="7" height="73" rx="3" fill="#5B3B9D" stroke="none" stroke-width="1.7"/>
+  <text x="51" y="436" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#5B3B9D" text-anchor="start">Association</text>
+  <text x="51" y="463" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="450" fill="#142D47" text-anchor="start">γ links the two outcomes after conditioning on exposure.</text>
+  <text x="30" y="524" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#142D47" text-anchor="start">Each retained draw → regimen-specific AUC, outcome probabilities and utility.</text>
+</svg>

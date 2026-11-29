@@ -1,0 +1,180 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="840" height="550" viewBox="0 0 840 550" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Clinical margins joined by a binary Gumbel model</title>
+  <desc id="figure-description">At each AUC, two marginal outcome probabilities enter a Gumbel joint model with association parameter gamma. The output is a probability for each of the four binary outcomes.</desc>
+  <defs>
+    <marker id="head-526D7C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#526D7C"/>
+    </marker>
+    <marker id="head-174EA9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#174EA9"/>
+    </marker>
+    <marker id="head-006E62" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#006E62"/>
+    </marker>
+    <marker id="head-A83C21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#A83C21"/>
+    </marker>
+    <marker id="head-5B3B9D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5B3B9D"/>
+    </marker>
+    <marker id="head-865600" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#865600"/>
+    </marker>
+    <marker id="head-142D47" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#142D47"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="550" rx="0" fill="#FAFCFB" stroke="none" stroke-width="1.7"/>
+  <text x="29" y="43" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#142D47" text-anchor="start">How outcome probabilities change with exposure</text>
+  <svg xmlns:xlink="http://www.w3.org/1999/xlink" height="330" version="1.1" viewBox="0 0 590.4 248.4" width="829" x="5" y="50" id="margin-curves">
+ <metadata>
+  <rdf:RDF xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.3.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 248.4  L 590.4 248.4  L 590.4 0  L 0 0  z " style="fill:none;"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 61.992 186.3  L 554.976 186.3  L 554.976 19.872  L 61.992 19.872  z " style="fill:none;"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="fill:#415c70;font-family:DejaVu Sans;font-size:13px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 109.700129, 203.177969)" x="109.700129" y="203.177969">-1.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="fill:#415c70;font-family:DejaVu Sans;font-size:13px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 268.727226, 203.177969)" x="268.727226" y="203.177969">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="fill:#415c70;font-family:DejaVu Sans;font-size:13px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 348.240774, 203.177969)" x="348.240774" y="203.177969">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="fill:#415c70;font-family:DejaVu Sans;font-size:13px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 427.754323, 203.177969)" x="427.754323" y="203.177969">1.0</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="fill:#415c70;font-family:DejaVu Sans;font-size:13px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 507.267871, 203.177969)" x="507.267871" y="203.177969">1.5</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="fill:#142d47;font-family:DejaVu Sans;font-size:14px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 308.484, 220.519375)" x="308.484" y="220.519375">Scaled AUC</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <path clip-path="url(#p1cfc343f84)" d="M 61.992 186.3  L 554.976 186.3  " style="fill:none;stroke:#cbdadb;stroke-linecap:square;stroke-width:0.8;"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="fill:#415c70;font-family:DejaVu Sans;font-size:13px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:end;" transform="rotate(-0, 54.992, 191.238984)" x="54.992" y="191.238984">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <path clip-path="url(#p1cfc343f84)" d="M 61.992 144.272727  L 554.976 144.272727  " style="fill:none;stroke:#cbdadb;stroke-linecap:square;stroke-width:0.8;"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_8">
+      <text style="fill:#415c70;font-family:DejaVu Sans;font-size:13px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:end;" transform="rotate(-0, 54.992, 149.211712)" x="54.992" y="149.211712">0.25</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <path clip-path="url(#p1cfc343f84)" d="M 61.992 102.245455  L 554.976 102.245455  " style="fill:none;stroke:#cbdadb;stroke-linecap:square;stroke-width:0.8;"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_9">
+      <text style="fill:#415c70;font-family:DejaVu Sans;font-size:13px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:end;" transform="rotate(-0, 54.992, 107.184439)" x="54.992" y="107.184439">0.5</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <path clip-path="url(#p1cfc343f84)" d="M 61.992 60.218182  L 554.976 60.218182  " style="fill:none;stroke:#cbdadb;stroke-linecap:square;stroke-width:0.8;"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_10">
+      <text style="fill:#415c70;font-family:DejaVu Sans;font-size:13px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:end;" transform="rotate(-0, 54.992, 65.157166)" x="54.992" y="65.157166">0.75</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="fill:#142d47;font-family:DejaVu Sans;font-size:14px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-90, 19.135125, 103.086)" x="19.135125" y="103.086">Probability</text>
+    </g>
+   </g>
+   <g id="line2d_14">
+    <path clip-path="url(#p1cfc343f84)" d="M 61.992 159.216121  L 75.315892 156.237787  L 88.639784 153.009249  L 101.963676 149.526346  L 115.287568 145.788552  L 128.611459 141.799565  L 141.935351 137.567811  L 155.259243 133.106813  L 170.486548 127.752212  L 185.713853 122.15945  L 202.844571 115.639104  L 225.685529 106.695532  L 273.270857 87.975617  L 292.304988 80.776688  L 307.532293 75.245099  L 322.759598 69.962549  L 336.08349 65.571615  L 347.503969 61.993731  L 349.407382 61.769005  L 554.976 61.769005  L 554.976 61.769005  " style="fill:none;stroke:#006e62;stroke-linecap:square;stroke-width:3.2;"/>
+   </g>
+   <g id="line2d_15">
+    <path clip-path="url(#p1cfc343f84)" d="M 61.992 172.546934  L 88.639784 170.614005  L 113.384154 168.604481  L 138.128525 166.371178  L 160.969483 164.097106  L 183.81044 161.606784  L 206.651398 158.889616  L 229.492355 155.936759  L 252.333313 152.741669  L 273.270857 149.596845  L 294.208402 146.245046  L 317.049359 142.355467  L 339.890317 138.22997  L 362.731274 133.880683  L 387.475645 128.936311  L 414.123429 123.372865  L 444.578039 116.766675  L 480.742888 108.681665  L 554.976 91.875785  L 554.976 91.875785  " style="fill:none;stroke:#a83c21;stroke-dasharray:11.84,5.12;stroke-dashoffset:0;stroke-width:3.2;"/>
+   </g>
+   <g id="line2d_16">
+    <path clip-path="url(#p1cfc343f84)" d="M 348.240774 186.3  L 348.240774 19.872  " style="fill:none;stroke:#5b3b9d;stroke-dasharray:1.4,2.31;stroke-dashoffset:0;stroke-width:1.4;"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 61.992 186.3  L 61.992 19.872  " style="fill:none;stroke:#526d7c;stroke-linecap:square;stroke-linejoin:miter;stroke-width:0.8;"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 61.992 186.3  L 554.976 186.3  " style="fill:none;stroke:#526d7c;stroke-linecap:square;stroke-linejoin:miter;stroke-width:0.8;"/>
+   </g>
+   <g id="text_12">
+    <text style="fill:#006e62;font-family:DejaVu Sans;font-size:15px;font-stretch:normal;font-style:normal;font-weight:bold;text-anchor:start;" transform="rotate(-0, 394.358632, 51.812727)" x="394.358632" y="51.812727">Efficacy</text>
+   </g>
+   <g id="text_13">
+    <text style="fill:#a83c21;font-family:DejaVu Sans;font-size:15px;font-stretch:normal;font-style:normal;font-weight:bold;text-anchor:start;" transform="rotate(-0, 410.261342, 140.910545)" x="410.261342" y="140.910545">Toxicity</text>
+   </g>
+   <g id="text_14">
+    <text style="fill:#5b3b9d;font-family:DejaVu Sans;font-size:12px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:start;" transform="rotate(-0, 351.421316, 177.894545)" x="351.421316" y="177.894545">change point</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1cfc343f84">
+   <rect height="166.428" width="492.984" x="61.992" y="19.872"/>
+  </clipPath>
+ </defs>
+</svg>
+  <path d="M30 390 H810" fill="none" stroke="#CBDADB" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="margins">
+    <rect x="27" y="427" width="200" height="78" rx="12" fill="#EEF3F3" stroke="none" stroke-width="1.7"/>
+    <text x="127.0" y="457.72" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#142D47" text-anchor="middle">At a given AUC</text>
+    <text x="127.0" y="487.72" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="450" fill="#142D47" text-anchor="middle">p<tspan dy="4.83" font-size="15.3">E</tspan><tspan dy="-4.83"> and p</tspan><tspan dy="4.83" font-size="15.3">T</tspan><tspan dy="-4.83">​</tspan></text>
+  </g>
+  <path d="M231 466 L274 466" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <g id="gumbel">
+    <rect x="279" y="427" width="227" height="78" rx="12" fill="#EEE8FD" stroke="none" stroke-width="1.7"/>
+    <text x="392.5" y="458.04" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#5B3B9D" text-anchor="middle">Gumbel model</text>
+    <text x="392.5" y="488.04" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="450" fill="#142D47" text-anchor="middle">Association γ</text>
+  </g>
+  <path d="M510 466 L552 466" fill="none" stroke="#526D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head-526D7C)"/>
+  <g id="cells">
+    <rect x="557" y="427" width="254" height="78" rx="12" fill="#E4EEFF" stroke="none" stroke-width="1.7"/>
+    <text x="684.0" y="458.04" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#174EA9" text-anchor="middle">Four joint cells</text>
+    <text x="684.0" y="488.04" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="450" fill="#142D47" text-anchor="middle">π₀₀, π₀₁, π₁₀, π₁₁</text>
+  </g>
+</svg>
