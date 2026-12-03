@@ -14,19 +14,18 @@ format:
     center: false
 ---
 
-## PKIDS
+## PKIDS: Bayesian pharmacokinetics integrated dose-schedule finding
 
 ::: {.big-title}
 Finding a cancer drug’s dose and schedule
 :::
 
-> Use blood concentrations and early patient outcomes to choose a regimen in Phase I trials.
+<div style="height: 3em;"></div> 
 
-<div style="height: 1em;"></div> 
+> Use blood concentrations of drug and early patient outcomes to find the optimal regimen in Phase I trials.
 
-- **PKIDS** · Bayesian pharmacokinetics integrated dose-schedule finding
 
-<div style="height: 1em;"></div> 
+<div style="height: 15em;"></div> 
 
 ::: {.subtitle}
 Mengyi Lu, Ying Yuan & Suyu Liu · *Biostatistics* 26(1), kxae034 · Published online in 2024
@@ -48,11 +47,11 @@ Source: Lu, Yuan & Liu, *A Bayesian pharmacokinetics integrated phase I–II des
 
 <div style="height: 1em;"></div> 
 
-::: {.fragment}
+
 > PKIDS uses all three observations to update cohort assignments. 
 
 *Goal*: Identifing the acceptable dose and schedule with the best balance of efficacy and toxicity.
-:::
+
 
 ::: {.notes}
 A cohort is a small group enrolled and assigned at a decision point. Phase I–II here combines safety and preliminary activity. The target is the optimal dose–schedule (ODS) among acceptable regimens. Clinical benefit can level off while toxicity continues to change, so a higher dose need not be more desirable. PK measurements inform a common exposure model across the candidate regimens. Source: Introduction and §2.
@@ -60,8 +59,9 @@ A cohort is a small group enrolled and assigned at a decision point. Phase I–I
 
 ## A Regimen: dose–schedule pair
 
-A 24-hour example, both regimens deliver **80 mg**. The schedule changes how that dose is divided.
-<div style="height: 0.6em;"></div> 
+- A 24-hour example, both regimens deliver **80 mg**. Schedule changes how that dose is divided.
+
+<div style="height: 0.8em;"></div> 
 
 :::: {.columns}
 
@@ -262,7 +262,7 @@ $$\operatorname{logit}(p_{E,jk})=\alpha_0+\alpha_1\min(x_{jk},\alpha_2).$$
 :::
 
 ::::
-<div style="height: -1em;"></div> 
+<div style="height: -3em;"></div> 
 > **Gumbel model**: links the two rates and estimate all four joint probabilities.
 
 $$\pi_{a,b}(j,k)=\Pr(Y_{E,jk}=a,\;Y_{T,jk}=b),\qquad a,b\in\{0,1\}.$$
@@ -275,36 +275,6 @@ In the worked utility example, the response and toxicity rates are 0.50 and 0.25
 
 $$\pi_{1,1}=p_Ep_T+p_E(1-p_E)p_T(1-p_T)\tanh(\gamma/2).$$
 :::
-
-## Gibbs sampling: updates one joint posterior
-
-> Joint model of PK and clinical outcomes gives a posterior for every regimen
-
-:::: {.columns}
-
-::: {.column width="40%"}
-
-- The likelihood combines a **PK factor** with a **joint clinical factor**.
-
-<div style="height: 0.5em;"></div> 
-
-- **ARMS** supplies adaptive rejection Metropolis sampling for the conditional draws.
-
-<div style="height: 0.5em;"></div> 
-
-- Each retained draw gives an AUC, four joint probabilities, and a **utility** for every regimen.
-
-:::
-
-::: {.column width="60%"}
-
-![](figures/07_gibbs_arms.svg){width="100%" fig-alt="One posterior combines the PK factor and a Gumbel joint clinical factor. Conditional draws update population and individual PK parameters, marginal regression parameters, and dependence."}
-
-:::
-
-::::
-
-
 
 ## Clinician-assigned utility: From 4 outcomes to 1 utility score
 
@@ -337,6 +307,39 @@ Multiply each score by its cell probability and add.
 ::: {.notes}
 The first index is efficacy and the second is toxicity. The anchors are response without toxicity (100) and toxicity without response (0). The trial’s clinicians valued response with toxicity at 60 and neither endpoint at 35. Those scores are fixed across regimens. The posterior mean cell probabilities shown are hypothetical for a single regimen, and sum to one. They imply a 50% response rate and a 25% toxicity rate. Thus U-hat = 35(.40) + 0(.10) + 100(.35) + 60(.15) = 14 + 0 + 35 + 9 = 58. If interim observations change the probabilities, the expected utility changes under the same preferences. Source: §2.4, eqs. 2.13–2.14.
 :::
+
+
+
+## Gibbs sampling: updates one joint posterior
+
+> Joint model of PK and clinical outcomes gives a posterior for every regimen
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+- The likelihood combines a **PK factor** with a **joint clinical factor**.
+
+<div style="height: 0.5em;"></div> 
+
+- **ARMS** supplies adaptive rejection Metropolis sampling for the conditional draws.
+
+<div style="height: 0.5em;"></div> 
+
+- Each retained draw gives an AUC, four joint probabilities, and a **utility** for every regimen.
+
+:::
+
+::: {.column width="60%"}
+
+![](figures/07_gibbs_arms.svg){width="100%" fig-alt="One posterior combines the PK factor and a Gumbel joint clinical factor. Conditional draws update population and individual PK parameters, marginal regression parameters, and dependence."}
+
+:::
+
+::::
+
+
+
 
 ## Dose Assignment in the trial: Admissible and exploration sets
 

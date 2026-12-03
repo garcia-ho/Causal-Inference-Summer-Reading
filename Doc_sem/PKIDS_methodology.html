@@ -130,21 +130,18 @@
     <div class="slides">
 
 
-<section id="pkids" class="slide level2">
-<h2>PKIDS</h2>
+<section id="pkids-bayesian-pharmacokinetics-integrated-dose-schedule-finding" class="slide level2">
+<h2>PKIDS: Bayesian pharmacokinetics integrated dose-schedule finding</h2>
 <div class="big-title">
 <p>Finding a cancer drug’s dose and schedule</p>
 </div>
-<blockquote>
-<p>Use blood concentrations and early patient outcomes to choose a regimen in Phase I trials.</p>
-</blockquote>
-<div style="height: 1em;">
+<div style="height: 3em;">
 
 </div>
-<ul>
-<li><strong>PKIDS</strong> · Bayesian pharmacokinetics integrated dose-schedule finding</li>
-</ul>
-<div style="height: 1em;">
+<blockquote>
+<p>Use blood concentrations of drug and early patient outcomes to find the optimal regimen in Phase I trials.</p>
+</blockquote>
+<div style="height: 15em;">
 
 </div>
 <div class="subtitle">
@@ -196,12 +193,10 @@
 <div style="height: 1em;">
 
 </div>
-<div class="fragment">
 <blockquote>
 <p>PKIDS uses all three observations to update cohort assignments.</p>
 </blockquote>
 <p><em>Goal</em>: Identifing the acceptable dose and schedule with the best balance of efficacy and toxicity.</p>
-</div>
 <aside class="notes">
 <p>A cohort is a small group enrolled and assigned at a decision point. Phase I–II here combines safety and preliminary activity. The target is the optimal dose–schedule (ODS) among acceptable regimens. Clinical benefit can level off while toxicity continues to change, so a higher dose need not be more desirable. PK measurements inform a common exposure model across the candidate regimens. Source: Introduction and §2.</p>
 <style type="text/css">
@@ -218,8 +213,10 @@
 </section>
 <section id="a-regimen-doseschedule-pair" class="slide level2">
 <h2>A Regimen: dose–schedule pair</h2>
-A 24-hour example, both regimens deliver <strong>80 mg</strong>. The schedule changes how that dose is divided.
-<div style="height: 0.6em;">
+<ul>
+<li>A 24-hour example, both regimens deliver <strong>80 mg</strong>. Schedule changes how that dose is divided.</li>
+</ul>
+<div style="height: 0.8em;">
 
 </div>
 <div class="columns">
@@ -438,7 +435,7 @@ A 24-hour example, both regimens deliver <strong>80 mg</strong>. The schedule ch
 </div><div class="column" style="width:58%;">
 <p><img data-src="figures/06_outcome_models.svg" style="width:100.0%" alt="Two illustrative marginal curves share an AUC axis. Efficacy levels off at its change point. A Gumbel association model combines the marginal probabilities into four joint cells."></p>
 </div></div>
-<div style="height: -1em;">
+<div style="height: -3em;">
 
 </div>
 <blockquote>
@@ -460,32 +457,6 @@ A 24-hour example, both regimens deliver <strong>80 mg</strong>. The schedule ch
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section>
-<section id="gibbs-sampling-updates-one-joint-posterior" class="slide level2">
-<h2>Gibbs sampling: updates one joint posterior</h2>
-<blockquote>
-<p>Joint model of PK and clinical outcomes gives a posterior for every regimen</p>
-</blockquote>
-<div class="columns">
-<div class="column" style="width:40%;">
-<ul>
-<li>The likelihood combines a <strong>PK factor</strong> with a <strong>joint clinical factor</strong>.</li>
-</ul>
-<div style="height: 0.5em;">
-
-</div>
-<ul>
-<li><strong>ARMS</strong> supplies adaptive rejection Metropolis sampling for the conditional draws.</li>
-</ul>
-<div style="height: 0.5em;">
-
-</div>
-<ul>
-<li>Each retained draw gives an AUC, four joint probabilities, and a <strong>utility</strong> for every regimen.</li>
-</ul>
-</div><div class="column" style="width:60%;">
-<p><img data-src="figures/07_gibbs_arms.svg" style="width:100.0%" alt="One posterior combines the PK factor and a Gumbel joint clinical factor. Conditional draws update population and individual PK parameters, marginal regression parameters, and dependence."></p>
-</div></div>
 </section>
 <section id="clinician-assigned-utility-from-4-outcomes-to-1-utility-score" class="slide level2">
 <h2>Clinician-assigned utility: From 4 outcomes to 1 utility score</h2>
@@ -523,6 +494,32 @@ A 24-hour example, both regimens deliver <strong>80 mg</strong>. The schedule ch
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section>
+<section id="gibbs-sampling-updates-one-joint-posterior" class="slide level2">
+<h2>Gibbs sampling: updates one joint posterior</h2>
+<blockquote>
+<p>Joint model of PK and clinical outcomes gives a posterior for every regimen</p>
+</blockquote>
+<div class="columns">
+<div class="column" style="width:40%;">
+<ul>
+<li>The likelihood combines a <strong>PK factor</strong> with a <strong>joint clinical factor</strong>.</li>
+</ul>
+<div style="height: 0.5em;">
+
+</div>
+<ul>
+<li><strong>ARMS</strong> supplies adaptive rejection Metropolis sampling for the conditional draws.</li>
+</ul>
+<div style="height: 0.5em;">
+
+</div>
+<ul>
+<li>Each retained draw gives an AUC, four joint probabilities, and a <strong>utility</strong> for every regimen.</li>
+</ul>
+</div><div class="column" style="width:60%;">
+<p><img data-src="figures/07_gibbs_arms.svg" style="width:100.0%" alt="One posterior combines the PK factor and a Gumbel joint clinical factor. Conditional draws update population and individual PK parameters, marginal regression parameters, and dependence."></p>
+</div></div>
 </section>
 <section id="dose-assignment-in-the-trial-admissible-and-exploration-sets" class="slide level2">
 <h2>Dose Assignment in the trial: Admissible and exploration sets</h2>

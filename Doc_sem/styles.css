@@ -104,3 +104,8 @@
 .reveal ul ul {
   list-style-type: circle;
 }
+
+/* Give slide figures subtly rounded corners. */
+.reveal .slides img {
+  border-radius: 8px;
+}
